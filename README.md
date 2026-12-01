@@ -62,33 +62,39 @@ npm run dev                  # http://localhost:3000
 
 ### Swapping your photo
 
-The pipeline has two steps. The originals are kept in `assets/photo/`, so you can always re-run it.
+Originals stay untouched in `assets/photo/`, so the pipeline can always be re-run.
 
-1. **Cut-out (once per photo):** put the full-resolution photo at `assets/photo/riyan-original.jpg`, then run [`scripts/matte_portrait.py`](scripts/matte_portrait.py):
+1. **Base matte (only when the photo changes):** put the full-resolution photo at `assets/photo/riyan-original.jpg`, then generate the MODNet base matte:
 
    ```bash
-   python3 -m venv .venv && .venv/bin/pip install numpy onnxruntime pillow
+   python3 -m venv .venv && .venv/bin/pip install numpy pillow onnxruntime
    # MODNet portrait-matting model, about 25 MB
    curl -L -o modnet.onnx https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx
-   .venv/bin/python scripts/matte_portrait.py assets/photo/riyan-original.jpg modnet.onnx assets/photo/riyan-matte.png
+   .venv/bin/python scripts/make-portrait.py --modnet modnet.onnx
    ```
 
-   The script:
-   - runs MODNet to get a soft portrait matte
-   - builds a trimap from it
-   - applies known-background matting in the edge band, so individual hair strands, the beard line, ears and glasses keep accurate soft edges
-   - decontaminates colour along the edges (no white halo or fringes)
-   - applies a gentle warm grade
+   This caches `assets/photo/riyan-modnet-alpha.png`. Later re-runs only need `numpy` and `pillow`: `.venv/bin/python scripts/make-portrait.py`.
 
-   Example checks are in `assets/photo/checks/`. Plain, light, evenly lit backdrops work best.
+2. **Strand-level cut-out:** [`scripts/make-portrait.py`](scripts/make-portrait.py) does the following:
+   - builds a trimap with a widened hair band
+   - solves closed-form matting inside it (Levin's matting Laplacian with He's fast operator and conjugate gradient, so individual hair strands get soft alpha)
+   - recovers the true colour of every semi-transparent pixel: F = (C − (1−α)·B) / α, using the sampled backdrop. This is what removes the white fringe.
+   - chokes the edge slightly in the hair and shoulder zone only (never the face), and removes stray islands and holes
+   - bleeds colour into fully transparent pixels, so resizing and lossy encoders can't pull white in
 
-2. **Assets:** run `npm run portrait`. It writes:
-   - the hero portrait: `public/images/riyan-portrait.webp` (1000px, plus a PNG fallback)
-   - the 4:5 nav/footer badge: `public/images/badge.webp`
+   It writes `assets/photo/riyan-portrait-master.png` and the proof in `docs/portrait-check/`:
+   - composites over the hero backdrop, black, white and grey
+   - 400% crops
+   - before/after comparisons
+   - `halo-score.json`, which must pass (≤ 0.03)
+
+3. **Assets:** run `npm run portrait`. It writes:
+   - the hero portrait as AVIF (4:4:4) and WebP (alpha q100) at 600/1000px, plus a PNG fallback. These are served through `<picture>`, so no optimizer re-encodes the hair edge.
+   - the 4:5 nav/footer badge
    - the favicon and app icons (32/48/64/180/192/512)
    - the Open Graph photo
 
-   Every logo uses the **full, uncropped photo**, letterboxed on the studio backdrop. Without a matte, the original photo is used as-is.
+   Every logo uses the **full, uncropped photo**.
 
 ### Adding project screenshots
 
@@ -123,44 +129,62 @@ To add a connection, describe the work in `site.ts`; to add a synonym, edit `ALI
 
 ### Resume
 
-- `/resume` is a printable, brand-matching resume rendered from `site.ts`, so it always stays in sync.
-- `public/resume.pdf` is what "Download resume" serves. It was exported from `/resume`.
+`public/resume.pdf` is the CV every viewer shows. Replace it with your final CV at any time. It's cached for a day and revalidated by ETag, so visitors don't re-download it on every visit.
 
-You can replace it with your own CV, or regenerate it after editing content:
+**The viewer** ([`ResumeViewer.tsx`](src/components/resume/ResumeViewer.tsx)) is built on pdf.js:
+
+- canvas rendering, a selectable text layer and clickable links. It works on iOS Safari, where `<iframe>`/`<embed>` don't.
+- the worker is self-hosted and version-matched (copied to `public/pdfjs/` on `npm run dev`/`build`)
+- pdf.js loads only when the viewer is near the viewport or opened
+
+| Feature         | Details                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Toolbar         | Previous/next, zoom, fit width/page, fullscreen, print, open in new tab, download (as `G.M._Shahariyar_Riyan_CV.pdf`) |
+| Keyboard        | ←/→ for pages, +/− to zoom, 0 for fit width, F for fullscreen, Esc to exit or close                                   |
+| Desktop         | Thumbnail rail                                                                                                        |
+| Phones          | Pinch zoom, double-tap zoom, swipe between pages                                                                      |
+| "Updated" label | Comes from the file's `Last-Modified` header                                                                          |
+
+It appears in three places:
+
+- the Resume section, just before Contact
+- the hero's **View resume** button, which opens it in an accessible modal
+- the full-size `/resume` page
+
+`/resume/print` is the printable, brand-matching HTML resume generated from `site.ts`. To regenerate the PDF from it:
 
 ```bash
 npm run build && npm start   # in one terminal
 google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=5000 \
-  --print-to-pdf=public/resume.pdf http://localhost:3000/resume
+  --print-to-pdf=public/resume.pdf http://localhost:3000/resume/print
 ```
-
-You can also open `/resume` and use **Print → Save as PDF**.
-
----
 
 ## Background ("atmosphere") and Calm mode
 
 One fixed atmosphere sits behind every section, in three layers:
+
 1. A CSS gradient, which renders instantly.
 2. A pre-rendered still of the contour field (`public/images/atmosphere/contours-{dark,light}.webp`), drawn into a canvas after load. Canvases never become the LCP element.
 3. The live WebGL2 shader ([`shader.ts`](src/components/atmosphere/shader.ts), [`AtmosphereGL.tsx`](src/components/atmosphere/AtmosphereGL.tsx)), cross-faded in when the device can afford it.
 
 The shader draws curl-noise topographic contours with a pointer light. Each section has its own look, and they cross-fade with scroll:
 
-| Section | Look |
-| ------- | ---- |
-| Hero | Flowing contours |
+| Section                           | Look                                                                                                       |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Hero                              | Flowing contours                                                                                           |
 | About, In production, Stack, Work | Ember glows (Stack also has a reactive constellation overlay; In production has travelling signal packets) |
-| Journey | Aurora |
-| Approach | Fog |
-| Contact | Horizon glow |
+| Journey                           | Aurora                                                                                                     |
+| Approach                          | Fog                                                                                                        |
+| Contact                           | Horizon glow                                                                                               |
 
 **Budget:**
+
 - renders at 0.5–0.6× resolution, upscaled by CSS
 - 30fps ambient, 60fps while the pointer moves
 - paused on fast scroll, when the tab is hidden, and while off-screen
 
 **Who sees the still instead:**
+
 - browsers without hardware WebGL2 (including software renderers such as SwiftShader or llvmpipe)
 - weak devices (4 cores or fewer, or 4 GB of memory or less)
 - Save-Data and `prefers-reduced-motion`
@@ -200,11 +224,21 @@ Without a verified domain, the sandbox sender `onboarding@resend.dev` only deliv
 
 Without a key, the form shows a friendly "email me directly" fallback (HTTP 503).
 
+## System status and live badge
+
+The footer's **System status** shows two things:
+
+- the live diunotes.com check
+- this site's build: commit SHA and build date, recorded at build time in `next.config.ts` (`VERCEL_GIT_COMMIT_SHA` on Vercel)
+
+It shows no uptime figures.
+
 ## Live status badge
 
 `GET /api/status` checks `https://diunotes.com` **server-side**, with a 6-second timeout. The result is cached for 60 seconds (`"use cache"` + `cacheLife`), so there are no client CORS calls.
 
 The badge only says what the check proved:
+
 - "operational" for a 2xx/3xx response
 - "responding · HTTP n" for a 4xx (e.g. a bot challenge)
 - "unreachable" or "status unavailable" otherwise
@@ -242,6 +276,10 @@ src/
   lib/                     ← skill-usage derivation, project-media discovery, motion budget (Calm mode), theme store, hooks, contact validation
 scripts/process-portrait.mjs ← photo → portrait, brand mark, icons, OG photo
 ```
+
+### Case-study transitions
+
+Opening a case study uses the View Transitions API: the card's media morphs into the panel's media (`case-media`, see [`src/lib/view-transition.ts`](src/lib/view-transition.ts)). Browsers without support, and reduced motion, fall back to the slide-in panel.
 
 ### Interaction system
 
