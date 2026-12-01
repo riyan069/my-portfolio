@@ -4,9 +4,16 @@ Personal portfolio of G.M. Shahariyar Riyan, a Java backend and full-stack engin
 
 **Concept: "The Request".** The site plays out as a single HTTP request travelling through the stack I build. The hero diagram shows the lifecycle (Client → Cloudflare → Spring Security → Controller → Service → JPA → Database). The scroll-progress rail traces the same request through each section ("hop"). The page ends at Contact with a `200 OK`.
 
-- **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS v4 · Motion (Framer Motion) · GSAP ScrollTrigger · Lenis
+- **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS v4 · Motion (LazyMotion) · GSAP ScrollTrigger · Lenis · d3-force · raw WebGL2
 - **Fonts:** Instrument Serif (display) · Geist (body) · Geist Mono (technical labels)
-- **Lighthouse (mobile, local production build):** Performance 95 · Accessibility 100 · Best Practices 100 · SEO 100
+- **Lighthouse (mobile, production build behind an HTTP/2 proxy, like Vercel):** Performance 94–95 · Accessibility 100 · Best Practices 100 · SEO 100
+
+Signature pieces:
+
+- the request-lifecycle diagram
+- the "200 OK · profile" portrait card
+- the skill ↔ project connection graph
+- a generative "atmosphere" background per section
 
 ---
 
@@ -18,15 +25,16 @@ cp .env.example .env.local   # add RESEND_API_KEY to enable the contact form
 npm run dev                  # http://localhost:3000
 ```
 
-| Script              | What it does                         |
-| ------------------- | ------------------------------------ |
-| `npm run dev`       | Dev server                           |
-| `npm run build`     | Production build                     |
-| `npm start`         | Serve the production build           |
-| `npm run lint`      | ESLint                               |
-| `npm run typecheck` | TypeScript, no emit                  |
-| `npm run format`    | Prettier (with Tailwind class order) |
-| `npm run check`     | lint + typecheck + build             |
+| Script              | What it does                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`       | Dev server                                                                                 |
+| `npm run build`     | Production build                                                                           |
+| `npm start`         | Serve the production build                                                                 |
+| `npm run lint`      | ESLint                                                                                     |
+| `npm run typecheck` | TypeScript, no emit                                                                        |
+| `npm run format`    | Prettier (with Tailwind class order)                                                       |
+| `npm run check`     | lint + typecheck + build                                                                   |
+| `npm run portrait`  | Regenerate portrait, avatar, favicon/app icons and OG photo from `public/images/riyan.jpg` |
 
 ---
 
@@ -34,36 +42,73 @@ npm run dev                  # http://localhost:3000
 
 **All copy lives in [`src/content/site.ts`](src/content/site.ts).** It is typed, so a mistake shows up as a type error instead of a broken page. You should never need to touch a component to change text.
 
-| You want to change…                                          | Edit in `site.ts`                          |
-| ------------------------------------------------------------ | ------------------------------------------ |
-| Name, title, value proposition, email, socials               | `person`                                   |
-| SEO title / description / keywords                           | `seo`                                      |
-| Hero diagram layers and their trace lines                    | `stackLayers`, `requestLine`, `responseLine` |
-| About text and the quick-facts panel                         | `about`                                    |
-| DIU Notes "in production" section                            | `proof`                                    |
-| Skill layers                                                 | `skillGroups`                              |
-| Projects (order = display order)                             | `projects`                                 |
-| Experience and education timeline                            | `timeline`                                 |
-| Engineering-approach cards                                   | `principles`                               |
-| Section headings                                             | `sectionCopy`                              |
-| Contact closing                                              | `contact`                                  |
-| Resume page summary / additional                             | `resume`                                   |
+| You want to change…                                | Edit in `site.ts`                            |
+| -------------------------------------------------- | -------------------------------------------- |
+| Name, title, value proposition, email, socials     | `person`                                     |
+| "Open to opportunities" (hero card + contact copy) | `availability.open` (off until you confirm)  |
+| Hero portrait card text                            | `profileCard`                                |
+| Hero "request" band copy                           | `heroBand`                                   |
+| SEO title / description / keywords                 | `seo`                                        |
+| Hero diagram layers and their trace lines          | `stackLayers`, `requestLine`, `responseLine` |
+| About text and the quick-facts panel               | `about`                                      |
+| DIU Notes "in production" section                  | `proof`                                      |
+| Skill layers                                       | `skillGroups`                                |
+| Projects (order = display order)                   | `projects`                                   |
+| Experience and education timeline                  | `timeline`                                   |
+| Engineering-approach cards                         | `principles`                                 |
+| Section headings                                   | `sectionCopy`                                |
+| Contact closing                                    | `contact`                                    |
+| Resume page summary / additional                   | `resume`                                     |
+
+### Swapping your photo
+
+1. Replace `public/images/riyan.jpg` with a head-and-shoulders photo on a plain, light background. Face the camera and keep the face well lit.
+2. Run `npm run portrait`.
+
+The script uses `sharp` to:
+
+- cut you out of the background, then feather and defringe the edges
+- apply a gentle warm grade (the face is never blurred or filtered)
+- write the hero portrait (`public/images/riyan-portrait.webp`) and its blur placeholder
+- write the round brand mark (`public/images/avatar.webp`)
+- write the favicon and apple icon (`src/app/icon.png`, `src/app/apple-icon.png`)
+- write the manifest icons (`public/icons/icon-192.png`, `icon-512.png`)
+- write the Open Graph photo (`src/assets/og-portrait.png`)
+
+If your new photo is framed differently, adjust the `PORTRAIT`, `FACE` and `LOOSE` crop fractions at the top of [`scripts/process-portrait.mjs`](scripts/process-portrait.mjs). `FACE` is the tight crop that keeps the 32px favicon recognisable.
+
+With no photo, the card shows a clean placeholder.
 
 ### Adding project screenshots
 
-1. Export a screenshot at roughly **1600×1000** (16:10). WebP or AVIF is best.
-2. Save it as `public/projects/<slug>.webp` (e.g. `public/projects/diu-notes.webp`).
-3. In `site.ts`, set `image: "/projects/diu-notes.webp"` on the project. For DIU Notes, also set it on `proof.image`.
+Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/diu-folio/01-dashboard.webp`.
 
-Until then, each project shows a designed illustration of its system instead of a screenshot.
+- **Format:** `png`, `jpg`, `webp` or `avif`, ideally about 1600×1000 (16:10).
+- **Order:** files are sorted by name, and the first one is the cover.
+- **Discovery:** happens at build time, with intrinsic sizes and blur placeholders generated automatically. Re-build or re-deploy after adding images.
+- **Frame:** each project's `frame` in `site.ts` picks the device frame: `browser` (web apps), `window` (Swing-style title bar for Proyojon) or `terminal` (distributed prototype). `frameLabel` is the text in its address or title bar.
+- **No screenshots:** the designed illustration is shown in the same frame.
+
+`diu-notes/01-home.webp` is a real capture of the public diunotes.com homepage. Replace it with curated screens whenever you like.
 
 ### Adding metrics
 
 Fill `metrics: [{ label: "Registered students", value: "…" }]` on a project, using **real numbers only**. Metrics appear in the case-study view only when the array is non-empty.
 
-### The "Shows up in" links in Skills
+### The connection graph (and every "used in" link)
 
-These links are computed, not hand-written: a skill links to a project only when that project's stack, highlights or approach actually mention it. Aliases (e.g. `React.js` → `React`) live at the top of `src/components/sections/SkillsExplorer.tsx`.
+Skill ↔ project connections are **derived, never hand-written**. [`src/lib/skill-usage.ts`](src/lib/skill-usage.ts) links a skill to a project only when that project's `stack`, `highlights` or `approach` text mentions it, or one of its synonyms (e.g. `React.js` ↔ `React`, `RBAC` ↔ `role-based`).
+
+The CSE-Tech internship is a context node, linked by the same matching over its timeline points.
+
+The same data powers:
+
+- the Stack section's **Graph** view
+- the **Layers** view (L1–L8, the keyboard- and screen-reader-friendly list)
+- the "Skills used here" mini-graph in each case study
+- the skill sheet that opens when any skill chip is clicked
+
+To add a connection, describe the work in `site.ts`; to add a synonym, edit `ALIASES`.
 
 ### Resume
 
@@ -82,12 +127,39 @@ You can also open `/resume` and use **Print → Save as PDF**.
 
 ---
 
+## Backgrounds ("atmospheres") and Calm mode
+
+Each section has its own generative background, all in one family:
+
+| Section                    | Background                                                                                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero                       | WebGL2 curl-noise topographic contours that bend toward the cursor or a dragging finger ([`FlowField.tsx`](src/components/atmosphere/FlowField.tsx)) |
+| In production              | Packets travelling along curved signal paths                                                                                                         |
+| Stack                      | A drifting constellation that leans toward the graph's selected node                                                                                 |
+| Journey, Approach, Contact | Layered gradients with light leaks and a cursor/touch spotlight; Contact ends with a horizon glow                                                    |
+
+Global film grain and per-section vignettes tie them together, and sections cross-fade as you scroll.
+
+**Fallbacks:** every section always renders a static CSS gradient first (no layout shift). The animated layer replaces it only when all of these hold:
+
+- the page has loaded and gone idle
+- the section is near the viewport
+- Calm mode is off
+- no `prefers-reduced-motion` and no Save-Data
+- not a low-power device, and not a software WebGL renderer
+- WebGL2 is available (hero only)
+
+Canvases render at reduced DPR on touch screens and pause when off-screen or when the tab is hidden. The background code totals about 7 KB gzipped.
+
+**Calm mode** is the wave icon in the nav. It turns all animated backgrounds off and persists per browser.
+
 ## Contact form
 
 - `POST /api/contact` sends mail through Resend's HTTP API (no SDK).
 - Validation is shared with the client ([`src/lib/contact.ts`](src/lib/contact.ts)).
 
 Spam protection:
+
 - a honeypot field
 - a 3-second minimum fill time
 - per-IP rate limiting (5 per 10 minutes, best-effort per server instance)
@@ -97,6 +169,7 @@ Spam protection:
 Bots that trip a trap get a fake success response, so they don't retry.
 
 Setup:
+
 1. Create an API key at [resend.com](https://resend.com) and set `RESEND_API_KEY`.
 2. To deliver to any inbox, verify a domain in Resend and set `CONTACT_FROM_EMAIL` to an address on that domain.
 
@@ -106,9 +179,13 @@ Without a key, the form shows a friendly "email me directly" fallback (HTTP 503)
 
 ## Live status badge
 
-`GET /api/status` checks `https://diunotes.com`. The result is cached server-side for 60 seconds (`"use cache"` + `cacheLife`). The Proof section shows real reachability and response time, fetched only when the badge scrolls into view.
+`GET /api/status` checks `https://diunotes.com` **server-side**, with a 6-second timeout. The result is cached for 60 seconds (`"use cache"` + `cacheLife`), so there are no client CORS calls.
 
----
+The badge only says what the check proved:
+- "operational" for a 2xx/3xx response
+- "responding · HTTP n" for a 4xx (e.g. a bot challenge)
+- "unreachable" or "status unavailable" otherwise
+- "checking…" until the check has run
 
 ## Deploying to Vercel
 
@@ -131,39 +208,48 @@ src/
   content/site.ts          ← all content (edit this)
   app/                     ← routes: /, /resume, 404, api/{contact,status}, OG images, icons, sitemap, robots, manifest
   components/
-    hero/                  ← StackDiagram (signature), gyro parallax, CTAs, scroll motion
+    atmosphere/            ← per-section backgrounds (WebGL flow field, signals, constellation), shared canvas loop
+    graph/                 ← ConnectionGraph (d3-force + canvas), GraphSection (Graph | Layers), MiniGraph, SkillSheet
+    hero/                  ← StackDiagram, PortraitCard ("200 OK · profile"), contours, gyro parallax, CTAs
     sections/              ← About, Proof, Skills, Projects (+ detail sheet), Journey, Approach, Contact
     layout/                ← Nav, RequestTrace (progress rail), MobileDock, CommandPalette, Intro, Footer
     interaction/           ← Pressable, TiltCard, Spotlight, Reveal, SplitText, Scramble, Cursor, InteractionLayer
     providers/             ← smooth scroll (Lenis + GSAP ticker), UI state, MotionConfig
-    ui/                    ← SectionHeader, Chip, ProjectCover
-  lib/                     ← media-query hooks, theme store, active-section observer, haptics, contact validation
+    ui/                    ← SectionHeader, Chip, SkillChip, BrandMark, ProjectMedia (device frames), ProjectCover
+  lib/                     ← skill-usage derivation, project-media discovery, motion budget (Calm mode), theme store, hooks, contact validation
+scripts/process-portrait.mjs ← photo → portrait, brand mark, icons, OG photo
 ```
 
 ### Interaction system
 
 All interactions are built on Pointer Events. Capability is detected with `(hover: hover) and (pointer: fine)`, never by sniffing the user agent.
 
-| Desktop (fine pointer)                          | Phone / tablet (touch)                                         |
-| ----------------------------------------------- | -------------------------------------------------------------- |
-| Cursor drives the request through the diagram   | Press-and-hold then drag to trace; tap a layer to inspect it   |
-| Magnetic custom cursor that morphs by context   | Native cursorless UI                                           |
-| Magnetic buttons                                | Spring press + ripple + `navigator.vibrate` where supported    |
-| 3D tilt and glare on hover                      | Tilt follows the finger while pressed                          |
-| Illustrations animate on hover                  | The centred carousel card's illustration plays                 |
-| Case study opens as a side panel                | Case study opens as a bottom sheet with drag-to-dismiss        |
-| Top nav with active section, ⌘K palette         | Thumb-zone dock with current hop, plus a bottom-sheet menu     |
-| Lenis inertial scroll, GSAP scrubbed parallax   | Native momentum scroll; optional gyroscope parallax (iOS permission flow) |
+| Desktop (fine pointer)                                                   | Phone / tablet (touch)                                                           |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Cursor drives the request through the diagram                            | Press-and-hold then drag to trace; tap a layer to inspect it                     |
+| Magnetic custom cursor that morphs by context                            | Native cursorless UI                                                             |
+| Magnetic buttons                                                         | Spring press + ripple + `navigator.vibrate` where supported                      |
+| 3D tilt and glare on hover                                               | Tilt follows the finger while pressed                                            |
+| Illustrations animate on hover                                           | The centred carousel card's illustration plays                                   |
+| Case study opens as a side panel                                         | Case study opens as a bottom sheet with drag-to-dismiss                          |
+| Graph: hover highlights, click pins, drag with inertia, ctrl+scroll zoom | Graph: tap selects (details in a bottom sheet), pinch zoom, opt-in drag & pan    |
+| Portrait card: cursor parallax, tilt and glare                           | Portrait card: tilt follows the finger; optional gyroscope (iOS permission flow) |
+| Top nav with active section, ⌘K palette                                  | Thumb-zone dock with current hop, plus a bottom-sheet menu                       |
+| Lenis inertial scroll, GSAP scrubbed parallax                            | Native momentum scroll; optional gyroscope parallax (iOS permission flow)        |
 
 Keyboard users get a skip link and visible focus everywhere. The diagram responds to ↑/↓/Home/End with a live-region announcement. The skill tabs follow the ARIA tabs pattern. Modals trap focus and close on Esc. ⌘K / Ctrl+K opens the command palette.
 
 `prefers-reduced-motion` is honoured:
+
 - no intro, Lenis, custom cursor or scrubbed parallax
 - reveals become simple fades
 - the diagram is static but still interactive
 
 ### Performance notes
 
-- GSAP, Lenis, the custom cursor, the command palette and the case-study sheet load after first paint or idle.
+- GSAP, Lenis, the custom cursor, the command palette, the case-study sheet, the skill sheet and the connection graph (d3-force, about 12 KB gzipped) load after first paint, after idle, or when their section approaches.
+- Motion runs through `LazyMotion` (`m` components), so its features load asynchronously.
+- The hero portrait is the LCP image: `priority`, `fetchPriority="high"`, AVIF/WebP at q70, tight `sizes`.
 - Only `transform` and `opacity` are animated. Loops pause when off-screen or when the tab is hidden.
-- The intro overlay sits above an already-painted hero, so it doesn't delay LCP. It is skipped before paint on repeat visits.
+- The intro overlay (≥768px only) sits above an already-painted hero. It is skipped before paint on phones, on repeat visits and with reduced motion.
+- The custom cursor and the left progress rail exist only on fine pointers at 1280px and wider.
