@@ -4,9 +4,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useAnimatedAtmosphere } from "@/lib/atmosphere";
 
-export type LiveKind = "flow" | "signals" | "constellation";
+export type LiveKind = "signals" | "constellation";
 
-const FlowField = dynamic(() => import("./FlowField"), { ssr: false });
 const SignalPaths = dynamic(() => import("./SignalPaths"), { ssr: false });
 const Constellation = dynamic(() => import("./Constellation"), { ssr: false });
 
@@ -85,7 +84,6 @@ export function AtmosphereLive({ kind, spotlight }: { kind?: LiveKind; spotlight
   return (
     <div ref={ref} className="absolute inset-0">
       {spotlight && <div className="atm-spot" />}
-      {show && kind === "flow" && <FlowField />}
       {show && kind === "signals" && <SignalPaths />}
       {show && kind === "constellation" && <Constellation />}
     </div>

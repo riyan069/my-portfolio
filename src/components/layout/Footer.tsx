@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pt-14 pb-32 lg:pb-14">
+    <footer className="relative border-t border-line pt-14 pb-32 lg:pb-14">
       <div className="container-x grid gap-10 md:grid-cols-12">
         <div className="md:col-span-6">
           <div className="flex items-center gap-4">

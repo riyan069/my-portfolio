@@ -1,4 +1,5 @@
 import { Intro } from "@/components/layout/Intro";
+import { GlobalAtmosphere } from "@/components/atmosphere/GlobalAtmosphere";
 import { MediaProvider } from "@/components/providers/MediaContext";
 import { getProjectMedia } from "@/lib/project-media";
 import { Nav } from "@/components/layout/Nav";
@@ -20,6 +21,7 @@ export default async function Home() {
   return (
     <MediaProvider value={media}>
       <Intro />
+      <GlobalAtmosphere />
       <Nav />
       <RequestTrace />
       <main id="main">

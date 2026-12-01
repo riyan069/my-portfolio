@@ -4,7 +4,6 @@ import { AtmosphereLive, type LiveKind } from "./AtmosphereLive";
 export type AtmosphereKind = "hero" | "about" | "proof" | "stack" | "journey" | "approach" | "contact";
 
 const LIVE: Partial<Record<AtmosphereKind, LiveKind>> = {
-  hero: "flow",
   proof: "signals",
   stack: "constellation",
 };
@@ -26,7 +25,6 @@ export function Atmosphere({ kind, className }: { kind: AtmosphereKind; classNam
       <div className={`atm-static atm-${kind}`} />
       {kind === "contact" && <div className="atm-horizon" />}
       <AtmosphereLive kind={live} spotlight={kind !== "hero"} />
-      <div className="atm-vignette" />
     </div>
   );
 }

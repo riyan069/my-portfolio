@@ -32,7 +32,7 @@ export function Proof() {
     <section
       id="proof"
       aria-labelledby="proof-heading"
-      className="relative isolate border-t border-line bg-bg-elev py-28 md:py-40"
+      className="relative isolate border-t border-line bg-bg-elev/35 py-28 md:py-40"
     >
       <Atmosphere kind="proof" />
       <ProofMotion />
