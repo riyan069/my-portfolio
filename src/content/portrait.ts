@@ -2,9 +2,11 @@
 export const portrait = {
   available: true,
   cutout: true,
-  src: "/images/riyan-portrait.webp",
+  src: "/images/riyan-portrait.png",
+  avif: "/images/riyan-portrait-600.avif 600w, /images/riyan-portrait-1000.avif 1000w",
+  webp: "/images/riyan-portrait-600.webp 600w, /images/riyan-portrait-1000.webp 1000w",
   width: 1000,
   height: 1180,
   blurDataURL:
-    "data:image/webp;base64,UklGRnoBAABXRUJQVlA4WAoAAAAQAAAADwAAEgAAQUxQSLYAAAABgFrbtmtl3/feGF+DAolKLqOxyNxAVFHRQFYUgaWD3AIq5+Sy4oazCD92EBETIEmZ03+n8k55y9DyYK7ymbqOvwLhtEeZJKfmc5L5yKRySbmGCWYWmCuTqfsbg8CUCklOOiZCYk55mdIJCQJrZeS0S8QSI+Uytd+SIkeqWGiLENhSUSYraZ4Y2S9UOGW5U9MekcRaIeVObasvGJC4WmlVx84nZvxPxuv2IxYT5VMEC0a1Fo1GA1ZQOCCeAAAAEAQAnQEqEAATAD7RVKNLqCSjIbAIAQAaCUek4xjyD4C2/xayKeRzqAAA/uyMEaYP1cyfnyW7sKbEoWTCMNeHswMY8aJLYfjCNS7W/ekkd1IWCJFm4nbes7LG0TuiFj0X31eUa6h09ZrJdGICg+lB90pOv6j1F/ccHGGJI/6lSh2qW2TZ4qqaxUaBbiXXtOtHiLeBZlJsL/WtvviMAAA=",
+    "data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAADwAAEgAAQUxQSLsAAAABgFvbtmplX/njhwwiBhHZH2RkEJJSAAUQuUcU4A41ENOAawOE7hK6c865G/naQURMAAB4h/8O+R18TfNQY0B+j/qtF+H3URM8AIfqA1r6FrYhAAhooaZEYX8ej4YPJlLYjgjAAVtU0tiFkCe7TyOFE3ngsExlMrbm88id0ZR7KBgxRRHOIebxWfRQlRsZRAcfHKpWqDRORCA41I3cMZE0ngzXIrf0xJT43xLvFy+Z1JjflEySWGzSxEoDAFZQOCCeAAAA8AMAnQEqEAATAD7RVKNLqCSjIbAIAQAaCWQ9JxjFBKVrS7Z4WTHrAAD+7x6Y/FWHGeMwUt4fFsBECf2FYRBNRkEt2rd2YYvryOc68uSykmlFg3+SlOtk6XxlpCQTljWS1sulM4uR9mA22FUV3xbmr/DVPl5fWqltwFtuYOBw24RyVyqcRrU2Uuzq47eK+FrGO+fxNi5Oz1ukz1uAAAA=",
 } as const;

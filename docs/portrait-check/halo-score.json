@@ -1,0 +1,12 @@
+{
+  "export": [
+    1000,
+    1180
+  ],
+  "cg_iterations": 296,
+  "ring_luminance": 0.1246,
+  "hair_core_luminance": 0.0991,
+  "halo_score": 0.0256,
+  "threshold": 0.03,
+  "pass": true
+}

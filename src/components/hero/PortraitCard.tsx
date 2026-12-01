@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { availability, person, profileCard } from "@/content/site";
 import { portrait } from "@/content/portrait";
 import { TiltCard } from "@/components/interaction/TiltCard";
@@ -12,6 +11,8 @@ import { GyroParallax } from "./GyroParallax";
  * Desktop: cursor parallax + 3D tilt + glare. Touch: tilt follows the finger,
  * optional gyroscope. Load: a soft scan-line wipe (skipped for reduced motion).
  */
+const SIZES = "(min-width: 640px) 26rem, 92vw";
+
 export function PortraitCard() {
   return (
     <GyroParallax>
@@ -32,19 +33,31 @@ export function PortraitCard() {
           <div className="portrait-stage relative aspect-[4/4.4] overflow-hidden">
             <Contours className="portrait-contours absolute inset-[-6%] h-[112%] w-[112%] text-[#f3d9c4]" />
             {portrait.available ? (
-              <Image
-                src={portrait.src}
-                alt={profileCard.alt}
-                width={portrait.width}
-                height={portrait.height}
-                priority
-                quality={70}
-                fetchPriority="high"
-                placeholder="blur"
-                blurDataURL={portrait.blurDataURL}
-                sizes="(min-width: 640px) 26rem, 92vw"
-                className="portrait-img absolute inset-x-0 bottom-0 mx-auto h-[96%] w-auto max-w-none object-contain object-bottom"
-              />
+              <>
+                {/* preload the LCP image (React hoists this into <head>) */}
+                <link
+                  rel="preload"
+                  as="image"
+                  type="image/avif"
+                  imageSrcSet={portrait.avif}
+                  imageSizes={SIZES}
+                  fetchPriority="high"
+                />
+                {/* pre-encoded AVIF/WebP (4:4:4, high alpha quality): no optimizer re-encode smearing the hair edge */}
+                <picture>
+                  <source type="image/avif" srcSet={portrait.avif} sizes={SIZES} />
+                  <source type="image/webp" srcSet={portrait.webp} sizes={SIZES} />
+                  <img
+                    src={portrait.src}
+                    alt={profileCard.alt}
+                    width={portrait.width}
+                    height={portrait.height}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="portrait-img absolute inset-x-0 bottom-0 mx-auto h-[96%] w-auto max-w-none object-contain object-bottom"
+                  />
+                </picture>
+              </>
             ) : (
               <div
                 className="absolute inset-0 grid place-items-center font-mono text-xs text-subtle"

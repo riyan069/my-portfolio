@@ -95,16 +95,31 @@ async function icon(size, out) {
     .toFile(path.join(ROOT, out));
 }
 
-// 1) Hero portrait (head & shoulders from the cut-out), ≥2× its ~416px display width
-const box = {
-  left: Math.round(PORTRAIT[0] * W),
-  top: Math.round(PORTRAIT[1] * H),
-  width: Math.round((PORTRAIT[2] - PORTRAIT[0]) * W),
-  height: Math.round((PORTRAIT[3] - PORTRAIT[1]) * H),
-};
-const heroBuf = await sharp(source).extract(box).resize(1000, null, { kernel: "lanczos3" }).png().toBuffer();
+// 1) Hero portrait. Prefer the strand-level master from scripts/make-portrait.py
+//    (alpha-bled, decontaminated); otherwise crop the matte.
+const MASTER = path.join(ROOT, "assets/photo/riyan-portrait-master.png");
+let heroBuf;
+if (await exists(MASTER)) {
+  heroBuf = await sharp(MASTER).png().toBuffer();
+} else {
+  const box = {
+    left: Math.round(PORTRAIT[0] * W),
+    top: Math.round(PORTRAIT[1] * H),
+    width: Math.round((PORTRAIT[2] - PORTRAIT[0]) * W),
+    height: Math.round((PORTRAIT[3] - PORTRAIT[1]) * H),
+  };
+  heroBuf = await sharp(source).extract(box).resize(1000, null, { kernel: "lanczos3" }).png().toBuffer();
+}
 const heroMeta = await sharp(heroBuf).metadata();
-await sharp(heroBuf).webp({ quality: 90, alphaQuality: 95, effort: 6 }).toFile(path.join(ROOT, "public/images/riyan-portrait.webp"));
+// Pre-encoded at high quality so no optimizer re-encodes (and smears) the hair edge:
+// AVIF 4:4:4 (no chroma subsampling on the edge), WebP with near-lossless alpha.
+const variants = [];
+for (const w of [600, 1000]) {
+  const img = sharp(heroBuf).resize(w, null, { kernel: "lanczos3" });
+  await img.clone().avif({ quality: 72, chromaSubsampling: "4:4:4", effort: 6 }).toFile(path.join(ROOT, `public/images/riyan-portrait-${w}.avif`));
+  await img.clone().webp({ quality: 92, alphaQuality: 100, smartSubsample: true, effort: 6 }).toFile(path.join(ROOT, `public/images/riyan-portrait-${w}.webp`));
+  variants.push(w);
+}
 await sharp(heroBuf).png({ compressionLevel: 9 }).toFile(path.join(ROOT, "public/images/riyan-portrait.png"));
 const blur = await sharp(heroBuf).resize(16).webp({ quality: 50 }).toBuffer();
 
@@ -128,7 +143,9 @@ await sharp(await fullFrame(520, Math.round((520 * H) / W)))
 await writeMeta({
   available: true,
   cutout: hasMatte,
-  src: "/images/riyan-portrait.webp",
+  src: "/images/riyan-portrait.png",
+  avif: variants.map((w) => `/images/riyan-portrait-${w}.avif ${w}w`).join(", "),
+  webp: variants.map((w) => `/images/riyan-portrait-${w}.webp ${w}w`).join(", "),
   width: heroMeta.width,
   height: heroMeta.height,
   blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
