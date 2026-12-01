@@ -38,7 +38,7 @@ export function CopyEmail() {
         </span>
         <span
           aria-hidden="true"
-          className="mt-2 block h-px w-full origin-left scale-x-[0.25] bg-accent transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+          className="mt-2 block h-px w-full origin-left scale-x-[0.25] bg-accent transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
         />
       </button>
       <div className="flex items-center gap-4 font-mono text-[0.75rem]">
