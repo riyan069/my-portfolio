@@ -28,7 +28,8 @@ export function Scramble({ text, className, delay = 0, replayOnHover = false }: 
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     cancelAnimationFrame(frame.current);
     const start = performance.now();
-    const duration = Math.min(900, 240 + text.length * 28);
+    // short: resolves in < 600ms so labels never sit on noise
+    const duration = Math.min(550, 160 + text.length * 16);
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
       const settled = Math.floor(p * text.length);

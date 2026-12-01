@@ -20,6 +20,7 @@ type Props = {
 export function SplitText({ text, id, className, as = "h2", delay = 0, italic = [] }: Props) {
   const Tag = motion[as];
   const words = text.split(" ");
+  const italicSet = new Set(italic.map((w) => w.replace(/[.,]/g, "")));
   return (
     <Tag
       id={id}
@@ -31,9 +32,13 @@ export function SplitText({ text, id, className, as = "h2", delay = 0, italic = 
       transition={{ staggerChildren: 0.045, delayChildren: delay }}
     >
       {words.map((word, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-top">
+        <span
+          key={i}
+          aria-hidden="true"
+          className="-mx-[0.06em] -mb-[0.14em] inline-block overflow-hidden px-[0.06em] pt-[0.02em] pb-[0.2em] align-top"
+        >
           <motion.span
-            className={cn("inline-block", italic.includes(word.replace(/[.,]/g, "")) && "italic")}
+            className={cn("inline-block", italicSet.has(word.replace(/[.,]/g, "")) && "italic")}
             variants={{
               hidden: { y: "110%" },
               show: { y: "0%", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },

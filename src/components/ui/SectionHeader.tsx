@@ -21,7 +21,7 @@ export function SectionHeader({ id, heading, intro, italic, className }: Props) 
       <p className="flex items-center gap-3 eyebrow">
         <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
         <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-        <Scramble text={`${s.path} · ${s.label}`} />
+        <Scramble text={s.label.toLowerCase() === s.path.slice(1) ? s.path : `${s.path} · ${s.label}`} />
       </p>
       <SplitText
         as="h2"
