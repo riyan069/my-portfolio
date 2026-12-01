@@ -1,12 +1,9 @@
-import { cacheLife } from "next/cache";
 
 /**
  * Loads a Google Font subset (TTF) for ImageResponse at build time.
  * Returns null on failure so OG generation never breaks the build.
  */
 export async function loadGoogleFont(family: string, text: string, ital = false): Promise<ArrayBuffer | null> {
-  "use cache";
-  cacheLife("max");
   try {
     const spec = ital ? `${family.replace(/ /g, "+")}:ital@1` : family.replace(/ /g, "+");
     const css = await fetch(

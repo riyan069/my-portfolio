@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import { cacheLife } from "next/cache";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { person } from "@/content/site";
@@ -8,6 +7,7 @@ import { loadGoogleFont } from "@/lib/og-font";
 export const alt = `${person.name} — ${person.title}, ${person.subtitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 const BG = "#0c0d0f";
 const FG = "#ece8e1";
@@ -15,10 +15,8 @@ const MUTED = "#8c877f";
 const LINE = "rgba(236,232,225,0.14)";
 const ACCENT = "#ff7a2f";
 
-/** Build-time assets, cached so the image is prerendered statically. */
+/** Build-time assets: the route is static, so this runs once during `next build`. */
 async function assets() {
-  "use cache";
-  cacheLife("max");
   const [serif, serifItalic, photo] = await Promise.all([
     loadGoogleFont("Instrument Serif", ""),
     loadGoogleFont("Instrument Serif", "", true),

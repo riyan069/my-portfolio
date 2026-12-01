@@ -17,8 +17,8 @@ import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { Resume } from "@/components/sections/Resume";
 
-export default async function Home() {
-  const media = await getProjectMedia();
+export default function Home() {
+  const media = getProjectMedia();
   return (
     <MediaProvider value={media}>
       <Intro />

@@ -13,7 +13,6 @@ const sha = (() => {
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
   // hide the dev-only Next.js indicator ("N" button) — it isn't part of the site
   devIndicators: false,
   env: { NEXT_PUBLIC_BUILD_SHA: sha, NEXT_PUBLIC_BUILD_TIME: new Date().toISOString() },
@@ -41,7 +40,6 @@ const nextConfig: NextConfig = {
   // pre-optimized at build time instead (portrait: scripts/process-portrait.mjs,
   // screenshots: WebP), so serve them as-is.
   images: { unoptimized: true },
-  partialPrefetching: true,
   turbopack: {
     root: process.cwd(),
     rules: {

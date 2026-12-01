@@ -13,7 +13,8 @@
     "portrait": "node scripts/process-portrait.mjs",
     "pdf-worker": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
-    "predev": "node scripts/copy-pdf-worker.mjs"
+    "predev": "node scripts/copy-pdf-worker.mjs",
+    "media": "node scripts/project-media.mjs"
   },
   "dependencies": {
     "d3-force": "^3.0.1",

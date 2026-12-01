@@ -1,5 +1,4 @@
 import { connection } from "next/server";
-import { cacheLife } from "next/cache";
 import { proof } from "@/content/site";
 
 export type StatusPayload = {
@@ -12,10 +11,8 @@ export type StatusPayload = {
   checkedAt: string;
 };
 
-/** Real reachability check of the live product, cached for 60s server-side. */
+/** Real reachability check of the live product, cached 60s at the edge via Cache-Control. */
 async function checkStatus(): Promise<StatusPayload> {
-  "use cache";
-  cacheLife({ stale: 30, revalidate: 60, expire: 300 });
   const started = performance.now();
   try {
     const res = await fetch(proof.url, {
