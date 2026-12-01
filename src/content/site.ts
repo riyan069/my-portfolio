@@ -141,8 +141,9 @@ export const availability = {
 export const profileCard = {
   status: "200 OK",
   type: "profile",
-  role: "Software Engineer Intern · CSE-Tech",
-  meta: ["Dhaka, BD", "DIU CSE '28", "Java · Spring · React"],
+  /** Factual, non-redundant caption (the current role lives in About + Journey). */
+  caption: "Dhaka, BD · DIU CSE '28",
+  tags: ["Java", "Spring Boot", "React", "MySQL"],
   alt: "Portrait of G.M. Shahariyar Riyan",
 };
 
@@ -197,7 +198,7 @@ export const about = {
   facts: [
     { key: "location", value: "Dhaka, Bangladesh" },
     { key: "education", value: "B.Sc. CSE · DIU · class of '28" },
-    { key: "role", value: "Software Engineer Intern · CSE-Tech" },
+    { key: "now", value: "Software Engineer Intern at CSE-Tech, since Aug 2026" },
     { key: "languages", value: "Bangla, English" },
     { key: "founder", value: "DIU Notes (diunotes.com)" },
     { key: "focus", value: "Java backend · full-stack" },
