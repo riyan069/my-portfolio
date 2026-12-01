@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container-x grid gap-10 md:grid-cols-12">
         <div className="md:col-span-6">
           <div className="flex items-center gap-4">
-            <BrandMark size={44} wordmark={false} />
+            <BrandMark size={40} wordmark={false} />
             <p className="font-display text-3xl tracking-tight">{person.name}</p>
           </div>
           <p className="mt-2 max-w-sm text-sm text-subtle">{sectionCopy.footer.note}</p>

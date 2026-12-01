@@ -19,7 +19,7 @@ export default function NotFound() {
         aria-label="gm.riyan — home"
         className="absolute top-5 left-[var(--gutter)] flex min-h-11 items-center rounded-full"
       >
-        <BrandMark size={30} />
+        <BrandMark size={28} />
       </Link>
       <div className="mx-auto w-full max-w-3xl px-[var(--gutter)] py-24">
         <p className="font-mono text-sm text-accent">← HTTP/2 404 NOT_FOUND</p>

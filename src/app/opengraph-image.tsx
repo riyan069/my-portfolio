@@ -70,6 +70,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           width: 380,
+          alignSelf: "center",
           borderRadius: 28,
           border: `1px solid ${LINE}`,
           overflow: "hidden",
@@ -92,14 +93,14 @@ export default async function OpengraphImage() {
         <div
           style={{
             display: "flex",
-            flex: 1,
+            height: 401,
             alignItems: "flex-end",
             justifyContent: "center",
-            background: "radial-gradient(70% 60% at 50% 42%, #6a3620 0%, #2a1812 55%, #120e0d 100%)",
+            background: "#120e0d",
           }}
         >
           {src && (
-            <img src={src} alt="" width={380} height={449} style={{ objectFit: "cover", objectPosition: "top" }} />
+            <img src={src} alt="" width={380} height={401} style={{ objectFit: "contain", objectPosition: "bottom" }} />
           )}
         </div>
       </div>

@@ -46,7 +46,7 @@ export function Nav() {
           className="flex min-h-11 items-center rounded-full"
           aria-label="gm.riyan — back to top"
         >
-          <BrandMark size={30} />
+          <BrandMark size={28} />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
