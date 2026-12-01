@@ -6,11 +6,7 @@ import { person } from "@/content/site";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 
-type Status =
-  | { kind: "idle" }
-  | { kind: "sending" }
-  | { kind: "sent" }
-  | { kind: "error"; message: string };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -65,7 +61,13 @@ export function ContactForm() {
     "mt-2 block w-full rounded-xl border bg-bg-elev px-4 py-3 text-[1rem] text-fg placeholder:text-subtle/70 transition-colors focus:border-accent focus:outline-none";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-surface p-6 sm:p-8" aria-describedby="form-status">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-2xl border border-line bg-surface p-6 sm:p-8"
+      aria-describedby="form-status"
+    >
       <div className="mb-6 flex items-center justify-between font-mono text-[0.72rem] text-subtle">
         <span>
           <span className="text-accent">POST</span> /api/contact
@@ -75,7 +77,9 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf-name" className="font-mono text-[0.72rem] text-muted">name</label>
+          <label htmlFor="cf-name" className="font-mono text-[0.72rem] text-muted">
+            name
+          </label>
           <input
             id="cf-name"
             name="name"
@@ -85,10 +89,16 @@ export function ContactForm() {
             aria-describedby={errors.name ? "cf-name-err" : undefined}
             className={cn(field, errors.name ? "border-accent" : "border-line")}
           />
-          {errors.name && <p id="cf-name-err" className="mt-1.5 text-sm text-accent">{errors.name}</p>}
+          {errors.name && (
+            <p id="cf-name-err" className="mt-1.5 text-sm text-accent">
+              {errors.name}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="cf-email" className="font-mono text-[0.72rem] text-muted">email</label>
+          <label htmlFor="cf-email" className="font-mono text-[0.72rem] text-muted">
+            email
+          </label>
           <input
             id="cf-email"
             name="email"
@@ -100,11 +110,17 @@ export function ContactForm() {
             aria-describedby={errors.email ? "cf-email-err" : undefined}
             className={cn(field, errors.email ? "border-accent" : "border-line")}
           />
-          {errors.email && <p id="cf-email-err" className="mt-1.5 text-sm text-accent">{errors.email}</p>}
+          {errors.email && (
+            <p id="cf-email-err" className="mt-1.5 text-sm text-accent">
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
       <div className="mt-5">
-        <label htmlFor="cf-message" className="font-mono text-[0.72rem] text-muted">message</label>
+        <label htmlFor="cf-message" className="font-mono text-[0.72rem] text-muted">
+          message
+        </label>
         <textarea
           id="cf-message"
           name="message"
@@ -114,7 +130,11 @@ export function ContactForm() {
           aria-describedby={errors.message ? "cf-message-err" : undefined}
           className={cn(field, "resize-y", errors.message ? "border-accent" : "border-line")}
         />
-        {errors.message && <p id="cf-message-err" className="mt-1.5 text-sm text-accent">{errors.message}</p>}
+        {errors.message && (
+          <p id="cf-message-err" className="mt-1.5 text-sm text-accent">
+            {errors.message}
+          </p>
+        )}
       </div>
 
       {/* Honeypot: invisible to people, tempting to bots */}
@@ -130,7 +150,9 @@ export function ContactForm() {
           {status.kind === "error" && (
             <span className="text-accent">
               {status.message}{" "}
-              <a className="underline" href={`mailto:${person.email}`}>Email me</a>
+              <a className="underline" href={`mailto:${person.email}`}>
+                Email me
+              </a>
             </span>
           )}
         </p>

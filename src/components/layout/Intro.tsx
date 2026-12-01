@@ -64,7 +64,8 @@ export function Intro() {
                 className="intro-line whitespace-pre"
                 style={{
                   animationDelay: `${i * 320}ms`,
-                  color: line.tone === "accent" ? "var(--accent)" : line.tone === "muted" ? "var(--fg-subtle)" : "var(--fg)",
+                  color:
+                    line.tone === "accent" ? "var(--accent)" : line.tone === "muted" ? "var(--fg-subtle)" : "var(--fg)",
                 }}
               >
                 {line.text}

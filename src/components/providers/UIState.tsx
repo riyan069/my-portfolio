@@ -21,9 +21,6 @@ export function useUI(): UIState {
 export function UIProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [project, openProject] = useState<string | null>(null);
-  const value = useMemo(
-    () => ({ paletteOpen, setPaletteOpen, project, openProject }),
-    [paletteOpen, project],
-  );
+  const value = useMemo(() => ({ paletteOpen, setPaletteOpen, project, openProject }), [paletteOpen, project]);
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
 }

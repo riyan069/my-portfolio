@@ -113,7 +113,7 @@ export default function Cursor() {
       <div
         ref={ring}
         data-mode="default"
-        className="cursor-ring absolute left-0 top-0 opacity-0 transition-opacity duration-300"
+        className="cursor-ring absolute top-0 left-0 opacity-0 transition-opacity duration-300"
       >
         <div className="cursor-ring-shape">
           <span ref={label} className="cursor-label" />
@@ -122,7 +122,7 @@ export default function Cursor() {
       <div
         ref={dot}
         data-mode="default"
-        className="cursor-dot absolute left-0 top-0 opacity-0 transition-opacity duration-300"
+        className="cursor-dot absolute top-0 left-0 opacity-0 transition-opacity duration-300"
       />
     </div>
   );

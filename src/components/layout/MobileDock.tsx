@@ -20,7 +20,10 @@ export function MobileDock() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const idx = Math.max(0, sections.findIndex((s) => s.id === active));
+  const idx = Math.max(
+    0,
+    sections.findIndex((s) => s.id === active),
+  );
   const current = sections[idx];
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export function MobileDock() {
 
   return (
     <div data-print-hide className="lg:hidden">
-      <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pointer-events-none">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-line-strong bg-surface/85 p-1.5 shadow-[var(--shadow)] backdrop-blur-xl">
           <span className="flex h-11 items-center gap-2 px-3 font-mono text-[0.72rem]" aria-live="polite">
             <span className="text-accent">{String(idx + 1).padStart(2, "0")}</span>
@@ -60,7 +63,7 @@ export function MobileDock() {
             }}
             aria-haspopup="dialog"
             aria-expanded={open}
-            className="flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-sm font-medium text-bg active:scale-95 transition-transform"
+            className="flex h-11 items-center gap-2 rounded-full bg-fg px-4 text-sm font-medium text-bg transition-transform active:scale-95"
           >
             Menu
           </button>
@@ -118,7 +121,11 @@ export function MobileDock() {
                 ))}
               </ol>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <a href={person.resume} download className="flex min-h-12 items-center justify-center rounded-full bg-accent text-sm font-medium text-accent-fg active:scale-95 transition-transform">
+                <a
+                  href={person.resume}
+                  download
+                  className="flex min-h-12 items-center justify-center rounded-full bg-accent text-sm font-medium text-accent-fg transition-transform active:scale-95"
+                >
                   Resume
                 </a>
                 <button
@@ -127,7 +134,7 @@ export function MobileDock() {
                     setOpen(false);
                     setPaletteOpen(true);
                   }}
-                  className="flex min-h-12 items-center justify-center rounded-full border border-line-strong text-sm active:scale-95 transition-transform"
+                  className="flex min-h-12 items-center justify-center rounded-full border border-line-strong text-sm transition-transform active:scale-95"
                 >
                   Search…
                 </button>

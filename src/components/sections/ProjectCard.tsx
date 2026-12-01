@@ -28,12 +28,20 @@ export function ProjectCard({ project, index, onOpen, featured, playing }: Props
           featured && "lg:flex-row",
         )}
       >
-        <div className={cn("relative overflow-hidden border-b border-line", featured && "lg:w-[58%] lg:shrink-0 lg:border-r lg:border-b-0")}>
+        <div
+          className={cn(
+            "relative overflow-hidden border-b border-line",
+            featured && "lg:w-[58%] lg:shrink-0 lg:border-r lg:border-b-0",
+          )}
+        >
           <ProjectCover
             slug={project.slug}
             name={project.name}
             image={project.image}
-            className={cn("transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.03]", featured && "lg:aspect-auto lg:h-full lg:min-h-[26rem]")}
+            className={cn(
+              "transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.03]",
+              featured && "lg:aspect-auto lg:h-full lg:min-h-[26rem]",
+            )}
           />
           <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-line bg-bg/80 px-2.5 py-1 font-mono text-[0.68rem] text-muted backdrop-blur">
             <span
@@ -47,7 +55,12 @@ export function ProjectCard({ project, index, onOpen, featured, playing }: Props
           <p className="font-mono text-[0.7rem] text-subtle">
             <span className="text-accent">{String(index + 1).padStart(2, "0")}</span> · {project.role}
           </p>
-          <h3 className={cn("mt-3 font-display leading-[1] tracking-tight", featured ? "text-[clamp(2.2rem,4vw,3.4rem)]" : "text-[2.1rem]")}>
+          <h3
+            className={cn(
+              "mt-3 font-display leading-[1] tracking-tight",
+              featured ? "text-[clamp(2.2rem,4vw,3.4rem)]" : "text-[2.1rem]",
+            )}
+          >
             {/* Full-card hit area: the heading button stretches over the card */}
             <button
               type="button"
@@ -63,7 +76,7 @@ export function ProjectCard({ project, index, onOpen, featured, playing }: Props
               {project.name}
             </button>
           </h3>
-          <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed text-muted text-pretty">{project.tagline}</p>
+          <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-muted">{project.tagline}</p>
           <div className="mt-6 flex flex-wrap gap-1.5">
             {shown.map((t) => (
               <Chip key={t}>{t}</Chip>
@@ -72,7 +85,9 @@ export function ProjectCard({ project, index, onOpen, featured, playing }: Props
           </div>
           <p className="mt-auto flex items-center gap-2 pt-7 font-mono text-[0.75rem] text-subtle transition-colors group-hover:text-accent">
             {sectionCopy.projects.open}
-            <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">
+              →
+            </span>
           </p>
         </div>
       </article>

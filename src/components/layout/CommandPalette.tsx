@@ -59,17 +59,55 @@ export default function CommandPalette() {
           );
         },
       },
-      { id: "resume", group: "Actions", method: "GET", label: "Download resume (PDF)", path: person.resume, run: () => window.open(person.resume, "_blank") },
-      { id: "theme", group: "Actions", method: "POST", label: "Toggle light / dark theme", path: "/theme", run: toggleTheme },
-      { id: "diunotes", group: "Links", method: "OPEN", label: "DIU Notes (live)", path: proof.host, run: () => window.open(proof.url, "_blank", "noopener") },
-      { id: "github", group: "Links", method: "OPEN", label: "GitHub", path: "github.com/riyan069", run: () => window.open(person.social.github, "_blank", "noopener") },
-      { id: "linkedin", group: "Links", method: "OPEN", label: "LinkedIn", path: "linkedin.com/in/…", run: () => window.open(person.social.linkedin, "_blank", "noopener") },
+      {
+        id: "resume",
+        group: "Actions",
+        method: "GET",
+        label: "Download resume (PDF)",
+        path: person.resume,
+        run: () => window.open(person.resume, "_blank"),
+      },
+      {
+        id: "theme",
+        group: "Actions",
+        method: "POST",
+        label: "Toggle light / dark theme",
+        path: "/theme",
+        run: toggleTheme,
+      },
+      {
+        id: "diunotes",
+        group: "Links",
+        method: "OPEN",
+        label: "DIU Notes (live)",
+        path: proof.host,
+        run: () => window.open(proof.url, "_blank", "noopener"),
+      },
+      {
+        id: "github",
+        group: "Links",
+        method: "OPEN",
+        label: "GitHub",
+        path: "github.com/riyan069",
+        run: () => window.open(person.social.github, "_blank", "noopener"),
+      },
+      {
+        id: "linkedin",
+        group: "Links",
+        method: "OPEN",
+        label: "LinkedIn",
+        path: "linkedin.com/in/…",
+        run: () => window.open(person.social.linkedin, "_blank", "noopener"),
+      },
     ],
     [scrollTo, openProject],
   );
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/^(get|post|open)\s+/, "");
+    const q = query
+      .trim()
+      .toLowerCase()
+      .replace(/^(get|post|open)\s+/, "");
     if (!q) return commands;
     return commands.filter((c) => `${c.label} ${c.path} ${c.group}`.toLowerCase().includes(q));
   }, [commands, query]);
@@ -166,16 +204,29 @@ export default function CommandPalette() {
                 />
                 <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.65rem] text-subtle">esc</kbd>
               </div>
-              <ul ref={listRef} id="cmdk-list" role="listbox" aria-label="Results" data-lenis-prevent className="max-h-[50vh] overflow-y-auto overscroll-contain p-2">
+              <ul
+                ref={listRef}
+                id="cmdk-list"
+                role="listbox"
+                aria-label="Results"
+                data-lenis-prevent
+                className="max-h-[50vh] overflow-y-auto overscroll-contain p-2"
+              >
                 {results.length === 0 && (
-                  <li className="px-3 py-8 text-center font-mono text-sm text-subtle">404 · no route matches “{query}”</li>
+                  <li className="px-3 py-8 text-center font-mono text-sm text-subtle">
+                    404 · no route matches “{query}”
+                  </li>
                 )}
                 {results.map((c, i) => {
                   const header = c.group !== lastGroup ? c.group : null;
                   lastGroup = c.group;
                   return (
                     <li key={c.id} role="presentation">
-                      {header && <p className="px-3 pt-3 pb-1 font-mono text-[0.65rem] uppercase tracking-wider text-subtle">{header}</p>}
+                      {header && (
+                        <p className="px-3 pt-3 pb-1 font-mono text-[0.65rem] tracking-wider text-subtle uppercase">
+                          {header}
+                        </p>
+                      )}
                       <div
                         id={`cmd-${c.id}`}
                         role="option"
@@ -188,7 +239,11 @@ export default function CommandPalette() {
                           i === cursor ? "bg-accent-soft text-fg" : "text-muted",
                         )}
                       >
-                        <span className={cn("w-10 font-mono text-[0.65rem]", i === cursor ? "text-accent" : "text-subtle")}>{c.method}</span>
+                        <span
+                          className={cn("w-10 font-mono text-[0.65rem]", i === cursor ? "text-accent" : "text-subtle")}
+                        >
+                          {c.method}
+                        </span>
                         <span className="text-[0.95rem]">{c.label}</span>
                         <span className="ml-auto truncate font-mono text-[0.7rem] text-subtle">{c.path}</span>
                       </div>

@@ -63,7 +63,11 @@ export function RequestTrace() {
 
           <ol>
             {sections.map((s, i) => (
-              <li key={s.id} className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: `${(hops[i] ?? 0) * 100}%` }}>
+              <li
+                key={s.id}
+                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
+                style={{ top: `${(hops[i] ?? 0) * 100}%` }}
+              >
                 <a
                   href={`#${s.id}`}
                   onClick={(e) => {
@@ -76,12 +80,14 @@ export function RequestTrace() {
                   <span
                     className={cn(
                       "size-[7px] rounded-full border transition-all duration-300",
-                      active === s.id ? "scale-125 border-accent bg-accent" : "border-line-strong bg-bg group-hover:border-fg",
+                      active === s.id
+                        ? "scale-125 border-accent bg-accent"
+                        : "border-line-strong bg-bg group-hover:border-fg",
                     )}
                   />
                   <span
                     className={cn(
-                      "pointer-events-none absolute left-7 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 font-mono text-[0.68rem] transition-all duration-300",
+                      "pointer-events-none absolute left-7 rounded-md border border-line bg-surface px-2 py-1 font-mono text-[0.68rem] whitespace-nowrap transition-all duration-300",
                       active === s.id
                         ? "translate-x-0 text-fg opacity-100"
                         : "-translate-x-1 text-muted opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100",

@@ -15,12 +15,12 @@ export function Hero() {
       <div
         data-hero-grid
         aria-hidden="true"
-        className="blueprint absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000_30%,transparent_75%)]"
+        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000_30%,transparent_75%)]"
       />
       <HeroMotion />
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div data-hero-copy className="lg:col-span-7">
-          <p className="eyebrow mb-6 flex items-center gap-3">
+          <p className="mb-6 flex items-center gap-3 eyebrow">
             <span aria-hidden="true" className="h-px w-8 bg-accent" />
             <Scramble text={`GET /${person.handle} · ${person.location}`} delay={300} />
           </p>
@@ -38,9 +38,7 @@ export function Hero() {
           <p className="mt-7 font-mono text-[0.8rem] tracking-wide text-muted sm:text-sm">
             {person.title} <span className="text-subtle">—</span> {person.subtitle}
           </p>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted text-balance sm:text-xl">
-            {person.valueProp}
-          </p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-balance text-muted sm:text-xl">{person.valueProp}</p>
           <div className="mt-9">
             <HeroCtas />
           </div>
@@ -55,7 +53,7 @@ export function Hero() {
 
       <p
         aria-hidden="true"
-        className="eyebrow absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 eyebrow md:flex"
       >
         scroll to follow the request <span className="text-accent">↓</span>
       </p>

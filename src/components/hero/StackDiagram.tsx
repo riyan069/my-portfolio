@@ -139,9 +139,7 @@ export function StackDiagram() {
       if (packetRef.current) packetRef.current.dataset.phase = e.phase;
       if (footerRef.current) {
         footerRef.current.dataset.state =
-          e.phase === "response" || (e.mode !== "auto" && e.active === stackLayers.length - 1)
-            ? "on"
-            : "off";
+          e.phase === "response" || (e.mode !== "auto" && e.active === stackLayers.length - 1) ? "on" : "off";
       }
 
       // active layer = nearest centre within reach
@@ -294,7 +292,10 @@ export function StackDiagram() {
 
       <ol ref={listRef} className="relative px-4 pt-5 pb-3 sm:px-5" aria-label="Layers">
         {/* rail */}
-        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[calc(1rem+11px)] w-px bg-line-strong sm:left-[calc(1.25rem+11px)]" />
+        <span
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 left-[calc(1rem+11px)] w-px bg-line-strong sm:left-[calc(1.25rem+11px)]"
+        />
         <span
           ref={fillRef}
           aria-hidden="true"

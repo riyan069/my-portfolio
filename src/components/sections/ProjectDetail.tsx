@@ -35,7 +35,9 @@ export default function ProjectDetail() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return openProject(null);
       if (e.key !== "Tab" || !panelRef.current) return;
-      const f = panelRef.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled]),[tabindex]:not([tabindex='-1'])");
+      const f = panelRef.current.querySelectorAll<HTMLElement>(
+        "a[href],button:not([disabled]),[tabindex]:not([tabindex='-1'])",
+      );
       if (f.length === 0) return;
       const first = f[0];
       const last = f[f.length - 1];
@@ -103,23 +105,23 @@ export default function ProjectDetail() {
           >
             {/* drag handle zone (phones): the grabber + header start the sheet drag */}
             <div className="shrink-0 touch-none" onPointerDown={(e) => !wide && drag.start(e)}>
-            {!wide && <div aria-hidden="true" className="mx-auto mt-3 h-1 w-10 rounded-full bg-line-strong" />}
-            <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-7">
-              <p className="font-mono text-[0.72rem] text-subtle">
-                <span className="text-accent">GET</span> /work/{project.slug}
-              </p>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => openProject(null)}
-                className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
-                aria-label="Close case study"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
+              {!wide && <div aria-hidden="true" className="mx-auto mt-3 h-1 w-10 rounded-full bg-line-strong" />}
+              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-7">
+                <p className="font-mono text-[0.72rem] text-subtle">
+                  <span className="text-accent">GET</span> /work/{project.slug}
+                </p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={() => openProject(null)}
+                  className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
+                  aria-label="Close case study"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div data-scroll data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain">
@@ -130,7 +132,10 @@ export default function ProjectDetail() {
                 <p className="font-mono text-[0.72rem] text-subtle">
                   <span className="text-accent">{String(idx + 1).padStart(2, "0")}</span> · {project.statusLabel}
                 </p>
-                <h2 id="case-title" className="mt-3 font-display text-[clamp(2.4rem,6vw,3.6rem)] leading-[0.98] tracking-tight">
+                <h2
+                  id="case-title"
+                  className="mt-3 font-display text-[clamp(2.4rem,6vw,3.6rem)] leading-[0.98] tracking-tight"
+                >
                   {project.name}
                 </h2>
                 <p className="mt-3 text-lg text-muted">{project.tagline}</p>
@@ -167,7 +172,9 @@ export default function ProjectDetail() {
                   <ol className="space-y-3">
                     {project.highlights.map((h, i) => (
                       <li key={h} className="grid grid-cols-[2rem_1fr] gap-2">
-                        <span className="font-mono text-xs leading-7 text-accent">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-mono text-xs leading-7 text-accent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -199,10 +206,18 @@ export default function ProjectDetail() {
             </div>
 
             <div className="flex shrink-0 items-center justify-between border-t border-line px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-              <button type="button" onClick={() => go(-1)} className="flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted hover:text-fg">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted hover:text-fg"
+              >
                 ← {projects[(idx - 1 + projects.length) % projects.length].name}
               </button>
-              <button type="button" onClick={() => go(1)} className="flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted hover:text-fg">
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="flex min-h-11 items-center gap-2 rounded-full px-4 font-mono text-xs text-muted hover:text-fg"
+              >
                 {projects[(idx + 1) % projects.length].name} →
               </button>
             </div>
@@ -216,8 +231,8 @@ export default function ProjectDetail() {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-10">
-      <h3 className="eyebrow mb-4">{title}</h3>
-      <div className="text-[1.0625rem] leading-relaxed text-muted text-pretty">{children}</div>
+      <h3 className="mb-4 eyebrow">{title}</h3>
+      <div className="text-[1.0625rem] leading-relaxed text-pretty text-muted">{children}</div>
     </section>
   );
 }

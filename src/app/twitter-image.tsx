@@ -25,54 +25,73 @@ export default async function TwitterImage() {
   ].filter(Boolean) as { name: string; data: ArrayBuffer; style: "normal" | "italic"; weight: 400 }[];
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        background: BG,
+        color: FG,
+        padding: "64px 72px",
+        backgroundImage: `linear-gradient(${LINE} 1px, transparent 1px), linear-gradient(90deg, ${LINE} 1px, transparent 1px)`,
+        backgroundSize: "48px 48px",
+        backgroundPosition: "-1px -1px",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          background: BG,
-          color: FG,
-          padding: "64px 72px",
-          backgroundImage: `linear-gradient(${LINE} 1px, transparent 1px), linear-gradient(90deg, ${LINE} 1px, transparent 1px)`,
-          backgroundSize: "48px 48px",
-          backgroundPosition: "-1px -1px",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          flex: 1,
+          background: "transparent",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, background: "transparent" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, color: MUTED }}>
-            <div style={{ width: 36, height: 2, background: ACCENT }} />
-            GET /riyan · Dhaka, Bangladesh
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", fontFamily: "Serif", lineHeight: 0.92 }}>
-            <div style={{ fontSize: 112, letterSpacing: -2 }}>{title}</div>
-            <div style={{ display: "flex", fontSize: 112, fontStyle: "italic" }}>
-              Riyan<span style={{ color: ACCENT, fontStyle: "normal" }}>.</span>
-            </div>
-          </div>
-          <div style={{ fontSize: 26, color: FG, display: "flex" }}>
-            {person.title} — {person.subtitle}
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, color: MUTED }}>
+          <div style={{ width: 36, height: 2, background: ACCENT }} />
+          GET /riyan · Dhaka, Bangladesh
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Serif", lineHeight: 0.92 }}>
+          <div style={{ fontSize: 112, letterSpacing: -2 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: 112, fontStyle: "italic" }}>
+            Riyan<span style={{ color: ACCENT, fontStyle: "normal" }}>.</span>
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 300, gap: 18, paddingLeft: 40, borderLeft: `1px solid ${LINE}` }}>
-          {stackLayers.map((l, i) => (
-            <div key={l.name} style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 21, color: i === 2 ? FG : MUTED }}>
-              <div
-                style={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: 12,
-                  background: i <= 2 ? ACCENT : "transparent",
-                  border: `2px solid ${i <= 2 ? ACCENT : LINE}`,
-                }}
-              />
-              {l.name}
-            </div>
-          ))}
-          <div style={{ display: "flex", fontSize: 19, color: ACCENT, marginTop: 8 }}>← 200 OK</div>
+        <div style={{ fontSize: 26, color: FG, display: "flex" }}>
+          {person.title} — {person.subtitle}
         </div>
       </div>
-    ),
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          width: 300,
+          gap: 18,
+          paddingLeft: 40,
+          borderLeft: `1px solid ${LINE}`,
+        }}
+      >
+        {stackLayers.map((l, i) => (
+          <div
+            key={l.name}
+            style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 21, color: i === 2 ? FG : MUTED }}
+          >
+            <div
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: 12,
+                background: i <= 2 ? ACCENT : "transparent",
+                border: `2px solid ${i <= 2 ? ACCENT : LINE}`,
+              }}
+            />
+            {l.name}
+          </div>
+        ))}
+        <div style={{ display: "flex", fontSize: 19, color: ACCENT, marginTop: 8 }}>← 200 OK</div>
+      </div>
+    </div>,
     { ...size, fonts: fonts.length ? fonts : undefined },
   );
 }

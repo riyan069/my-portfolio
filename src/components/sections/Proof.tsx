@@ -11,7 +11,7 @@ import { ProofMotion } from "./ProofMotion";
 function List({ title, items, index }: { title: string; items: readonly string[]; index: string }) {
   return (
     <Reveal>
-      <h3 className="eyebrow mb-5 flex items-center gap-3">
+      <h3 className="mb-5 flex items-center gap-3 eyebrow">
         <span className="text-accent">{index}</span> {title}
       </h3>
       <ul className="divide-y divide-line border-y border-line">
@@ -28,17 +28,32 @@ function List({ title, items, index }: { title: string; items: readonly string[]
 
 export function Proof() {
   return (
-    <section id="proof" aria-labelledby="proof-heading" className="relative border-t border-line bg-bg-elev py-28 md:py-40">
+    <section
+      id="proof"
+      aria-labelledby="proof-heading"
+      className="relative border-t border-line bg-bg-elev py-28 md:py-40"
+    >
       <ProofMotion />
       <div className="container-x">
         <SectionHeader id="proof" heading={proof.heading} intro={proof.intro} italic={["live,"]} />
 
         {/* The product, framed */}
         <Reveal>
-          <div data-proof-frame className="group overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[var(--shadow)]" data-playing="true">
+          <div
+            data-proof-frame
+            className="group overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[var(--shadow)]"
+            data-playing="true"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
               <div className="flex min-w-0 items-center gap-3 font-mono text-[0.75rem]">
-                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" className="shrink-0 text-ok">
+                <svg
+                  aria-hidden="true"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="shrink-0 text-ok"
+                >
                   <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
                   <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="2" />
                 </svg>
@@ -58,7 +73,13 @@ export function Proof() {
               <Chip key={t}>{t}</Chip>
             ))}
           </div>
-          <Pressable href={proof.url} target="_blank" rel="noopener noreferrer" className={buttonStyles.primary} cursorLabel="Visit">
+          <Pressable
+            href={proof.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonStyles.primary}
+            cursorLabel="Visit"
+          >
             Visit {proof.host} <span aria-hidden="true">↗</span>
           </Pressable>
         </div>
@@ -68,18 +89,16 @@ export function Proof() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-[1.02] tracking-tight text-balance">
-                {proof.stagedHeading} <span className="italic text-muted">{proof.stagedHeadingMuted}</span>
+                {proof.stagedHeading} <span className="text-muted italic">{proof.stagedHeadingMuted}</span>
               </p>
-              <p className="mt-5 max-w-sm leading-relaxed text-subtle">
-                {proof.stagedNote}
-              </p>
+              <p className="mt-5 max-w-sm leading-relaxed text-subtle">{proof.stagedNote}</p>
             </div>
           </div>
           <div className="grid gap-16 lg:col-span-8">
             <List index="A" title={proof.labels.does} items={proof.whatItDoes} />
             <List index="B" title={proof.labels.built} items={proof.whatIBuilt} />
             <Reveal>
-              <h3 className="eyebrow mb-5 flex items-center gap-3">
+              <h3 className="mb-5 flex items-center gap-3 eyebrow">
                 <span className="text-accent">C</span> {proof.labels.operate}
               </h3>
               <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">

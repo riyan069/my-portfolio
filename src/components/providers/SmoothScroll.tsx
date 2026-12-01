@@ -1,12 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type Lenis from "lenis";
 import { useReducedMotionPref } from "@/lib/use-media";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type ScrollApi = {
   /** Smoothly scroll to a section id (or "top"). Moves focus for keyboard/screen-reader users. */
@@ -27,18 +23,28 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = useReducedMotionPref();
   const lenisRef = useRef<Lenis | null>(null);
 
+  // Inertial scrolling, loaded after first paint so it never delays LCP.
   useEffect(() => {
     if (reduced) return;
-    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: false });
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    let disposed = false;
+    let cleanup = () => {};
+    Promise.all([import("lenis"), import("@/lib/gsap")]).then(([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
+      if (disposed) return;
+      const lenis = new LenisCtor({ lerp: 0.1, wheelMultiplier: 1, anchors: false });
+      lenisRef.current = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      cleanup = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        lenisRef.current = null;
+      };
+    });
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
+      disposed = true;
+      cleanup();
     };
   }, [reduced]);
 

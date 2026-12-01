@@ -63,7 +63,11 @@ export function LiveStatus({ className }: { className?: string }) {
         <span
           className={cn(
             "absolute inset-0 rounded-full",
-            state.kind === "loading" ? "animate-[pulse-dot_1.2s_ease-in-out_infinite] bg-subtle" : up ? "bg-ok" : "bg-subtle",
+            state.kind === "loading"
+              ? "animate-[pulse-dot_1.2s_ease-in-out_infinite] bg-subtle"
+              : up
+                ? "bg-ok"
+                : "bg-subtle",
           )}
         />
         {up && <span className="absolute -inset-1 animate-ping rounded-full bg-ok/40 motion-reduce:hidden" />}

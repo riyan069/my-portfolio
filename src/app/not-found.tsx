@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="relative isolate flex min-h-dvh items-center overflow-hidden">
-      <div aria-hidden="true" className="blueprint absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,#000_20%,transparent_70%)]" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,#000_20%,transparent_70%)]"
+      />
       <div className="mx-auto w-full max-w-3xl px-[var(--gutter)] py-24">
         <p className="font-mono text-sm text-accent">← HTTP/2 404 NOT_FOUND</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,10vw,7rem)] leading-[0.92] tracking-[-0.025em]">
@@ -32,10 +35,16 @@ export default function NotFound() {
           </div>
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-medium text-accent-fg hover:brightness-110">
+          <Link
+            href="/"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-medium text-accent-fg hover:brightness-110"
+          >
             ← Back to /
           </Link>
-          <Link href="/#projects" className="inline-flex h-12 items-center rounded-full border border-line-strong px-6 text-[0.9375rem] font-medium hover:bg-fg/[0.04]">
+          <Link
+            href="/#projects"
+            className="inline-flex h-12 items-center rounded-full border border-line-strong px-6 text-[0.9375rem] font-medium hover:bg-fg/[0.04]"
+          >
             See the work
           </Link>
         </div>

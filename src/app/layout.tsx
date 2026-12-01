@@ -6,7 +6,7 @@ import { preloadScript } from "@/lib/theme-script";
 import { AppProviders } from "@/components/providers/AppProviders";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", preload: false });
 const instrument = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
@@ -78,10 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-dvh">
-        <a
-          href="#main"
-          className="skip-link rounded-full bg-accent px-4 py-2 font-mono text-sm text-accent-fg"
-        >
+        <a href="#main" className="skip-link rounded-full bg-accent px-4 py-2 font-mono text-sm text-accent-fg">
           Skip to content
         </a>
         <AppProviders>{children}</AppProviders>

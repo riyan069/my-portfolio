@@ -11,7 +11,10 @@ export function About() {
           <div className="space-y-6 lg:col-span-7">
             {about.paragraphs.map((p, i) => (
               <Reveal key={i} delay={i * 0.08}>
-                <p data-cursor="text" className="max-w-2xl text-xl leading-relaxed text-muted text-pretty first:text-fg md:text-2xl md:leading-[1.5]">
+                <p
+                  data-cursor="text"
+                  className="max-w-2xl text-xl leading-relaxed text-pretty text-muted first:text-fg md:text-2xl md:leading-[1.5]"
+                >
                   {p}
                 </p>
               </Reveal>

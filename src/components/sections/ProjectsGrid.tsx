@@ -45,7 +45,7 @@ export function ProjectsGrid() {
         <ul
           ref={trackRef}
           aria-label="Projects"
-          className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] [scrollbar-width:none] gap-4 overflow-x-auto px-[var(--gutter)] pb-4 [&::-webkit-scrollbar]:hidden"
         >
           {projects.map((p, i) => (
             <li key={p.slug} className="w-[86%] shrink-0 snap-start">
@@ -55,7 +55,8 @@ export function ProjectsGrid() {
         </ul>
         <div className="mt-4 flex items-center justify-between">
           <p className="font-mono text-xs text-subtle" aria-live="polite">
-            <span className="text-fg">{String(current + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")} · swipe
+            <span className="text-fg">{String(current + 1).padStart(2, "0")}</span> /{" "}
+            {String(projects.length).padStart(2, "0")} · swipe
           </p>
           <div className="flex gap-1">
             {projects.map((p, i) => (
@@ -67,7 +68,12 @@ export function ProjectsGrid() {
                 aria-current={i === current}
                 className="grid size-11 place-items-center"
               >
-                <span className={cn("h-1 rounded-full transition-all duration-300", i === current ? "w-6 bg-accent" : "w-2 bg-line-strong")} />
+                <span
+                  className={cn(
+                    "h-1 rounded-full transition-all duration-300",
+                    i === current ? "w-6 bg-accent" : "w-2 bg-line-strong",
+                  )}
+                />
               </button>
             ))}
           </div>

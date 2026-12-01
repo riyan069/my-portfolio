@@ -11,10 +11,17 @@ import { ContactForm } from "./ContactForm";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative overflow-hidden border-t border-line py-28 md:py-40">
-      <div aria-hidden="true" className="blueprint absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_50%_at_30%_30%,#000_20%,transparent_70%)]" />
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative overflow-hidden border-t border-line py-28 md:py-40"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_60%_50%_at_30%_30%,#000_20%,transparent_70%)]"
+      />
       <div className="container-x">
-        <p className="eyebrow flex items-center gap-3">
+        <p className="flex items-center gap-3 eyebrow">
           <span className="text-accent">{HOP}</span>
           <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
           <Scramble text="/contact · response" />
@@ -39,10 +46,20 @@ export function Contact() {
               <CopyEmail />
             </Reveal>
             <Reveal className="mt-10 flex flex-wrap gap-3" delay={0.14}>
-              <Pressable href={person.social.linkedin} target="_blank" rel="noopener noreferrer" className={buttonStyles.secondary}>
+              <Pressable
+                href={person.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonStyles.secondary}
+              >
                 LinkedIn <span aria-hidden="true">↗</span>
               </Pressable>
-              <Pressable href={person.social.github} target="_blank" rel="noopener noreferrer" className={buttonStyles.secondary}>
+              <Pressable
+                href={person.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonStyles.secondary}
+              >
                 GitHub <span aria-hidden="true">↗</span>
               </Pressable>
               <Pressable href={person.resume} download className={buttonStyles.ghost}>

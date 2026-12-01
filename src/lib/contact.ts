@@ -25,7 +25,8 @@ export function validateContact(input: Pick<ContactInput, "name" | "email" | "me
   else if (name.length > LIMITS.name) errors.name = "That name is a little long.";
   if (!email) errors.email = "I need an email to reply to.";
   else if (email.length > LIMITS.email || !EMAIL_RE.test(email)) errors.email = "That email doesn't look right.";
-  if (message.length < LIMITS.minMessage) errors.message = `A few more words, please (at least ${LIMITS.minMessage} characters).`;
+  if (message.length < LIMITS.minMessage)
+    errors.message = `A few more words, please (at least ${LIMITS.minMessage} characters).`;
   else if (message.length > LIMITS.message) errors.message = `Please keep it under ${LIMITS.message} characters.`;
   return errors;
 }

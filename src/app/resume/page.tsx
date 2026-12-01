@@ -13,7 +13,7 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-2 flex items-center gap-2 border-b border-[#d9d4cc] pb-1 font-mono text-[9pt] uppercase tracking-[0.12em] text-[#c2410c]">
+    <h2 className="mb-2 flex items-center gap-2 border-b border-[#d9d4cc] pb-1 font-mono text-[9pt] tracking-[0.12em] text-[#c2410c] uppercase">
       {children}
     </h2>
   );
@@ -25,8 +25,13 @@ export default function ResumePage() {
   const edu = timeline.filter((t) => t.kind === "education");
   return (
     <div className="min-h-dvh bg-[#e9e5de] py-10 print:bg-white print:py-0">
-      <div data-print-hide className="mx-auto mb-6 flex max-w-[210mm] items-center justify-between px-4 font-mono text-sm text-[#4f4b45]">
-        <Link href="/" className="hover:underline">← back to site</Link>
+      <div
+        data-print-hide
+        className="mx-auto mb-6 flex max-w-[210mm] items-center justify-between px-4 font-mono text-sm text-[#4f4b45]"
+      >
+        <Link href="/" className="hover:underline">
+          ← back to site
+        </Link>
         <PrintButton />
       </div>
       <main
@@ -52,7 +57,8 @@ export default function ResumePage() {
               <a href={person.social.linkedin}>{strip(person.social.linkedin)}</a>
             </li>
             <li>
-              <a href={person.social.github}>{strip(person.social.github)}</a> · <a href="https://diunotes.com">diunotes.com</a>
+              <a href={person.social.github}>{strip(person.social.github)}</a> ·{" "}
+              <a href="https://diunotes.com">diunotes.com</a>
             </li>
           </ul>
         </header>

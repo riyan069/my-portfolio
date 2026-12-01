@@ -31,7 +31,11 @@ export function ProjectCover({ slug, name, image, className, priority }: Props) 
     );
   }
   return (
-    <div className={cn("cover relative aspect-[16/10] overflow-hidden bg-bg-elev blueprint", className)} role="img" aria-label={`${name} — illustration`}>
+    <div
+      className={cn("cover relative aspect-[16/10] overflow-hidden bg-bg-elev blueprint", className)}
+      role="img"
+      aria-label={`${name} — illustration`}
+    >
       <svg viewBox="0 0 640 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
         {slug === "diu-notes" && <NotesArt />}
         {slug === "diu-folio" && <FolioArt />}
@@ -52,32 +56,95 @@ function NotesArt() {
       <rect x="150" y="48" width="34" height="34" rx="17" className="cv-scan cv-acc" opacity="0.15" />
       {/* stacked PDF sheets */}
       <g className="cv-sheets">
-        <rect x="214" y="122" width="190" height="236" rx="8" className="cv-fill cv-line" transform="rotate(-6 309 240)" />
-        <rect x="226" y="116" width="190" height="236" rx="8" className="cv-fill cv-line" transform="rotate(3 321 234)" />
+        <rect
+          x="214"
+          y="122"
+          width="190"
+          height="236"
+          rx="8"
+          className="cv-fill cv-line"
+          transform="rotate(-6 309 240)"
+        />
+        <rect
+          x="226"
+          y="116"
+          width="190"
+          height="236"
+          rx="8"
+          className="cv-fill cv-line"
+          transform="rotate(3 321 234)"
+        />
         <g className="cv-top-sheet">
           <rect x="236" y="110" width="190" height="236" rx="8" className="cv-fill cv-line" />
           <rect x="258" y="136" width="90" height="10" rx="5" className="cv-text" />
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <rect key={i} x="258" y={162 + i * 18} width={i % 3 === 2 ? 100 : 146} height="6" rx="3" className="cv-muted" opacity="0.6" />
+            <rect
+              key={i}
+              x="258"
+              y={162 + i * 18}
+              width={i % 3 === 2 ? 100 : 146}
+              height="6"
+              rx="3"
+              className="cv-muted"
+              opacity="0.6"
+            />
           ))}
           {/* watermark / attribution */}
           <g transform="rotate(-24 331 260)" opacity="0.5">
-            <rect x="270" y="252" width="122" height="18" rx="4" className="cv-acc-s" fill="none" strokeDasharray="4 3" />
+            <rect
+              x="270"
+              y="252"
+              width="122"
+              height="18"
+              rx="4"
+              className="cv-acc-s"
+              fill="none"
+              strokeDasharray="4 3"
+            />
           </g>
           <circle cx="398" cy="318" r="14" className="cv-acc" />
-          <path d="M392 318l4 4 8-9" fill="none" stroke="var(--accent-fg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M392 318l4 4 8-9"
+            fill="none"
+            stroke="var(--accent-fg)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       </g>
       {/* course column */}
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
-          <rect x="66" y={124 + i * 44} width="110" height="30" rx="6" className={i === 1 ? "cv-acc-soft cv-acc-s" : "cv-fill cv-line"} />
-          <rect x="78" y={136 + i * 44} width={i === 1 ? 64 : 52} height="6" rx="3" className={i === 1 ? "cv-acc" : "cv-muted"} />
+          <rect
+            x="66"
+            y={124 + i * 44}
+            width="110"
+            height="30"
+            rx="6"
+            className={i === 1 ? "cv-acc-soft cv-acc-s" : "cv-fill cv-line"}
+          />
+          <rect
+            x="78"
+            y={136 + i * 44}
+            width={i === 1 ? 64 : 52}
+            height="6"
+            rx="3"
+            className={i === 1 ? "cv-acc" : "cv-muted"}
+          />
         </g>
       ))}
       {/* pagination */}
       {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x={466 + i * 24} y="330" width="16" height="16" rx="4" className={i === 1 ? "cv-acc" : "cv-fill cv-line"} />
+        <rect
+          key={i}
+          x={466 + i * 24}
+          y="330"
+          width="16"
+          height="16"
+          rx="4"
+          className={i === 1 ? "cv-acc" : "cv-fill cv-line"}
+        />
       ))}
     </g>
   );
@@ -93,13 +160,28 @@ function FolioArt() {
           const hl = col === 1 && row === 0;
           return (
             <g key={`${col}-${row}`} className="cv-rise" style={{ animationDelay: `${(col + row * 3) * 120}ms` }}>
-              <rect x={x} y={y} width="140" height="122" rx="10" className={hl ? "cv-fill cv-acc-s" : "cv-fill cv-line"} />
+              <rect
+                x={x}
+                y={y}
+                width="140"
+                height="122"
+                rx="10"
+                className={hl ? "cv-fill cv-acc-s" : "cv-fill cv-line"}
+              />
               <circle cx={x + 26} cy={y + 28} r="12" className={hl ? "cv-acc" : "cv-muted"} opacity={hl ? 1 : 0.5} />
               <rect x={x + 46} y={y + 20} width="70" height="7" rx="3.5" className="cv-text" />
               <rect x={x + 46} y={y + 32} width="46" height="5" rx="2.5" className="cv-muted" opacity="0.6" />
               <rect x={x + 14} y={y + 56} width="112" height="34" rx="5" className="cv-muted" opacity="0.14" />
               {[0, 1, 2].map((t) => (
-                <rect key={t} x={x + 14 + t * 38} y={y + 100} width="32" height="10" rx="5" className={hl && t === 0 ? "cv-acc" : "cv-line cv-fill"} />
+                <rect
+                  key={t}
+                  x={x + 14 + t * 38}
+                  y={y + 100}
+                  width="32"
+                  height="10"
+                  rx="5"
+                  className={hl && t === 0 ? "cv-acc" : "cv-line cv-fill"}
+                />
               ))}
             </g>
           );
@@ -120,7 +202,16 @@ function ShopArt() {
       {/* sidebar */}
       <line x1="196" y1="80" x2="196" y2="348" className="cv-line" />
       {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x="98" y={100 + i * 30} width={i === 0 ? 80 : 64} height="10" rx="5" className={i === 0 ? "cv-acc" : "cv-muted"} opacity={i === 0 ? 1 : 0.55} />
+        <rect
+          key={i}
+          x="98"
+          y={100 + i * 30}
+          width={i === 0 ? 80 : 64}
+          height="10"
+          rx="5"
+          className={i === 0 ? "cv-acc" : "cv-muted"}
+          opacity={i === 0 ? 1 : 0.55}
+        />
       ))}
       {/* CardLayout panels sliding */}
       <svg x="196" y="80" width="364" height="268" viewBox="0 0 364 268">
@@ -130,10 +221,34 @@ function ShopArt() {
               {[0, 1, 2].map((c) =>
                 [0, 1].map((r) => (
                   <g key={`${c}${r}`}>
-                    <rect x={22 + c * 112} y={22 + r * 116} width="96" height="100" rx="8" className="cv-line" fill="none" />
-                    <rect x={34 + c * 112} y={34 + r * 116} width="72" height="44" rx="5" className="cv-muted" opacity="0.15" />
+                    <rect
+                      x={22 + c * 112}
+                      y={22 + r * 116}
+                      width="96"
+                      height="100"
+                      rx="8"
+                      className="cv-line"
+                      fill="none"
+                    />
+                    <rect
+                      x={34 + c * 112}
+                      y={34 + r * 116}
+                      width="72"
+                      height="44"
+                      rx="5"
+                      className="cv-muted"
+                      opacity="0.15"
+                    />
                     <rect x={34 + c * 112} y={88 + r * 116} width="50" height="6" rx="3" className="cv-text" />
-                    <rect x={34 + c * 112} y={100 + r * 116} width="30" height="6" rx="3" className={p === 1 && c === 0 && r === 0 ? "cv-acc" : "cv-muted"} opacity="0.7" />
+                    <rect
+                      x={34 + c * 112}
+                      y={100 + r * 116}
+                      width="30"
+                      height="6"
+                      rx="3"
+                      className={p === 1 && c === 0 && r === 0 ? "cv-acc" : "cv-muted"}
+                      opacity="0.7"
+                    />
                   </g>
                 )),
               )}
@@ -152,24 +267,52 @@ function DistributedArt() {
     <g fontFamily="var(--font-mono)" fontSize="11">
       {/* master */}
       <rect x="70" y="140" width="150" height="120" rx="10" className="cv-fill cv-acc-s" />
-      <text x="90" y="168" className="cv-acc">master</text>
+      <text x="90" y="168" className="cv-acc">
+        master
+      </text>
       {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x="90" y={184 + i * 16} width={110 - i * 18} height="6" rx="3" className="cv-muted" opacity="0.55" />
+        <rect
+          key={i}
+          x="90"
+          y={184 + i * 16}
+          width={110 - i * 18}
+          height="6"
+          rx="3"
+          className="cv-muted"
+          opacity="0.55"
+        />
       ))}
       {/* worker */}
       <rect x="420" y="140" width="150" height="120" rx="10" className="cv-fill cv-line" />
-      <text x="440" y="168" className="cv-text-fill">worker</text>
+      <text x="440" y="168" className="cv-text-fill">
+        worker
+      </text>
       {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x="440" y={184 + i * 16} width={60 + i * 14} height="6" rx="3" className="cv-muted" opacity="0.55" />
+        <rect
+          key={i}
+          x="440"
+          y={184 + i * 16}
+          width={60 + i * 14}
+          height="6"
+          rx="3"
+          className="cv-muted"
+          opacity="0.55"
+        />
       ))}
       {/* TCP links */}
       <path id="cv-req" d="M220 182 H420" className="cv-line" strokeDasharray="4 5" />
       <path id="cv-res" d="M420 218 H220" className="cv-line" strokeDasharray="4 5" />
-      <text x="286" y="172" className="cv-muted-fill">tcp · chunk</text>
-      <text x="280" y="240" className="cv-muted-fill">partial result</text>
+      <text x="286" y="172" className="cv-muted-fill">
+        tcp · chunk
+      </text>
+      <text x="280" y="240" className="cv-muted-fill">
+        partial result
+      </text>
       <circle r="5" className="cv-acc cv-packet-a" cx="220" cy="182" />
       <circle r="5" className="cv-packet-b" cx="420" cy="218" fill="none" stroke="var(--accent)" strokeWidth="2" />
-      <text x="70" y="310" className="cv-muted-fill">range 1 … 1,000,000,000</text>
+      <text x="70" y="310" className="cv-muted-fill">
+        range 1 … 1,000,000,000
+      </text>
     </g>
   );
 }

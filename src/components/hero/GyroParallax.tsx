@@ -35,7 +35,10 @@ export function GyroParallax({ children }: { children: ReactNode }) {
       const gy = Math.max(-20, Math.min(20, (e.beta ?? 45) - 45)) / 20; // front/back around a natural hold
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        el?.style.setProperty("transform", `translate3d(${gx * 10}px, ${gy * 8}px, 0) rotateX(${-gy * 4}deg) rotateY(${gx * 5}deg)`);
+        el?.style.setProperty(
+          "transform",
+          `translate3d(${gx * 10}px, ${gy * 8}px, 0) rotateX(${-gy * 4}deg) rotateY(${gx * 5}deg)`,
+        );
       });
     };
     window.addEventListener("deviceorientation", onOrient);
@@ -74,7 +77,7 @@ export function GyroParallax({ children }: { children: ReactNode }) {
           type="button"
           onClick={enable}
           aria-pressed={state === "on"}
-          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-mono text-[0.7rem] text-muted active:scale-95 transition-transform"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-mono text-[0.7rem] text-muted transition-transform active:scale-95"
         >
           <span className={`size-1.5 rounded-full ${state === "on" ? "bg-accent" : "bg-subtle"}`} />
           {state === "on" ? "Tilt parallax on" : state === "denied" ? "Motion access denied" : "Enable tilt parallax"}

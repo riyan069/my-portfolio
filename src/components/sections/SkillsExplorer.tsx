@@ -82,7 +82,7 @@ export function SkillsExplorer() {
         role="tablist"
         aria-label="Skill layers"
         aria-orientation="vertical"
-        className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-2 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] lg:col-span-5 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
+        className="-mx-[var(--gutter)] flex snap-x snap-mandatory [scrollbar-width:none] gap-2 overflow-x-auto px-[var(--gutter)] pb-2 lg:col-span-5 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {skillGroups.map((g, i) => {
           const isActive = i === active;
@@ -123,12 +123,10 @@ export function SkillsExplorer() {
                   isActive ? "scale-y-100" : "scale-y-0",
                 )}
               />
-              <span className={cn("font-mono text-[0.68rem]", isActive ? "text-accent" : "text-subtle")}>
-                L{i + 1}
-              </span>
+              <span className={cn("font-mono text-[0.68rem]", isActive ? "text-accent" : "text-subtle")}>L{i + 1}</span>
               <span
                 className={cn(
-                  "whitespace-nowrap text-[0.95rem] transition-colors lg:font-display lg:text-[1.9rem] lg:leading-none",
+                  "text-[0.95rem] whitespace-nowrap transition-colors lg:font-display lg:text-[1.9rem] lg:leading-none",
                   isActive ? "text-fg" : "text-muted group-hover:text-fg",
                 )}
               >
@@ -160,7 +158,8 @@ export function SkillsExplorer() {
             <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
               <div>
                 <p className="font-mono text-[0.72rem] text-subtle">
-                  layer <span className="text-accent">{String(active + 1).padStart(2, "0")}</span> / {String(skillGroups.length).padStart(2, "0")}
+                  layer <span className="text-accent">{String(active + 1).padStart(2, "0")}</span> /{" "}
+                  {String(skillGroups.length).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 font-display text-4xl leading-none tracking-tight">{group.name}</h3>
               </div>
@@ -191,12 +190,17 @@ export function SkillsExplorer() {
                       }}
                       className={cn(
                         "flex min-h-10 items-center gap-2 rounded-lg border px-3 py-2 text-[0.9rem] transition-colors active:scale-95",
-                        isFocus ? "border-accent bg-accent-soft text-fg" : "border-line bg-bg-elev text-muted hover:text-fg",
+                        isFocus
+                          ? "border-accent bg-accent-soft text-fg"
+                          : "border-line bg-bg-elev text-muted hover:text-fg",
                       )}
                     >
                       {skill}
                       {count > 0 && (
-                        <span className="font-mono text-[0.65rem] text-subtle" aria-label={`used in ${count} project${count > 1 ? "s" : ""}`}>
+                        <span
+                          className="font-mono text-[0.65rem] text-subtle"
+                          aria-label={`used in ${count} project${count > 1 ? "s" : ""}`}
+                        >
                           ×{count}
                         </span>
                       )}
@@ -207,7 +211,7 @@ export function SkillsExplorer() {
             </ul>
 
             <div className="mt-8">
-              <p className="eyebrow mb-3">{sectionCopy.skills.usedIn}</p>
+              <p className="mb-3 eyebrow">{sectionCopy.skills.usedIn}</p>
               {groupProjects.length > 0 ? (
                 <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
                   {groupProjects.map((p) => {
@@ -223,10 +227,18 @@ export function SkillsExplorer() {
                           )}
                         >
                           <span className="flex items-center gap-2.5">
-                            <span aria-hidden="true" className={cn("size-1.5 rounded-full", highlighted?.has(p.slug) ? "bg-accent" : "bg-subtle")} />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "size-1.5 rounded-full",
+                                highlighted?.has(p.slug) ? "bg-accent" : "bg-subtle",
+                              )}
+                            />
                             {p.name}
                           </span>
-                          <span aria-hidden="true" className="font-mono text-xs text-subtle">↗</span>
+                          <span aria-hidden="true" className="font-mono text-xs text-subtle">
+                            ↗
+                          </span>
                         </button>
                       </li>
                     );

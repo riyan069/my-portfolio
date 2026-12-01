@@ -42,7 +42,7 @@ export function Nav() {
             scrollTo("top");
           }}
           className="group flex items-center gap-2 font-mono text-sm tracking-tight"
-          aria-label="G.M. Shahariyar Riyan — back to top"
+          aria-label="gm.riyan — back to top"
         >
           <span aria-hidden="true" className="relative grid size-6 place-items-center">
             <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line-strong" />
@@ -69,7 +69,10 @@ export function Nav() {
                 )}
               >
                 {active === s.id && (
-                  <span aria-hidden="true" className="absolute left-1/2 bottom-0.5 size-1 -translate-x-1/2 rounded-full bg-accent" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent"
+                  />
                 )}
                 {s.label}
               </a>

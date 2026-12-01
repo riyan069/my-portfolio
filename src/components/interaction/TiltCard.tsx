@@ -68,7 +68,7 @@ export function TiltCard({ children, className, max = 7 }: Props) {
         onPointerLeave={reset}
         onPointerCancel={reset}
         className={cn(
-          "group/tilt relative h-full [transform-style:preserve-3d] transition-transform duration-500 ease-[var(--ease-out)] will-change-transform",
+          "group/tilt relative h-full transition-transform duration-500 ease-[var(--ease-out)] will-change-transform [transform-style:preserve-3d]",
           "[transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] data-[pressed=true]:scale-[0.985]",
           className,
         )}

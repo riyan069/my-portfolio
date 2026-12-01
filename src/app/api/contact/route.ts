@@ -53,7 +53,10 @@ export async function POST(req: Request) {
   }
 
   if (rateLimited(ip, now)) {
-    return Response.json({ ok: false, error: "Too many messages — please try again later or email me directly." }, { status: 429 });
+    return Response.json(
+      { ok: false, error: "Too many messages — please try again later or email me directly." },
+      { status: 429 },
+    );
   }
 
   const errors = validateContact(input);

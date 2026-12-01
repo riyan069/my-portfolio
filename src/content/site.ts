@@ -183,8 +183,7 @@ export const proof = {
   host: "diunotes.com",
   stagedHeading: "Built end to end.",
   stagedHeadingMuted: "Operated in production.",
-  stagedNote:
-    "Not a demo: a public product on a server I run, and the unglamorous work of keeping it healthy.",
+  stagedNote: "Not a demo: a public product on a server I run, and the unglamorous work of keeping it healthy.",
   labels: { does: "What it does", built: "What I built", operate: "What I operate" },
   whatItDoes: [
     "Course-organized notes with search, filtering and pagination",
@@ -259,14 +258,7 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     name: "Databases",
     summary: "Schemas designed to last.",
-    skills: [
-      "PostgreSQL",
-      "MySQL",
-      "H2",
-      "Relational DB Design",
-      "Flyway Migrations",
-      "HikariCP",
-    ],
+    skills: ["PostgreSQL", "MySQL", "H2", "Relational DB Design", "Flyway Migrations", "HikariCP"],
   },
   {
     id: "security",
@@ -368,17 +360,7 @@ export const projects: Project[] = [
     role: "Personal project",
     status: "personal",
     statusLabel: "Personal",
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Spring Security",
-      "Spring Data JPA",
-      "Hibernate",
-      "MySQL",
-      "React",
-      "JWT",
-      "Maven",
-    ],
+    stack: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "MySQL", "React", "JWT", "Maven"],
     problem:
       "Students need a simple way to showcase their academic projects, skills, achievements and profiles in one place.",
     approach:
@@ -569,7 +551,11 @@ export const resume = {
   summary:
     "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment. Founder of DIU Notes, a live university resource platform.",
   additional: [
-    { label: "Problem solving", text: "Competitive programming and algorithm practice", href: "https://github.com/riyan069/CF-Problems" },
+    {
+      label: "Problem solving",
+      text: "Competitive programming and algorithm practice",
+      href: "https://github.com/riyan069/CF-Problems",
+    },
     {
       label: "AI-assisted engineering",
       text: "AI-assisted development, code review, debugging, test generation, refactoring, and validation of AI-generated solutions",
