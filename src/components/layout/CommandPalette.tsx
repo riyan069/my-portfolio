@@ -19,7 +19,7 @@ type Command = {
 
 /** ⌘K / Ctrl+K — an API-console-style command palette. Lazy-loaded. */
 export default function CommandPalette() {
-  const { paletteOpen: open, setPaletteOpen: setOpen, openProject } = useUI();
+  const { paletteOpen: open, setPaletteOpen: setOpen, openProject, setResumeOpen } = useUI();
   const { scrollTo, lock } = useScrollApi();
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
@@ -58,6 +58,14 @@ export default function CommandPalette() {
             () => (window.location.href = `mailto:${person.email}`),
           );
         },
+      },
+      {
+        id: "resume-view",
+        group: "Actions",
+        method: "GET",
+        label: "View resume",
+        path: "/resume",
+        run: () => setResumeOpen(true),
       },
       {
         id: "resume",
@@ -100,7 +108,7 @@ export default function CommandPalette() {
         run: () => window.open(person.social.linkedin, "_blank", "noopener"),
       },
     ],
-    [scrollTo, openProject],
+    [scrollTo, openProject, setResumeOpen],
   );
 
   const results = useMemo(() => {

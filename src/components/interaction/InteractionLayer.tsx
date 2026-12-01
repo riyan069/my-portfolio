@@ -9,6 +9,7 @@ const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 const CommandPalette = dynamic(() => import("@/components/layout/CommandPalette"), { ssr: false });
 const ProjectDetail = dynamic(() => import("@/components/sections/ProjectDetail"), { ssr: false });
 const SkillSheet = dynamic(() => import("@/components/graph/SkillSheet"), { ssr: false });
+const ResumeModal = dynamic(() => import("@/components/resume/ResumeModal"), { ssr: false });
 const PerfOverlay = dynamic(() => import("@/components/dev/PerfOverlay"), { ssr: false });
 
 /**
@@ -19,7 +20,7 @@ export function InteractionLayer() {
   // custom cursor: precise pointer AND wide screen only — never on touch / below 1280px
   const fine = useMedia("(hover: hover) and (pointer: fine) and (min-width: 1280px)");
   const reduced = useReducedMotionPref();
-  const { paletteOpen, setPaletteOpen, project, skill } = useUI();
+  const { paletteOpen, setPaletteOpen, project, skill, resumeOpen } = useUI();
   const [idle, setIdle] = useState(false);
   const [perf, setPerf] = useState(false);
 
@@ -54,6 +55,7 @@ export function InteractionLayer() {
       {(idle || paletteOpen) && <CommandPalette />}
       {(idle || project) && <ProjectDetail />}
       {skill && <SkillSheet />}
+      {resumeOpen && <ResumeModal />}
       {perf && <PerfOverlay />}
     </>
   );

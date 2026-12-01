@@ -11,6 +11,9 @@ type UIState = {
   /** Skill whose "where it shows up" sheet is open, or null. */
   skill: string | null;
   openSkill: (name: string | null) => void;
+  /** Resume viewer modal. */
+  resumeOpen: boolean;
+  setResumeOpen: (open: boolean) => void;
 };
 
 const UIContext = createContext<UIState | null>(null);
@@ -25,9 +28,10 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [project, openProject] = useState<string | null>(null);
   const [skill, openSkill] = useState<string | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const value = useMemo(
-    () => ({ paletteOpen, setPaletteOpen, project, openProject, skill, openSkill }),
-    [paletteOpen, project, skill],
+    () => ({ paletteOpen, setPaletteOpen, project, openProject, skill, openSkill, resumeOpen, setResumeOpen }),
+    [paletteOpen, project, skill, resumeOpen],
   );
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
 }

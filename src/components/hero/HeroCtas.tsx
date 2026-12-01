@@ -4,9 +4,12 @@ import { Pressable } from "@/components/interaction/Pressable";
 import { buttonStyles } from "@/lib/button-styles";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { person } from "@/content/site";
+import { useUI } from "@/components/providers/UIState";
+import { RESUME_FILENAME } from "@/lib/pdf";
 
 export function HeroCtas() {
   const { scrollTo } = useScrollApi();
+  const { setResumeOpen } = useUI();
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Pressable
@@ -20,18 +23,16 @@ export function HeroCtas() {
         View work
         <span aria-hidden="true">↓</span>
       </Pressable>
-      <Pressable href={person.resume} download className={buttonStyles.secondary} cursorLabel="PDF">
-        Download resume
-      </Pressable>
       <Pressable
-        href="#contact"
-        className={buttonStyles.ghost}
-        onClick={(e) => {
-          e.preventDefault();
-          scrollTo("contact");
-        }}
+        className={buttonStyles.secondary}
+        onClick={() => setResumeOpen(true)}
+        aria-haspopup="dialog"
+        cursorLabel="CV"
       >
-        Contact <span aria-hidden="true">→</span>
+        View resume
+      </Pressable>
+      <Pressable href={person.resume} download={RESUME_FILENAME} className={buttonStyles.ghost} cursorLabel="PDF">
+        Download <span aria-hidden="true">↓</span>
       </Pressable>
     </div>
   );

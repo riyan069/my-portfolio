@@ -15,6 +15,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Journey } from "@/components/sections/Journey";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
+import { Resume } from "@/components/sections/Resume";
 
 export default async function Home() {
   const media = await getProjectMedia();
@@ -32,6 +33,7 @@ export default async function Home() {
         <Projects />
         <Journey />
         <Approach />
+        <Resume />
         <Contact />
       </main>
       <Footer />

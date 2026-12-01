@@ -165,6 +165,7 @@ export const sections = [
   { id: "projects", label: "Work", path: "/work" },
   { id: "journey", label: "Journey", path: "/journey" },
   { id: "approach", label: "Approach", path: "/approach" },
+  { id: "resume", label: "Resume", path: "/resume" },
   { id: "contact", label: "Contact", path: "/contact" },
 ] as const;
 
@@ -600,4 +601,11 @@ export const resume = {
       text: "AI-assisted development, code review, debugging, test generation, refactoring, and validation of AI-generated solutions",
     },
   ],
+};
+
+/* ── Resume section (the PDF viewer) ───────────────────────────────────── */
+
+export const resumeSection = {
+  heading: "Everything on one page.",
+  intro: "My CV, rendered right here. Page through it, zoom in, follow the links, or download the PDF.",
 };
