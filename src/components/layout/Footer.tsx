@@ -1,11 +1,15 @@
 import { person, sectionCopy, proof } from "@/content/site";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 export function Footer() {
   return (
     <footer className="border-t border-line pt-14 pb-32 lg:pb-14">
       <div className="container-x grid gap-10 md:grid-cols-12">
         <div className="md:col-span-6">
-          <p className="font-display text-3xl tracking-tight">{person.name}</p>
+          <div className="flex items-center gap-4">
+            <BrandMark size={44} wordmark={false} />
+            <p className="font-display text-3xl tracking-tight">{person.name}</p>
+          </div>
           <p className="mt-2 max-w-sm text-sm text-subtle">{sectionCopy.footer.note}</p>
         </div>
         <nav

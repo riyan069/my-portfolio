@@ -122,6 +122,33 @@ export const seo = {
   ],
 };
 
+/**
+ * Availability. PLACEHOLDER — set `open: true` only once you confirm you are
+ * actively open to opportunities; it then shows on the hero card and contact.
+ */
+export const availability = {
+  open: false,
+  label: "Open to opportunities",
+};
+
+/* ── Hero: the "200 OK · profile" response card ────────────────────────── */
+
+export const profileCard = {
+  status: "200 OK",
+  type: "profile",
+  role: "Software Engineer Intern · CSE-Tech",
+  meta: ["Dhaka, BD", "DIU CSE '28", "Java · Spring · React"],
+  alt: "Portrait of G.M. Shahariyar Riyan",
+};
+
+/* ── Hero band: the request lifecycle, given room to breathe ───────────── */
+
+export const heroBand = {
+  eyebrow: "The request",
+  heading: "Seven layers. One request.",
+  body: "Follow a request through the stack I design, secure and operate — the same path a page on DIU Notes takes, from the browser to the database and back.",
+};
+
 /* ── Navigation (order = scroll order = request "hops") ────────────────── */
 
 export const sections = [
@@ -515,7 +542,10 @@ export const principles: Principle[] = [
 export const contact = {
   status: "200 OK",
   heading: "Let's build something that holds up.",
-  body: "I'm open to software engineering roles, internships and interesting collaborations. The fastest way to reach me is email — I read everything.",
+  body: "Have a role, a project or a question? The fastest way to reach me is email — I read everything.",
+  /** Shown instead of `body` when availability.open is true. */
+  bodyOpen:
+    "I'm open to software engineering roles, internships and interesting collaborations. The fastest way to reach me is email — I read everything.",
   formIntro: "Or send a message from here.",
 };
 

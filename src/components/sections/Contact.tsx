@@ -1,4 +1,4 @@
-import { contact, person, sections } from "@/content/site";
+import { availability, contact, person, sections } from "@/content/site";
 
 const HOP = String(sections.findIndex((s) => s.id === "contact") + 1).padStart(2, "0");
 import { Scramble } from "@/components/interaction/Scramble";
@@ -38,7 +38,9 @@ export function Contact() {
         <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="max-w-lg text-lg leading-relaxed text-muted">{contact.body}</p>
+              <p className="max-w-lg text-lg leading-relaxed text-muted">
+                {availability.open ? contact.bodyOpen : contact.body}
+              </p>
             </Reveal>
             <Reveal className="mt-10" delay={0.08}>
               <CopyEmail />

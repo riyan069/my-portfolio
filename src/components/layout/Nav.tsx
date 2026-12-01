@@ -7,6 +7,7 @@ import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { useUI } from "@/components/providers/UIState";
 import { ThemeToggle } from "./ThemeToggle";
 import { CalmToggle } from "./CalmToggle";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { cn } from "@/lib/cn";
 
 /** Sticky minimal top bar with active-section highlighting (desktop links; phones use <MobileDock>). */
@@ -42,16 +43,10 @@ export function Nav() {
             e.preventDefault();
             scrollTo("top");
           }}
-          className="group flex items-center gap-2 font-mono text-sm tracking-tight"
+          className="flex min-h-11 items-center rounded-full"
           aria-label="gm.riyan — back to top"
         >
-          <span aria-hidden="true" className="relative grid size-6 place-items-center">
-            <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line-strong" />
-            <span className="size-2 rounded-full bg-accent transition-transform duration-500 group-hover:translate-y-1.5" />
-          </span>
-          <span>
-            gm<span className="text-subtle">.</span>riyan
-          </span>
+          <BrandMark size={30} />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">

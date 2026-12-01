@@ -122,6 +122,9 @@ const box = ([l, t, r, b]) => ({
 const pBox = box(PORTRAIT);
 await cut().extract(pBox).webp({ quality: 90, alphaQuality: 90, effort: 6 }).toFile(path.join(ROOT, "public/images/riyan-portrait.webp"));
 const blur = await cut().extract(pBox).resize(16).webp({ quality: 50 }).toBuffer();
+// PNG copy for the generated Open Graph / Twitter images (satori needs PNG/JPEG)
+await fs.mkdir(path.join(ROOT, "src/assets"), { recursive: true });
+await cut().extract(pBox).resize(520).png({ compressionLevel: 9 }).toFile(path.join(ROOT, "src/assets/og-portrait.png"));
 
 // 6) Circular marks on a warm backdrop, optional accent ring
 const backdrop = (s) =>

@@ -1,0 +1,80 @@
+import Image from "next/image";
+import { availability, person, profileCard } from "@/content/site";
+import { portrait } from "@/content/portrait";
+import { TiltCard } from "@/components/interaction/TiltCard";
+import { Contours } from "./Contours";
+import { GyroParallax } from "./GyroParallax";
+
+/**
+ * The response to the hero's request: a "200 OK · profile" card.
+ * The photo is never blurred or filtered over the face — only a gentle warm
+ * grade (baked by scripts/process-portrait.mjs) and a soft fade at the bottom.
+ * Desktop: cursor parallax + 3D tilt + glare. Touch: tilt follows the finger,
+ * optional gyroscope. Load: a soft scan-line wipe (skipped for reduced motion).
+ */
+export function PortraitCard() {
+  return (
+    <GyroParallax>
+      <TiltCard className="rounded-[28px]" max={5}>
+        <figure className="portrait-card relative overflow-hidden rounded-[28px] border border-line-strong bg-surface">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-[0.72rem] sm:px-5">
+            <span className="flex items-center gap-2">
+              <span className="relative flex size-2">
+                <span className="absolute inset-0 rounded-full bg-accent" />
+                <span className="absolute -inset-1 animate-ping rounded-full bg-accent/40 motion-reduce:hidden" />
+              </span>
+              <span className="text-fg">← {profileCard.status}</span>
+              <span className="text-subtle">· {profileCard.type}</span>
+            </span>
+            <span className="text-subtle">application/json</span>
+          </div>
+
+          <div className="portrait-stage relative aspect-[4/4.4] overflow-hidden">
+            <Contours className="portrait-contours absolute inset-[-6%] h-[112%] w-[112%] text-[#f3d9c4]" />
+            {portrait.available ? (
+              <Image
+                src={portrait.src}
+                alt={profileCard.alt}
+                width={portrait.width}
+                height={portrait.height}
+                priority
+                fetchPriority="high"
+                placeholder="blur"
+                blurDataURL={portrait.blurDataURL}
+                sizes="(min-width: 1024px) 26rem, (min-width: 640px) 28rem, 92vw"
+                className="portrait-img absolute inset-x-0 bottom-0 mx-auto h-[96%] w-auto max-w-none object-contain object-bottom"
+              />
+            ) : (
+              <div
+                className="absolute inset-0 grid place-items-center font-mono text-xs text-subtle"
+                role="img"
+                aria-label="Portrait placeholder"
+              >
+                add public/images/riyan.jpg · npm run portrait
+              </div>
+            )}
+            <span aria-hidden="true" className="portrait-scan" />
+          </div>
+
+          <figcaption className="border-t border-line px-4 py-4 sm:px-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="font-display text-[1.65rem] leading-none tracking-tight">{person.name}</p>
+            </div>
+            <p className="mt-1.5 text-sm text-muted">{profileCard.role}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.7rem] text-subtle">
+              {profileCard.meta.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+              {availability.open && (
+                <li className="flex items-center gap-1.5 text-ok">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
+                  {availability.label}
+                </li>
+              )}
+            </ul>
+          </figcaption>
+        </figure>
+      </TiltCard>
+    </GyroParallax>
+  );
+}

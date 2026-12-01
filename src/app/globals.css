@@ -755,3 +755,119 @@ html[data-intro="off"] [data-intro-overlay] {
     display: none;
   }
 }
+
+/* ── Depth tokens ────────────────────────────────────────────────────── */
+:root {
+  --shadow-card:
+    0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 0 0 1px rgb(0 0 0 / 0.2), 0 8px 24px -12px rgb(0 0 0 / 0.5),
+    0 40px 80px -40px rgb(0 0 0 / 0.6);
+  --dur-fast: 0.2s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.9s;
+}
+:root[data-theme="light"] {
+  --shadow-card:
+    0 1px 0 0 rgb(255 255 255 / 0.8) inset, 0 0 0 1px rgb(20 20 20 / 0.04), 0 8px 24px -12px rgb(60 40 20 / 0.15),
+    0 40px 80px -40px rgb(60 40 20 / 0.2);
+}
+
+/* ── Portrait card ───────────────────────────────────────────────────── */
+.portrait-card {
+  box-shadow:
+    var(--shadow-card),
+    0 0 80px -30px var(--accent-glow);
+}
+.portrait-stage {
+  /* fixed warm studio backdrop in both themes: keeps the face lit and clear */
+  background: radial-gradient(70% 60% at 50% 42%, #6a3620 0%, #2a1812 55%, #120e0d 100%);
+}
+.portrait-img {
+  transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px), 0);
+  transition: transform 0.6s var(--ease-out);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+.portrait-contours {
+  transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 8px), 0);
+  transition: transform 0.6s var(--ease-out);
+}
+.portrait-flow {
+  animation: portrait-flow 9s linear infinite;
+}
+@keyframes portrait-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+/* load: soft scan-line wipe (overlay slides away; the photo is already painted) */
+.portrait-scan {
+  position: absolute;
+  inset: 0;
+  background: #120e0d;
+  transform-origin: bottom;
+  animation: portrait-scan 1.1s var(--ease-in-out) 0.15s forwards;
+}
+.portrait-scan::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 18px 3px var(--accent-glow);
+}
+@keyframes portrait-scan {
+  to {
+    transform: translateY(101%);
+  }
+}
+html:not([data-intro="off"]) .portrait-scan {
+  animation-delay: 1.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-scan {
+    display: none;
+  }
+  .portrait-flow {
+    animation: none;
+  }
+}
+
+/* ── Brand mark ──────────────────────────────────────────────────────── */
+@property --brand-a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.brand-img {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.brand-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--brand-a),
+    var(--accent),
+    rgb(255 122 47 / 0.25) 35%,
+    var(--accent) 70%,
+    rgb(255 122 47 / 0.25)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: --brand-a 1.2s var(--ease-out);
+}
+.group\/brand:hover .brand-img,
+.group\/brand:active .brand-img,
+a:focus-visible .brand-img {
+  transform: scale(1.08);
+}
+.group\/brand:hover .brand-ring,
+.group\/brand:active .brand-ring,
+a:focus-visible .brand-ring {
+  --brand-a: 360deg;
+}

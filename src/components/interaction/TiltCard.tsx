@@ -35,6 +35,8 @@ export function TiltCard({ children, className, max = 7 }: Props) {
       el.style.setProperty("--gx", `${px * 100}%`);
       el.style.setProperty("--gy", `${py * 100}%`);
       el.style.setProperty("--glare", "1");
+      el.style.setProperty("--px", `${px - 0.5}`);
+      el.style.setProperty("--py", `${py - 0.5}`);
     });
   };
 
@@ -45,6 +47,8 @@ export function TiltCard({ children, className, max = 7 }: Props) {
     el.style.setProperty("--rx", "0deg");
     el.style.setProperty("--ry", "0deg");
     el.style.setProperty("--glare", "0");
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
     el.dataset.pressed = "false";
   };
 
