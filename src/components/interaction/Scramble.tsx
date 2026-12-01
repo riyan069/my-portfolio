@@ -22,6 +22,7 @@ type Props = {
 export function Scramble({ text, className, delay = 0, replayOnHover = false }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const frame = useRef(0);
+  const settle = useRef(0);
 
   const run = () => {
     const el = ref.current;
@@ -42,6 +43,12 @@ export function Scramble({ text, className, delay = 0, replayOnHover = false }: 
       if (p < 1) frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
+    // guarantee: the final text is shown even if rAF is throttled or paused
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      cancelAnimationFrame(frame.current);
+      el.textContent = text;
+    }, duration + 40);
   };
 
   useEffect(() => {
@@ -61,7 +68,9 @@ export function Scramble({ text, className, delay = 0, replayOnHover = false }: 
     return () => {
       io.disconnect();
       window.clearTimeout(timer);
+      window.clearTimeout(settle.current);
       cancelAnimationFrame(frame.current);
+      el.textContent = text;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, delay]);

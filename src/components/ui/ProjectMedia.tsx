@@ -13,6 +13,8 @@ type Props = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** Grow to fill the parent's height (lg+) instead of a fixed 16:10 box — balances tall bento cards. */
+  fill?: boolean;
 };
 
 /**
@@ -27,11 +29,17 @@ export function ProjectMedia({
   className,
   sizes = "(min-width: 1024px) 50vw, 92vw",
   priority,
+  fill,
 }: Props) {
   const shots = useShots(project.slug);
   const shot = shots[0];
   const body = shot ? (
-    <div className="relative aspect-[16/10] overflow-hidden bg-bg-elev">
+    <div
+      className={cn(
+        "relative aspect-[16/10] overflow-hidden bg-bg-elev",
+        fill && "lg:aspect-auto lg:min-h-[18rem] lg:flex-1",
+      )}
+    >
       <Image
         src={shot.src}
         alt={`${project.name} — screenshot`}
@@ -45,12 +53,16 @@ export function ProjectMedia({
       />
     </div>
   ) : (
-    <ProjectCover slug={project.slug} name={project.name} />
+    <ProjectCover
+      slug={project.slug}
+      name={project.name}
+      className={fill ? "lg:aspect-auto lg:min-h-[18rem] lg:flex-1" : undefined}
+    />
   );
 
   if (!chrome) return <div className={className}>{body}</div>;
   return (
-    <div className={cn("frame", `frame-${project.frame}`, className)}>
+    <div className={cn("frame", `frame-${project.frame}`, fill && "lg:flex lg:flex-1 lg:flex-col", className)}>
       <FrameBar frame={project.frame} label={project.frameLabel} />
       {body}
     </div>

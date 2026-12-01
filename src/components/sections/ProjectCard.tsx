@@ -42,11 +42,12 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
           className={cn(
             "media-stage relative p-3 sm:p-4",
             wide && "md:w-[55%] md:shrink-0 md:self-center",
-            hero && "md:p-5",
+            hero && "md:p-5 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
           )}
         >
           <ProjectMedia
             project={project}
+            fill={hero}
             className="transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-y-1 group-data-[pressed=true]/tilt:-translate-y-0.5"
             sizes={
               hero
@@ -58,7 +59,13 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
           />
         </div>
 
-        <div className={cn("flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5", wide && "md:justify-center md:pt-7")}>
+        <div
+          className={cn(
+            "flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5",
+            wide && "md:justify-center md:pt-7",
+            hero && "lg:flex-none",
+          )}
+        >
           <div className="flex items-center justify-between gap-3">
             <p className="font-mono text-[0.7rem] text-subtle">
               <span className="text-accent">{String(index + 1).padStart(2, "0")}</span> · {project.role}
@@ -95,7 +102,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
           <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-muted">{project.tagline}</p>
 
           {hero && (
-            <ul className="mt-5 hidden space-y-2 text-[0.95rem] leading-relaxed text-muted lg:block">
+            <ul className="mt-5 hidden space-y-2 text-[0.95rem] leading-relaxed text-muted md:block">
               {project.highlights.slice(0, 3).map((h) => (
                 <li key={h} className="flex gap-3">
                   <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
