@@ -3,31 +3,11 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { projects, sectionCopy, skillGroups } from "@/content/site";
+import { skillInfo } from "@/lib/skill-usage";
 import { useFinePointer } from "@/lib/use-media";
 import { useUI } from "@/components/providers/UIState";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
-
-const ALIASES: Record<string, string[]> = {
-  "RESTful APIs": ["REST"],
-  RBAC: ["role-based"],
-  "Java (17, 21)": ["Java"],
-  "React.js": ["React"],
-};
-
-/** Projects whose stack / highlights genuinely mention a skill (derived, never hand-claimed). */
-function projectsFor(skill: string): string[] {
-  const keys = ALIASES[skill] ?? [skill.replace(/\s*\(.*\)/, "")];
-  return projects
-    .filter((p) => {
-      const haystack = [...p.stack, ...p.highlights, p.approach].join(" ").toLowerCase();
-      return keys.some((k) => {
-        const esc = k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`).test(haystack);
-      });
-    })
-    .map((p) => p.slug);
-}
 
 export function SkillsExplorer() {
   const fine = useFinePointer();
@@ -39,7 +19,7 @@ export function SkillsExplorer() {
 
   const usage = useMemo(() => {
     const map = new Map<string, string[]>();
-    skillGroups.forEach((g) => g.skills.forEach((s) => map.set(s, projectsFor(s))));
+    skillGroups.forEach((g) => g.skills.forEach((s) => map.set(s, skillInfo(s)?.projects ?? [])));
     return map;
   }, []);
 

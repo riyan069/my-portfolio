@@ -8,6 +8,9 @@ type UIState = {
   /** Slug of the project whose case study is open, or null. */
   project: string | null;
   openProject: (slug: string | null) => void;
+  /** Skill whose "where it shows up" sheet is open, or null. */
+  skill: string | null;
+  openSkill: (name: string | null) => void;
 };
 
 const UIContext = createContext<UIState | null>(null);
@@ -21,6 +24,10 @@ export function useUI(): UIState {
 export function UIProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [project, openProject] = useState<string | null>(null);
-  const value = useMemo(() => ({ paletteOpen, setPaletteOpen, project, openProject }), [paletteOpen, project]);
+  const [skill, openSkill] = useState<string | null>(null);
+  const value = useMemo(
+    () => ({ paletteOpen, setPaletteOpen, project, openProject, skill, openSkill }),
+    [paletteOpen, project, skill],
+  );
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
 }

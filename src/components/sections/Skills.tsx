@@ -1,6 +1,6 @@
 import { sectionCopy } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SkillsExplorer } from "./SkillsExplorer";
+import { GraphSection } from "@/components/graph/GraphSection";
 import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Skills() {
@@ -14,7 +14,7 @@ export function Skills() {
           intro={sectionCopy.skills.intro}
           italic={["layer", "by"]}
         />
-        <SkillsExplorer />
+        <GraphSection />
       </div>
     </section>
   );

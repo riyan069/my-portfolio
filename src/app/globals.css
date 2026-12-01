@@ -871,3 +871,46 @@ a:focus-visible .brand-img {
 a:focus-visible .brand-ring {
   --brand-a: 360deg;
 }
+
+/* ── Connection graph ────────────────────────────────────────────────── */
+.graph-btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  backdrop-filter: blur(6px);
+  transition:
+    color var(--dur-fast),
+    border-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.graph-btn:hover {
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+.graph-btn:active {
+  transform: scale(0.94);
+}
+.graph-btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-fg);
+}
+.graph-btn-primary:hover {
+  color: var(--accent-fg);
+  filter: brightness(1.08);
+}
+.graph-frame canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}

@@ -8,6 +8,7 @@ import { useUI } from "@/components/providers/UIState";
 const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 const CommandPalette = dynamic(() => import("@/components/layout/CommandPalette"), { ssr: false });
 const ProjectDetail = dynamic(() => import("@/components/sections/ProjectDetail"), { ssr: false });
+const SkillSheet = dynamic(() => import("@/components/graph/SkillSheet"), { ssr: false });
 
 /**
  * Lazy-loads heavy, non-critical interaction code after the page is idle:
@@ -16,7 +17,7 @@ const ProjectDetail = dynamic(() => import("@/components/sections/ProjectDetail"
 export function InteractionLayer() {
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
-  const { paletteOpen, setPaletteOpen, project } = useUI();
+  const { paletteOpen, setPaletteOpen, project, skill } = useUI();
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export function InteractionLayer() {
       {idle && fine && !reduced && <Cursor />}
       {(idle || paletteOpen) && <CommandPalette />}
       {(idle || project) && <ProjectDetail />}
+      {skill && <SkillSheet />}
     </>
   );
 }

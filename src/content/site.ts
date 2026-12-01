@@ -36,6 +36,8 @@ export type ProjectStatus = "live" | "personal" | "desktop" | "prototype";
 export type Project = {
   slug: string;
   name: string;
+  /** Optional shorter label for tight spaces (graph on phones). */
+  shortName?: string;
   tagline: string;
   role: string;
   status: ProjectStatus;
@@ -432,6 +434,7 @@ export const projects: Project[] = [
   {
     slug: "distributed-computing",
     name: "Distributed Computing Prototype",
+    shortName: "Distributed Computing",
     tagline: "Master–worker computation across two machines.",
     role: "Prototype",
     status: "prototype",
