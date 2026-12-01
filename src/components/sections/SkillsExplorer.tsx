@@ -125,7 +125,7 @@ export function SkillsExplorer() {
         id="skill-panel"
         role="tabpanel"
         aria-labelledby={`tab-${group.id}`}
-        className="relative min-h-[26rem] rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:col-span-7"
+        className="card-surface relative flex flex-col rounded-2xl p-6 sm:p-8 lg:col-span-7"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -134,6 +134,7 @@ export function SkillsExplorer() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="flex h-full flex-col"
           >
             <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
               <div>
@@ -190,10 +191,10 @@ export function SkillsExplorer() {
               })}
             </ul>
 
-            <div className="mt-8">
+            <div className="mt-8 lg:mt-auto lg:pt-8">
               <p className="mb-3 eyebrow">{sectionCopy.skills.usedIn}</p>
               {groupProjects.length > 0 ? (
-                <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+                <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line">
                   {groupProjects.map((p) => {
                     const dim = highlighted && !highlighted.has(p.slug);
                     return (
@@ -202,19 +203,25 @@ export function SkillsExplorer() {
                           type="button"
                           onClick={() => openProject(p.slug)}
                           className={cn(
-                            "flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm transition-opacity duration-300",
+                            "flex min-h-12 w-full items-start justify-between gap-3 px-4 py-3.5 text-left text-sm transition-opacity duration-300",
                             dim ? "opacity-30" : "opacity-100",
                           )}
                         >
-                          <span className="flex items-center gap-2.5">
+                          <span className="flex min-w-0 gap-2.5">
                             <span
                               aria-hidden="true"
                               className={cn(
-                                "size-1.5 rounded-full",
+                                "mt-[0.45em] size-1.5 shrink-0 rounded-full",
                                 highlighted?.has(p.slug) ? "bg-accent" : "bg-subtle",
                               )}
                             />
-                            {p.name}
+                            <span className="min-w-0">
+                              <span className="block text-fg">{p.name}</span>
+                              {/* which of this layer's skills the project actually uses (derived) */}
+                              <span className="mt-1 block font-mono text-[0.68rem] leading-relaxed text-subtle">
+                                {group.skills.filter((sk) => usage.get(sk)?.includes(p.slug)).join(" · ")}
+                              </span>
+                            </span>
                           </span>
                           <span aria-hidden="true" className="font-mono text-xs text-subtle">
                             ↗
