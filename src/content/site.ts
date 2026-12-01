@@ -48,10 +48,13 @@ export type Project = {
   highlights: string[];
   links: Link[];
   /**
-   * Path under /public to a screenshot (e.g. "/projects/diu-notes.webp").
-   * `null` renders a designed, clearly-labelled placeholder cover. PLACEHOLDER
+   * Device frame for screenshots. Screenshots are discovered automatically
+   * from /public/images/projects/<slug>/ (first file alphabetically is the
+   * cover). With none there, a designed illustration is shown. PLACEHOLDER
    */
-  image: string | null;
+  frame: "browser" | "window" | "terminal";
+  /** Text in the frame's address/title bar. */
+  frameLabel: string;
   /** Measurable outcomes. Leave empty until you have real numbers. PLACEHOLDER */
   metrics: { label: string; value: string }[];
 };
@@ -247,8 +250,6 @@ export const proof = {
     "Ubuntu VPS",
     "Cloudflare",
   ],
-  /** PLACEHOLDER — add a real screenshot at /public/projects/diu-notes.webp */
-  image: null as string | null,
 };
 
 /* ── Skills ────────────────────────────────────────────────────────────── */
@@ -353,6 +354,8 @@ export const projects: Project[] = [
     role: "Founder & Developer",
     status: "live",
     statusLabel: "Live",
+    frame: "browser",
+    frameLabel: "diunotes.com",
     stack: [
       "Java",
       "Spring Boot",
@@ -379,7 +382,6 @@ export const projects: Project[] = [
       "Deployed and maintained on an Ubuntu VPS (systemd, MySQL, Cloudflare, DNS, HTTPS) with API testing and production debugging",
     ],
     links: [{ label: "Visit diunotes.com", href: "https://diunotes.com" }],
-    image: null, // PLACEHOLDER
     metrics: [], // PLACEHOLDER — e.g. registered users, notes uploaded (real numbers only)
   },
   {
@@ -389,6 +391,8 @@ export const projects: Project[] = [
     role: "Personal project",
     status: "personal",
     statusLabel: "Personal",
+    frame: "browser",
+    frameLabel: "DIU Folio",
     stack: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "MySQL", "React", "JWT", "Maven"],
     problem:
       "Students need a simple way to showcase their academic projects, skills, achievements and profiles in one place.",
@@ -401,7 +405,6 @@ export const projects: Project[] = [
       "React interfaces for profile and portfolio management",
     ],
     links: [],
-    image: null, // PLACEHOLDER
     metrics: [],
   },
   {
@@ -411,6 +414,8 @@ export const projects: Project[] = [
     role: "Desktop application",
     status: "desktop",
     statusLabel: "Desktop",
+    frame: "window",
+    frameLabel: "Proyojon — Super Shop Management",
     stack: ["Java", "Java Swing", "MySQL", "JDBC"],
     problem:
       "A super shop needs separate, reliable workflows for customers and administrators — from signing in to managing products and checking out.",
@@ -428,7 +433,6 @@ export const projects: Project[] = [
         href: "https://github.com/riyan069/Project--SuperShop-Management",
       },
     ],
-    image: null, // PLACEHOLDER
     metrics: [],
   },
   {
@@ -439,6 +443,8 @@ export const projects: Project[] = [
     role: "Prototype",
     status: "prototype",
     statusLabel: "Prototype",
+    frame: "terminal",
+    frameLabel: "master@node-1: ~/compute",
     stack: ["Python", "TCP Sockets", "Dask", "Virtualized environments"],
     problem:
       "Explore how a large numeric workload can be split across machines, computed in parallel and combined correctly.",
@@ -451,7 +457,6 @@ export const projects: Project[] = [
       "Run in virtualized environments; explored Dask for distributed execution",
     ],
     links: [],
-    image: null, // PLACEHOLDER
     metrics: [],
   },
 ];

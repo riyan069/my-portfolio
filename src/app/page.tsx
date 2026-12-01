@@ -1,4 +1,6 @@
 import { Intro } from "@/components/layout/Intro";
+import { MediaProvider } from "@/components/providers/MediaContext";
+import { getProjectMedia } from "@/lib/project-media";
 import { Nav } from "@/components/layout/Nav";
 import { RequestTrace } from "@/components/layout/RequestTrace";
 import { MobileDock } from "@/components/layout/MobileDock";
@@ -13,9 +15,10 @@ import { Journey } from "@/components/sections/Journey";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 
-export default function Home() {
+export default async function Home() {
+  const media = await getProjectMedia();
   return (
-    <>
+    <MediaProvider value={media}>
       <Intro />
       <Nav />
       <RequestTrace />
@@ -32,6 +35,6 @@ export default function Home() {
       <Footer />
       <MobileDock />
       <InteractionLayer />
-    </>
+    </MediaProvider>
   );
 }

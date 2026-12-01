@@ -63,7 +63,7 @@ export function TiltCard({ children, className, max = 7 }: Props) {
   };
 
   return (
-    <div className="[perspective:1100px]">
+    <div className="h-full [perspective:1100px]">
       <div
         ref={ref}
         onPointerMove={onMove}

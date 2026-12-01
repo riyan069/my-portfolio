@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { Reveal } from "@/components/interaction/Reveal";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectCard, type CardVariant } from "./ProjectCard";
+
+function variantFor(i: number, n: number): CardVariant {
+  if (i === 0) return "hero";
+  // after the hero (+2 side cards), a trailing odd card becomes a full-width row
+  if (i === n - 1 && (n - 1) % 2 === 1) return "wide";
+  return "compact";
+}
 import { cn } from "@/lib/cn";
 
 /**
@@ -49,7 +56,7 @@ export function ProjectsGrid() {
         >
           {projects.map((p, i) => (
             <li key={p.slug} className="w-[86%] shrink-0 snap-start">
-              <ProjectCard project={p} index={i} onOpen={openProject} playing={i === current} />
+              <ProjectCard project={p} index={i} onOpen={openProject} variant="compact" playing={i === current} />
             </li>
           ))}
         </ul>
@@ -80,13 +87,25 @@ export function ProjectsGrid() {
         </div>
       </div>
 
-      {/* tablet / desktop */}
-      <ul className="hidden gap-6 md:grid md:grid-cols-2">
-        {projects.map((p, i) => (
-          <Reveal as="li" key={p.slug} delay={(i % 2) * 0.08} className={cn(i === 0 && "md:col-span-2")}>
-            <ProjectCard project={p} index={i} onOpen={openProject} featured={i === 0} />
-          </Reveal>
-        ))}
+      {/* tablet / desktop: balanced bento — DIU Notes is the hero, the last odd card spans the row */}
+      <ul className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-6">
+        {projects.map((p, i) => {
+          const variant = variantFor(i, projects.length);
+          return (
+            <Reveal
+              as="li"
+              key={p.slug}
+              delay={(i % 3) * 0.06}
+              className={cn(
+                variant === "hero" && "md:col-span-2 lg:col-span-4 lg:row-span-2",
+                variant === "compact" && "lg:col-span-2",
+                variant === "wide" && "md:col-span-2 lg:col-span-6",
+              )}
+            >
+              <ProjectCard project={p} index={i} onOpen={openProject} variant={variant} />
+            </Reveal>
+          );
+        })}
       </ul>
     </>
   );

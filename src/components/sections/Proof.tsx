@@ -1,6 +1,6 @@
-import { proof } from "@/content/site";
+import { projects, proof } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ProjectCover } from "@/components/ui/ProjectCover";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { SkillChip } from "@/components/ui/SkillChip";
 import { Reveal } from "@/components/interaction/Reveal";
 import { Pressable } from "@/components/interaction/Pressable";
@@ -65,7 +65,12 @@ export function Proof() {
               </div>
               <LiveStatus />
             </div>
-            <ProjectCover slug="diu-notes" name="DIU Notes" image={proof.image} className="lg:aspect-[21/9]" />
+            <ProjectMedia
+              project={projects[0]}
+              chrome={false}
+              sizes="(min-width: 1280px) 80rem, 100vw"
+              className="lg:[&>*]:aspect-[21/9]"
+            />
           </div>
         </Reveal>
 

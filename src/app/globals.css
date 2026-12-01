@@ -919,3 +919,42 @@ a:focus-visible .brand-ring {
   outline-offset: -2px;
   border-radius: 1rem;
 }
+
+/* ── Device frames for project media ─────────────────────────────────── */
+.frame {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-card);
+}
+.frame-bar {
+  height: 1.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg-muted);
+}
+.frame-window .frame-bar {
+  background: linear-gradient(to bottom, var(--surface-2), var(--surface));
+}
+.frame-terminal {
+  background: #0a0a0b;
+}
+.frame-terminal .frame-bar {
+  background: #121214;
+  border-color: rgb(255 255 255 / 0.06);
+}
+
+/* ── Card depth ──────────────────────────────────────────────────────── */
+.card-surface {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 60%, var(--surface)), var(--surface));
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.card-surface:hover {
+  border-color: var(--line-strong);
+}
+.media-stage {
+  background: radial-gradient(90% 80% at 50% 0%, var(--accent-soft), transparent 70%);
+}

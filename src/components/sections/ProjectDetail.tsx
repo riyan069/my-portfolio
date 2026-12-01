@@ -6,7 +6,7 @@ import { projects } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { useMedia } from "@/lib/use-media";
-import { ProjectCover } from "@/components/ui/ProjectCover";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { SkillChip } from "@/components/ui/SkillChip";
 import { MiniGraph } from "@/components/graph/MiniGraph";
 import { skillsForProject } from "@/lib/skill-usage";
@@ -132,7 +132,7 @@ export default function ProjectDetail() {
 
             <div data-scroll data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain">
               <div data-playing="true" className="border-b border-line">
-                <ProjectCover slug={project.slug} name={project.name} image={project.image} />
+                <ProjectMedia project={project} chrome={false} sizes="(min-width: 768px) 44rem, 100vw" />
               </div>
               <div className="px-5 py-8 sm:px-7">
                 <p className="font-mono text-[0.72rem] text-subtle">

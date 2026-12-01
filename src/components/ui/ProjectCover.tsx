@@ -1,35 +1,17 @@
-import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 type Props = {
   slug: string;
   name: string;
-  image: string | null;
   className?: string;
-  priority?: boolean;
 };
 
 /**
- * Project media. Uses the real screenshot when `image` is set in site.ts;
- * otherwise a designed, abstract illustration of the system (clearly not a
- * screenshot). Illustrations animate only while the parent `.group` is hovered
- * or the card is marked `data-playing` (touch carousels).
+ * Designed, abstract illustration of a project's system — the graceful
+ * fallback when no screenshot exists (clearly not a screenshot). Animates only
+ * while the parent `.group` is hovered or the card is marked `data-playing`.
  */
-export function ProjectCover({ slug, name, image, className, priority }: Props) {
-  if (image) {
-    return (
-      <div className={cn("relative aspect-[16/10] overflow-hidden", className)}>
-        <Image
-          src={image}
-          alt={`${name} — screenshot`}
-          fill
-          sizes="(min-width: 1024px) 50vw, 90vw"
-          priority={priority}
-          className="object-cover object-top"
-        />
-      </div>
-    );
-  }
+export function ProjectCover({ slug, name, className }: Props) {
   return (
     <div
       className={cn("cover relative aspect-[16/10] overflow-hidden bg-bg-elev", className)}
