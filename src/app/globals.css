@@ -210,7 +210,8 @@ html[data-intro="off"] [data-intro-overlay] {
 }
 
 @media print {
-  [data-print-hide] {
+  [data-print-hide],
+  .skip-link {
     display: none !important;
   }
 }
@@ -553,5 +554,16 @@ html[data-intro="off"] [data-intro-overlay] {
 @media (prefers-reduced-motion: reduce) {
   .cover * {
     animation: none !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
   }
 }

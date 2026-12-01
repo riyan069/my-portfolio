@@ -562,3 +562,17 @@ export const sectionCopy = {
     note: "Designed and built by me. Next.js, TypeScript, GSAP — deployed on Vercel.",
   },
 } as const;
+
+/* ── Resume (/resume — printable, brand-matching; also exported to /public/resume.pdf) ── */
+
+export const resume = {
+  summary:
+    "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment. Founder of DIU Notes, a live university resource platform.",
+  additional: [
+    { label: "Problem solving", text: "Competitive programming and algorithm practice", href: "https://github.com/riyan069/CF-Problems" },
+    {
+      label: "AI-assisted engineering",
+      text: "AI-assisted development, code review, debugging, test generation, refactoring, and validation of AI-generated solutions",
+    },
+  ],
+};
