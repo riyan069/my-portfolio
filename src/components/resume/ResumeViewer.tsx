@@ -322,7 +322,11 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     >
       {/* toolbar (top on desktop, bottom on phones) */}
       <div
-        className="order-last flex items-center gap-1 border-t border-white/10 px-2 py-1.5 sm:order-first sm:border-t-0 sm:border-b sm:px-3"
+        className={cn(
+          "flex items-center gap-1 border-white/10 px-2 py-1.5 sm:order-first sm:border-t-0 sm:border-b sm:px-3",
+          // inline: toolbar on top (the phone dock floats over the page bottom); modal/page: thumb-zone bottom bar on phones
+          variant === "inline" ? "order-first border-b" : "order-last border-t",
+        )}
         role="toolbar"
         aria-label="Resume viewer controls"
       >
