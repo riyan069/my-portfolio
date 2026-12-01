@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MissingPath } from "@/components/layout/MissingPath";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export const metadata: Metadata = {
@@ -13,6 +14,13 @@ export default function NotFound() {
   return (
     <main id="main" className="relative isolate flex min-h-dvh items-center overflow-hidden">
       <Atmosphere kind="contact" />
+      <Link
+        href="/"
+        aria-label="gm.riyan — home"
+        className="absolute top-5 left-[var(--gutter)] flex min-h-11 items-center rounded-full"
+      >
+        <BrandMark size={30} />
+      </Link>
       <div className="mx-auto w-full max-w-3xl px-[var(--gutter)] py-24">
         <p className="font-mono text-sm text-accent">← HTTP/2 404 NOT_FOUND</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,10vw,7rem)] leading-[0.92] tracking-[-0.025em]">

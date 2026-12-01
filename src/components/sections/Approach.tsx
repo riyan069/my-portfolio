@@ -25,7 +25,7 @@ export function Approach() {
               delay={(i % 3) * 0.07}
               className={cn("min-w-0", i < 2 ? "md:col-span-3" : "md:col-span-2")}
             >
-              <Spotlight className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-500 hover:border-line-strong sm:p-7">
+              <Spotlight className="card-surface flex h-full flex-col rounded-2xl p-6 sm:p-7">
                 <code className="block [scrollbar-width:none] overflow-x-auto rounded-md border border-line bg-bg-elev px-3 py-2 font-mono text-[0.72rem] whitespace-nowrap text-subtle">
                   <span className="text-accent">$</span> {p.signature}
                 </code>
