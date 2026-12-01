@@ -1,26 +1,557 @@
 @import "tailwindcss";
 
+/* ── Design tokens ───────────────────────────────────────────────────────
+   Dark is primary. Light is opt-in via [data-theme="light"] on <html>.
+   One accent only: --accent marks the path of the request.            */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #0c0d0f;
+  --bg-elev: #111215;
+  --surface: #15161a;
+  --surface-2: #1b1c21;
+  --line: rgb(236 232 225 / 0.09);
+  --line-strong: rgb(236 232 225 / 0.18);
+  --fg: #ece8e1;
+  --fg-muted: #a8a39b;
+  --fg-subtle: #8c877f;
+  --accent: #ff7a2f;
+  --accent-fg: #0c0d0f;
+  --accent-soft: rgb(255 122 47 / 0.12);
+  --accent-glow: rgb(255 122 47 / 0.35);
+  --ok: #7fd1a0;
+  --shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  --grid: rgb(236 232 225 / 0.035);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --rail: 0px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f0ea;
+  --bg-elev: #efebe4;
+  --surface: #faf8f4;
+  --surface-2: #ffffff;
+  --line: rgb(20 20 20 / 0.1);
+  --line-strong: rgb(20 20 20 / 0.2);
+  --fg: #141414;
+  --fg-muted: #4f4b45;
+  --fg-subtle: #66615a;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(194 65 12 / 0.09);
+  --accent-glow: rgb(194 65 12 / 0.25);
+  --ok: #1f7a4a;
+  --shadow: 0 30px 80px -30px rgb(40 30 20 / 0.25);
+  --grid: rgb(20 20 20 / 0.04);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 1024px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --rail: 4.5rem;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Custom cursor active: hide native cursor on fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  html[data-cursor="on"],
+  html[data-cursor="on"] * {
+    cursor: none !important;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────────────── */
+
+@utility container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-left: calc(var(--gutter) + var(--rail));
+  padding-right: var(--gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Intro overlay: hidden before first paint when already seen / reduced motion */
+html[data-intro="off"] [data-intro-overlay] {
+  display: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Press feedback ripple (touch) */
+@keyframes ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+}
+
+/* ── Custom cursor ───────────────────────────────────────────────────── */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.cursor-dot[data-mode="card"],
+.cursor-dot[data-mode="hidden"],
+.cursor-dot[data-mode="text"] {
+  opacity: 0 !important;
+}
+.cursor-ring-shape {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9999px;
+  transition:
+    transform 0.45s var(--ease-out),
+    background-color 0.3s,
+    border-color 0.3s,
+    border-radius 0.3s,
+    opacity 0.3s;
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.3s,
+    transform 0.45s var(--ease-out);
+}
+.cursor-ring[data-mode="link"] .cursor-ring-shape {
+  transform: scale(1.5);
+  border-color: var(--accent);
+}
+.cursor-ring[data-mode="card"] .cursor-ring-shape {
+  transform: scale(2.2);
+  background: var(--accent);
+  border-color: transparent;
+}
+.cursor-ring[data-mode="card"] .cursor-label {
+  opacity: 1;
+  transform: scale(0.46);
+}
+.cursor-ring[data-mode="text"] .cursor-ring-shape {
+  transform: scaleX(0.06) scaleY(0.7);
+  background: var(--accent);
+  border-color: transparent;
+}
+.cursor-ring[data-mode="hidden"] .cursor-ring-shape {
+  transform: scale(0);
+  opacity: 0;
+}
+.cursor-ring[data-down="true"] .cursor-ring-shape {
+  transform: scale(0.8);
+}
+
+/* ── Signature diagram ───────────────────────────────────────────────── */
+.packet {
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.packet::before,
+.packet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+.packet::before {
+  width: 11px;
+  height: 11px;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px var(--accent-soft),
+    0 0 24px 4px var(--accent-glow);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.packet::after {
+  width: 2px;
+  height: 46px;
+  transform: translate(-50%, -100%);
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--accent), transparent);
+  opacity: 0.8;
+  transition: transform 0.3s var(--ease-out);
+}
+.packet[data-phase="response"]::before {
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 0 18px 2px var(--accent-glow);
+}
+.packet[data-phase="response"]::after {
+  transform: translate(-50%, 0%) rotate(180deg);
+  transform-origin: top;
+}
+
+.layer-node {
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition:
+    border-color 0.35s,
+    transform 0.45s var(--ease-out);
+}
+.layer-node > span {
+  background: var(--fg-subtle);
+  opacity: 0.6;
+  transition:
+    background-color 0.35s,
+    opacity 0.35s;
+}
+.layer-name {
+  color: var(--fg-muted);
+  transition: color 0.35s;
+}
+.layer-trace {
+  color: var(--fg-subtle);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s var(--ease-out),
+    color 0.35s;
+}
+.layer-row[data-state="passed"] .layer-node {
+  border-color: var(--accent-glow);
+}
+.layer-row[data-state="passed"] .layer-node > span {
+  background: var(--accent);
+  opacity: 0.55;
+}
+.layer-row[data-state="passed"] .layer-trace {
+  opacity: 0.55;
+  transform: none;
+}
+.layer-row[data-state="passed"] .layer-name {
+  color: var(--fg);
+}
+.layer-row[data-state="active"] .layer-node {
+  border-color: var(--accent);
+  transform: scale(1.12);
+}
+.layer-row[data-state="active"] .layer-node > span {
+  background: var(--accent);
+  opacity: 1;
+}
+.layer-row[data-state="active"] .layer-name {
+  color: var(--fg);
+}
+.layer-row[data-state="active"] .layer-trace {
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+}
+.response-chip {
+  background: var(--surface-2);
+  color: var(--fg-subtle);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+.response-text {
+  color: var(--fg-subtle);
+  transition: color 0.35s;
+}
+.response[data-state="on"] .response-chip {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.response[data-state="on"] .response-text {
+  color: var(--fg);
+}
+[data-tracing="true"] .packet::before {
+  box-shadow:
+    0 0 0 8px var(--accent-soft),
+    0 0 30px 8px var(--accent-glow);
+}
+
+/* ── Intro ───────────────────────────────────────────────────────────── */
+@keyframes intro-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.intro-line {
+  opacity: 0;
+  animation: intro-line 0.45s var(--ease-out) forwards;
+}
+.intro-bar {
+  transform: scaleX(0);
+  animation: intro-bar 1.3s var(--ease-in-out) forwards;
+}
+
+/* ── Project cover illustrations ─────────────────────────────────────── */
+.cover .cv-line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.cover .cv-fill {
+  fill: var(--surface-2);
+}
+.cover .cv-muted {
+  fill: var(--fg-subtle);
+}
+.cover .cv-text {
+  fill: var(--fg-muted);
+}
+.cover .cv-text-fill {
+  fill: var(--fg);
+}
+.cover .cv-muted-fill {
+  fill: var(--fg-subtle);
+}
+.cover .cv-acc {
+  fill: var(--accent);
+}
+.cover .cv-acc-s {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+.cover .cv-acc-soft {
+  fill: var(--accent-soft);
+}
+
+@keyframes cv-scan {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(306px);
+  }
+}
+@keyframes cv-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes cv-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes cv-slide {
+  0%,
+  35% {
+    transform: translateX(0);
+  }
+  50%,
+  85% {
+    transform: translateX(-364px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes cv-packet-a {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200px);
+  }
+}
+@keyframes cv-packet-b {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+.cover .cv-scan {
+  animation: cv-scan 3.2s var(--ease-in-out) infinite;
+}
+.cover .cv-top-sheet {
+  animation: cv-lift 3s var(--ease-in-out) infinite;
+}
+.cover .cv-rise {
+  animation: cv-rise 2.4s var(--ease-in-out) infinite;
+}
+.cover .cv-slide {
+  animation: cv-slide 5s var(--ease-in-out) infinite;
+}
+.cover .cv-packet-a {
+  animation: cv-packet-a 1.6s var(--ease-in-out) infinite;
+}
+.cover .cv-packet-b {
+  animation: cv-packet-b 1.6s var(--ease-in-out) 0.8s infinite;
+}
+.cover * {
+  animation-play-state: paused !important;
+}
+.group:hover .cover *,
+[data-playing="true"] .cover * {
+  animation-play-state: running !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover * {
+    animation: none !important;
+  }
 }
