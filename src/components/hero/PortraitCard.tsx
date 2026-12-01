@@ -74,7 +74,10 @@ export function PortraitCard() {
             <div className="flex items-baseline justify-between gap-3">
               <p className="font-display text-[1.65rem] leading-none tracking-tight">{person.name}</p>
             </div>
-            <p className="mt-2 font-mono text-[0.72rem] text-muted">{profileCard.caption}</p>
+            <p className="mt-1.5 text-sm leading-snug text-muted">
+              {person.title} <span className="text-subtle">—</span> {person.subtitle}
+            </p>
+            <p className="mt-2 font-mono text-[0.7rem] text-subtle">{profileCard.caption}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Core stack">
               {profileCard.tags.map((t) => (
                 <li

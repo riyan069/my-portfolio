@@ -49,7 +49,10 @@ export function ProjectMedia({
         blurDataURL={shot.blurDataURL}
         sizes={sizes}
         priority={priority}
-        className="absolute inset-0 size-full object-cover object-top"
+        className={cn(
+          "absolute inset-0 size-full object-cover",
+          shot.height > shot.width ? "object-top" : "object-center",
+        )}
       />
     </div>
   ) : (

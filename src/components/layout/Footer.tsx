@@ -41,8 +41,8 @@ export function Footer() {
           >
             {proof.host} ↗
           </a>
-          <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/resume">
-            Resume
+          <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/cv">
+            CV
           </a>
           <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href={`mailto:${person.email}`}>
             Email

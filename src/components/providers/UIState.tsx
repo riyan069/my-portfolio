@@ -11,7 +11,7 @@ type UIState = {
   /** Skill whose "where it shows up" sheet is open, or null. */
   skill: string | null;
   openSkill: (name: string | null) => void;
-  /** Resume viewer modal. */
+  /** CV viewer modal. */
   resumeOpen: boolean;
   setResumeOpen: (open: boolean) => void;
 };

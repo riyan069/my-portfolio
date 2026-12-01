@@ -14,7 +14,7 @@ export function setTheme(theme: Theme): void {
   if (theme === "light") root.dataset.theme = "light";
   else delete root.dataset.theme;
   try {
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("theme-v2", theme);
   } catch {
     /* storage unavailable */
   }

@@ -14,5 +14,5 @@ export function loadPdfjs() {
   return loading;
 }
 
-export const RESUME_URL = "/resume.pdf";
+export const RESUME_URL = "/cv.pdf";
 export const RESUME_FILENAME = "G.M._Shahariyar_Riyan_CV.pdf";

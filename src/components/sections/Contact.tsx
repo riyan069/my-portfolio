@@ -63,7 +63,7 @@ export function Contact() {
                 GitHub <span aria-hidden="true">↗</span>
               </Pressable>
               <Pressable href={person.resume} download className={buttonStyles.ghost}>
-                Resume (PDF) <span aria-hidden="true">↓</span>
+                CV (PDF) <span aria-hidden="true">↓</span>
               </Pressable>
             </Reveal>
           </div>

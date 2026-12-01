@@ -63,15 +63,15 @@ export default function CommandPalette() {
         id: "resume-view",
         group: "Actions",
         method: "GET",
-        label: "View resume",
-        path: "/resume",
+        label: "View CV",
+        path: "/cv",
         run: () => setResumeOpen(true),
       },
       {
         id: "resume",
         group: "Actions",
         method: "GET",
-        label: "Download resume (PDF)",
+        label: "Download CV (PDF)",
         path: person.resume,
         run: () => window.open(person.resume, "_blank"),
       },
@@ -207,7 +207,7 @@ export default function CommandPalette() {
                   aria-controls="cmdk-list"
                   aria-activedescendant={results[cursor] ? `cmd-${results[cursor].id}` : undefined}
                   aria-label="Search sections, projects and actions"
-                  placeholder="/ where to? try “notes”, “resume”, “theme”"
+                  placeholder="/ where to? try “notes”, “cv”, “theme”"
                   className="h-14 flex-1 bg-transparent font-mono text-[0.9rem] text-fg placeholder:text-subtle focus:outline-none focus-visible:outline-none"
                 />
                 <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.65rem] text-subtle">esc</kbd>

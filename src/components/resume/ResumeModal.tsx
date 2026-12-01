@@ -59,7 +59,7 @@ export default function ResumeModal() {
             ref={panel}
             role="dialog"
             aria-modal="true"
-            aria-label="Resume"
+            aria-label="CV"
             className="relative h-[94dvh] w-full max-w-6xl sm:h-[90vh]"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

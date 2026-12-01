@@ -4,9 +4,9 @@ import { person, projects, resume, skillGroups, timeline } from "@/content/site"
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
-  title: "Resume (print)",
-  description: `Resume of ${person.name} — ${person.title}, ${person.subtitle}.`,
-  alternates: { canonical: "/resume" },
+  title: "CV (print)",
+  description: `CV of ${person.name} — ${person.title}, ${person.subtitle}.`,
+  alternates: { canonical: "/cv" },
   robots: { index: false },
 };
 
@@ -30,7 +30,7 @@ export default function ResumePage() {
         data-print-hide
         className="mx-auto mb-6 flex max-w-[210mm] items-center justify-between px-4 font-mono text-sm text-[#4f4b45]"
       >
-        <Link href="/resume" className="hover:underline">
+        <Link href="/cv" className="hover:underline">
           ← back to viewer
         </Link>
         <PrintButton />

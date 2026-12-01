@@ -129,7 +129,7 @@ To add a connection, describe the work in `site.ts`; to add a synonym, edit `ALI
 
 ### Resume
 
-`public/resume.pdf` is the CV every viewer shows. Replace it with your final CV at any time. It's cached for a day and revalidated by ETag, so visitors don't re-download it on every visit.
+`public/cv.pdf` is the CV every viewer shows. Replace it with your final CV at any time. It's cached for a day and revalidated by ETag, so visitors don't re-download it on every visit.
 
 **The viewer** ([`ResumeViewer.tsx`](src/components/resume/ResumeViewer.tsx)) is built on pdf.js:
 
@@ -149,14 +149,14 @@ It appears in three places:
 
 - the Resume section, just before Contact
 - the hero's **View resume** button, which opens it in an accessible modal
-- the full-size `/resume` page
+- the full-size `/cv` page
 
-`/resume/print` is the printable, brand-matching HTML resume generated from `site.ts`. To regenerate the PDF from it:
+`/cv/print` is the printable, brand-matching HTML resume generated from `site.ts`. To regenerate the PDF from it:
 
 ```bash
 npm run build && npm start   # in one terminal
 google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=5000 \
-  --print-to-pdf=public/resume.pdf http://localhost:3000/resume/print
+  --print-to-pdf=public/cv.pdf http://localhost:3000/cv/print
 ```
 
 ## Background ("atmosphere") and Calm mode

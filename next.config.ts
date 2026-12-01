@@ -14,12 +14,21 @@ const sha = (() => {
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // hide the dev-only Next.js indicator ("N" button) — it isn't part of the site
+  devIndicators: false,
   env: { NEXT_PUBLIC_BUILD_SHA: sha, NEXT_PUBLIC_BUILD_TIME: new Date().toISOString() },
+  async redirects() {
+    return [
+      { source: "/resume", destination: "/cv", permanent: true },
+      { source: "/resume/print", destination: "/cv/print", permanent: true },
+      { source: "/resume.pdf", destination: "/cv.pdf", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
         // the CV: cached a day, revalidated in the background (ETag) — no re-download per visit
-        source: "/resume.pdf",
+        source: "/cv.pdf",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {

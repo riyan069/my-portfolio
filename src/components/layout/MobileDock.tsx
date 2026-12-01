@@ -126,7 +126,7 @@ export function MobileDock() {
                   download
                   className="flex min-h-12 items-center justify-center rounded-full bg-accent text-sm font-medium text-accent-fg transition-transform active:scale-95"
                 >
-                  Resume
+                  CV
                 </a>
                 <button
                   type="button"

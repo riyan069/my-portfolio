@@ -89,8 +89,8 @@ export const person = {
   location: "Dhaka, Bangladesh",
   email: "gmshahariyarriyan69@gmail.com",
   languages: ["Bangla", "English"],
-  /** Your CV lives at /public/resume.pdf. */
-  resume: "/resume.pdf",
+  /** Your CV lives at /public/cv.pdf. */
+  resume: "/cv.pdf",
   valueProp:
     "I design, build and operate full-stack products — from the security filter chain to the server they run on.",
   social: {
@@ -165,7 +165,7 @@ export const sections = [
   { id: "projects", label: "Work", path: "/work" },
   { id: "journey", label: "Journey", path: "/journey" },
   { id: "approach", label: "Approach", path: "/approach" },
-  { id: "resume", label: "Resume", path: "/resume" },
+  { id: "cv", label: "CV", path: "/cv" },
   { id: "contact", label: "Contact", path: "/contact" },
 ] as const;
 
@@ -417,7 +417,7 @@ export const projects: Project[] = [
     status: "desktop",
     statusLabel: "Desktop",
     frame: "window",
-    frameLabel: "Proyojon — Super Shop Management",
+    frameLabel: "Proyojon - Super Shop",
     stack: ["Java", "Java Swing", "MySQL", "JDBC"],
     problem:
       "A super shop needs separate, reliable workflows for customers and administrators — from signing in to managing products and checking out.",
@@ -585,7 +585,7 @@ export const sectionCopy = {
   },
 } as const;
 
-/* ── Resume (/resume — printable, brand-matching; also exported to /public/resume.pdf) ── */
+/* ── CV (/cv/print — printable, brand-matching; also exported to /public/cv.pdf) ── */
 
 export const resume = {
   summary:
@@ -603,7 +603,7 @@ export const resume = {
   ],
 };
 
-/* ── Resume section (the PDF viewer) ───────────────────────────────────── */
+/* ── CV section (the PDF viewer) ───────────────────────────────────── */
 
 export const resumeSection = {
   heading: "Everything on one page.",

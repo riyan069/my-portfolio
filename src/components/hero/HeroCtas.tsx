@@ -29,10 +29,10 @@ export function HeroCtas() {
         aria-haspopup="dialog"
         cursorLabel="CV"
       >
-        View resume
+        View CV
       </Pressable>
       <Pressable href={person.resume} download={RESUME_FILENAME} className={buttonStyles.ghost} cursorLabel="PDF">
-        Download <span aria-hidden="true">↓</span>
+        Download CV <span aria-hidden="true">↓</span>
       </Pressable>
     </div>
   );

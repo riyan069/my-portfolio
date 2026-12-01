@@ -18,7 +18,9 @@ type Variant = "inline" | "modal" | "page";
 
 const MIN = 0.4;
 const MAX = 4;
-const PAD = 24;
+const PAD = 16;
+/** Fit-to-width never exceeds this (≈ 950px wide on desktop: text is crisp but not oversized). */
+const FIT_MAX = 1.6;
 
 /**
  * Premium PDF "document stage" built on pdf.js — canvas render + selectable
@@ -40,7 +42,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
-  const [zoom, setZoom] = useState<Zoom>({ mode: variant === "page" ? "fit-width" : "fit-page", scale: 1 });
+  const [zoom, setZoom] = useState<Zoom>({ mode: "fit-width", scale: 1 });
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [sheet, setSheet] = useState({ w: 0, h: 0 });
   const [ready, setReady] = useState(false);
@@ -93,7 +95,8 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
       const pdfjs = await loadPdfjs();
       const p = await doc.getPage(page);
       const base = p.getViewport({ scale: 1 });
-      const fitW = (size.w - PAD * 2) / base.width;
+      // phones: never smaller than 0.85 so the text stays legible (pan sideways / pinch for more)
+      const fitW = Math.max(Math.min(FIT_MAX, (size.w - PAD * 2) / base.width), size.w < 640 ? 0.85 : 0);
       const fitP = Math.min(fitW, (size.h - PAD * 2) / base.height);
       const scale = zoom.mode === "fit-width" ? fitW : zoom.mode === "fit-page" ? fitP : zoom.scale;
       const viewport = p.getViewport({ scale: Math.max(MIN, Math.min(MAX, scale)) });
@@ -328,7 +331,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           variant === "inline" ? "order-first border-b" : "order-last border-t",
         )}
         role="toolbar"
-        aria-label="Resume viewer controls"
+        aria-label="CV viewer controls"
       >
         <TB label="Previous page (←)" onClick={() => go(-1)} disabled={page <= 1}>
           ‹
@@ -436,7 +439,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           ref={stageRef}
           tabIndex={0}
           role="document"
-          aria-label={`Resume of G.M. Shahariyar Riyan${pages ? `, page ${page} of ${pages}` : ""}`}
+          aria-label={`CV of G.M. Shahariyar Riyan${pages ? `, page ${page} of ${pages}` : ""}`}
           data-lenis-prevent
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -447,11 +450,11 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
             tall ? "h-full" : "h-[min(88svh,1000px)]",
           )}
         >
-          <div className="flex min-h-full min-w-full items-start justify-center" style={{ padding: PAD }}>
+          <div className="flex min-h-full w-max min-w-full items-start" style={{ padding: PAD }}>
             <div
               key={page}
               ref={sheetRef}
-              className="resume-sheet relative shrink-0"
+              className="resume-sheet relative mx-auto shrink-0"
               style={{ width: sheet.w || undefined, height: sheet.h || undefined }}
             >
               <canvas ref={canvasRef} className="block" aria-hidden="true" />

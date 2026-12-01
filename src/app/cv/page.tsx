@@ -6,12 +6,12 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { RESUME_FILENAME } from "@/lib/pdf";
 
 export const metadata: Metadata = {
-  title: "Resume",
-  description: `Resume of ${person.name} — ${person.title}, ${person.subtitle}.`,
-  alternates: { canonical: "/resume" },
+  title: "CV",
+  description: `CV of ${person.name} — ${person.title}, ${person.subtitle}.`,
+  alternates: { canonical: "/cv" },
 };
 
-/** Full-size resume viewer. */
+/** Full-size CV viewer. */
 export default function ResumePage() {
   return (
     <main id="main" className="flex h-dvh flex-col gap-4 bg-bg p-3 sm:p-6">
@@ -20,7 +20,7 @@ export default function ResumePage() {
           <BrandMark size={28} />
           <span className="hidden font-mono text-xs text-muted sm:inline">← back to site</span>
         </Link>
-        <h1 className="font-display text-2xl tracking-tight sm:text-3xl">Resume</h1>
+        <h1 className="font-display text-2xl tracking-tight sm:text-3xl">CV</h1>
         <a
           href={person.resume}
           download={RESUME_FILENAME}
