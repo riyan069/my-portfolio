@@ -1,7 +1,6 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
-import sharp from "sharp";
 import { projects } from "@/content/site";
 
 export type Shot = { src: string; width: number; height: number; blurDataURL: string };
@@ -25,6 +24,7 @@ export async function getProjectMedia(): Promise<MediaMap> {
       const shots = await Promise.all(
         files.map(async (f): Promise<Shot | null> => {
           try {
+            const sharp = (await import("sharp")).default;
             const img = sharp(join(dir, f));
             const meta = await img.metadata();
             const blur = await img.resize(16).webp({ quality: 40 }).toBuffer();
