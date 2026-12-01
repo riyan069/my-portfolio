@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -25,26 +26,24 @@ const FIT_MAX = 1.6;
 /**
  * Premium PDF "document stage" built on pdf.js — canvas render + selectable
  * text layer + clickable links (works on iOS Safari, unlike <iframe>/<embed>).
- * Desktop: toolbar + thumbnail rail + subtle sheet tilt. Touch: pinch zoom,
- * double-tap zoom, swipe between pages, bottom toolbar. Keyboard: ←/→ pages,
- * +/− zoom, 0 fit width, F fullscreen, Esc exits fullscreen / closes.
- * Renders only the visible page; DPR capped at 2; render tasks cancelled on change.
+ * Continuous scroll through every page. Desktop: toolbar + thumbnail rail +
+ * subtle sheet tilt. Touch: native scroll, pinch zoom, double-tap zoom, bottom
+ * toolbar. Keyboard: ↑/↓ scroll, ←/→ PageUp/PageDown jump pages, +/− zoom,
+ * 0 fit width, F fullscreen, Esc exits fullscreen / closes.
+ * Pages render lazily as they near the viewport; DPR capped at 2; render tasks
+ * cancelled when the zoom changes or a page unmounts.
  */
 export default function ResumeViewer({ variant = "inline", onClose }: { variant?: Variant; onClose?: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const linksRef = useRef<HTMLDivElement>(null);
-  const taskRef = useRef<RenderTask | null>(null);
+  const pagesRef = useRef<HTMLDivElement>(null);
 
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState<Zoom>({ mode: "fit-width", scale: 1 });
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [sheet, setSheet] = useState({ w: 0, h: 0 });
+  const [dims, setDims] = useState<Array<{ w: number; h: number }>>([]); // page sizes at scale 1
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
   const [full, setFull] = useState(false);
@@ -60,8 +59,12 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
       .then((d) => {
         if (cancelled) return d.destroy();
         loaded = d;
-        setDoc(d);
-        setPages(d.numPages);
+        return Promise.all(Array.from({ length: d.numPages }, (_, i) => d.getPage(i + 1))).then((ps) => {
+          if (cancelled) return;
+          setDims(ps.map((p) => ({ w: p.getViewport({ scale: 1 }).width, h: p.getViewport({ scale: 1 }).height })));
+          setDoc(d);
+          setPages(d.numPages);
+        });
       })
       .catch(() => !cancelled && setError(true));
     // honest "last updated": the file's Last-Modified header, if the server sends one
@@ -87,72 +90,65 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     return () => ro.disconnect();
   }, []);
 
-  /* render the current page */
+  /* effective scale from the zoom mode and the stage size */
+  const base = dims[0];
+  const fitW = base ? Math.max(Math.min(FIT_MAX, (size.w - PAD * 2) / base.w), size.w < 640 ? 0.85 : 0) : 1;
+  const fitP = base ? Math.min(fitW, (size.h - PAD * 2) / base.h) : 1;
+  const scale = Math.max(
+    MIN,
+    Math.min(MAX, zoom.mode === "fit-width" ? fitW : zoom.mode === "fit-page" ? fitP : zoom.scale),
+  );
+
+  /* keep the reading position when the zoom changes */
+  const scrollFrac = useRef<{ x: number; y: number } | null>(null);
+  const setZoomKeep = useCallback((z: Zoom) => {
+    const st = stageRef.current;
+    if (st)
+      scrollFrac.current = {
+        x: st.scrollLeft / Math.max(1, st.scrollWidth),
+        y: st.scrollTop / Math.max(1, st.scrollHeight),
+      };
+    setZoom(z);
+  }, []);
+  useLayoutEffect(() => {
+    const st = stageRef.current;
+    const f = scrollFrac.current;
+    if (!st || !f) return;
+    st.scrollTop = f.y * st.scrollHeight;
+    st.scrollLeft = f.x * st.scrollWidth;
+    scrollFrac.current = null;
+  }, [scale]);
+
+  /* current page = the one occupying the upper third of the stage */
   useEffect(() => {
-    if (!doc || !size.w) return;
-    let cancelled = false;
-    (async () => {
-      const pdfjs = await loadPdfjs();
-      const p = await doc.getPage(page);
-      const base = p.getViewport({ scale: 1 });
-      // phones: never smaller than 0.85 so the text stays legible (pan sideways / pinch for more)
-      const fitW = Math.max(Math.min(FIT_MAX, (size.w - PAD * 2) / base.width), size.w < 640 ? 0.85 : 0);
-      const fitP = Math.min(fitW, (size.h - PAD * 2) / base.height);
-      const scale = zoom.mode === "fit-width" ? fitW : zoom.mode === "fit-page" ? fitP : zoom.scale;
-      const viewport = p.getViewport({ scale: Math.max(MIN, Math.min(MAX, scale)) });
-      const canvas = canvasRef.current;
-      const textEl = textRef.current;
-      const linksEl = linksRef.current;
-      if (!canvas || !textEl || !linksEl || cancelled) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      taskRef.current?.cancel();
-      canvas.width = Math.floor(viewport.width * dpr);
-      canvas.height = Math.floor(viewport.height * dpr);
-      canvas.style.width = `${viewport.width}px`;
-      canvas.style.height = `${viewport.height}px`;
-      setSheet({ w: viewport.width, h: viewport.height });
-      const task = p.render({
-        canvasContext: canvas.getContext("2d")!,
-        viewport,
-        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+    const st = stageRef.current;
+    if (!st || !pages) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mark = st.scrollTop + st.clientHeight / 3;
+        const els = pagesRef.current?.children;
+        if (!els) return;
+        let n = 1;
+        for (let k = 0; k < els.length; k++) if ((els[k] as HTMLElement).offsetTop <= mark) n = k + 1;
+        setPage(n);
       });
-      taskRef.current = task;
-      try {
-        await task.promise;
-      } catch {
-        return; // cancelled by a newer render
-      }
-      if (cancelled) return;
-      // selectable text
-      textEl.replaceChildren();
-      textEl.style.setProperty("--scale-factor", String(viewport.scale));
-      await new pdfjs.TextLayer({ textContentSource: p.streamTextContent(), container: textEl, viewport }).render();
-      // clickable links (LinkedIn, GitHub, diunotes.com…)
-      linksEl.replaceChildren();
-      for (const a of await p.getAnnotations()) {
-        if (a.subtype !== "Link" || !a.url) continue;
-        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(a.rect);
-        const link = document.createElement("a");
-        link.href = a.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "resume-link";
-        link.setAttribute("aria-label", a.url.replace(/^mailto:/, ""));
-        Object.assign(link.style, {
-          left: `${Math.min(x1, x2)}px`,
-          top: `${Math.min(y1, y2)}px`,
-          width: `${Math.abs(x2 - x1)}px`,
-          height: `${Math.abs(y2 - y1)}px`,
-        });
-        linksEl.appendChild(link);
-      }
-      setReady(true);
-    })().catch(() => !cancelled && setError(true));
-    return () => {
-      cancelled = true;
-      taskRef.current?.cancel();
     };
-  }, [doc, page, zoom, size.w, size.h]);
+    st.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      st.removeEventListener("scroll", onScroll);
+    };
+  }, [pages]);
+
+  const scrollToPage = useCallback((n: number) => {
+    const st = stageRef.current;
+    const el = pagesRef.current?.children[n - 1] as HTMLElement | undefined;
+    if (!st || !el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    st.scrollTo({ top: el.offsetTop - PAD, behavior: reduced ? "auto" : "smooth" });
+  }, []);
 
   /* thumbnails (desktop rail) — tiny, rendered once after the first page */
   useEffect(() => {
@@ -189,24 +185,13 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
 
   const go = useCallback(
     (d: number) => {
-      setPage((p) => {
-        const n = Math.max(1, Math.min(pages || 1, p + d));
-        if (n !== p) haptic(6);
-        return n;
-      });
+      const n = Math.max(1, Math.min(pages || 1, page + d));
+      if (n !== page) haptic(6);
+      scrollToPage(n);
     },
-    [pages],
+    [pages, page, scrollToPage],
   );
-  const zoomBy = (f: number) => {
-    const base = sheetBaseWidth.current ? sheet.w / sheetBaseWidth.current : zoom.scale;
-    setZoom({ mode: "custom", scale: Math.max(MIN, Math.min(MAX, base * f)) });
-  };
-  // track the scale-1 width of the page to convert fit modes into a numeric scale
-  const sheetBaseWidth = useRef(0);
-  useEffect(() => {
-    if (!doc) return;
-    doc.getPage(1).then((p) => (sheetBaseWidth.current = p.getViewport({ scale: 1 }).width));
-  }, [doc]);
+  const zoomBy = (f: number) => setZoomKeep({ mode: "custom", scale: Math.max(MIN, Math.min(MAX, scale * f)) });
 
   const print = () => {
     const f = document.createElement("iframe");
@@ -233,9 +218,11 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     };
     if (k === "ArrowRight" || k === "PageDown") act(() => go(1));
     else if (k === "ArrowLeft" || k === "PageUp") act(() => go(-1));
+    else if (k === "Home") act(() => scrollToPage(1));
+    else if (k === "End") act(() => scrollToPage(pages));
     else if (k === "+" || k === "=") act(() => zoomBy(1.2));
     else if (k === "-" || k === "_") act(() => zoomBy(1 / 1.2));
-    else if (k === "0") setZoom({ mode: "fit-width", scale: 1 });
+    else if (k === "0") setZoomKeep({ mode: "fit-width", scale: 1 });
     else if (k.toLowerCase() === "f") act(toggleFull);
     else if (k === "Escape") {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -270,10 +257,10 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     const t = touch.current;
     if (!t.pts.has(e.pointerId)) return;
     t.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (t.pts.size === 2 && t.d0 && sheetRef.current) {
+    if (t.pts.size === 2 && t.d0 && pagesRef.current) {
       const [a, b] = [...t.pts.values()];
       t.pinch = Math.hypot(a.x - b.x, a.y - b.y) / t.d0;
-      sheetRef.current.style.transform = `scale(${t.pinch})`;
+      pagesRef.current.style.transform = `scale(${t.pinch})`;
     }
   };
   const onPointerUp = (e: ReactPointerEvent) => {
@@ -282,7 +269,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     const wasPinch = t.pts.size === 2;
     t.pts.delete(e.pointerId);
     if (wasPinch) {
-      if (sheetRef.current) sheetRef.current.style.transform = "";
+      if (pagesRef.current) pagesRef.current.style.transform = "";
       if (Math.abs(t.pinch - 1) > 0.05) zoomBy(t.pinch);
       t.pinch = 1;
       t.d0 = 0;
@@ -291,21 +278,11 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     const dx = e.clientX - t.startX;
     const dy = e.clientY - t.startY;
     const dt = performance.now() - t.t0;
-    const stage = stageRef.current;
-    const overflowX = stage ? stage.scrollWidth > stage.clientWidth + 2 : false;
-    if (!overflowX && Math.abs(dx) > 60 && Math.abs(dy) < 50 && dt < 600) {
-      go(dx < 0 ? 1 : -1);
-      return;
-    }
     if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && dt < 250) {
       const now = performance.now();
       if (now - t.lastTap < 300) {
         haptic(8);
-        setZoom((z) =>
-          z.mode === "custom"
-            ? { mode: "fit-width", scale: 1 }
-            : { mode: "custom", scale: (sheetBaseWidth.current ? sheet.w / sheetBaseWidth.current : 1) * 2 },
-        );
+        setZoomKeep(zoom.mode === "custom" ? { mode: "fit-width", scale: 1 } : { mode: "custom", scale: scale * 2 });
         t.lastTap = 0;
       } else t.lastTap = now;
     }
@@ -333,13 +310,13 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
         role="toolbar"
         aria-label="CV viewer controls"
       >
-        <TB label="Previous page (←)" onClick={() => go(-1)} disabled={page <= 1}>
+        <TB label="Previous page (PageUp)" onClick={() => go(-1)} disabled={page <= 1}>
           ‹
         </TB>
         <span className="min-w-[4.5rem] text-center font-mono text-xs text-white/70" aria-live="polite">
           {pages ? `${page} / ${pages}` : "– / –"}
         </span>
-        <TB label="Next page (→)" onClick={() => go(1)} disabled={!pages || page >= pages}>
+        <TB label="Next page (PageDown)" onClick={() => go(1)} disabled={!pages || page >= pages}>
           ›
         </TB>
         <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-white/10 sm:block" />
@@ -351,7 +328,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
         </TB>
         <TB
           label="Fit to width (0)"
-          onClick={() => setZoom({ mode: "fit-width", scale: 1 })}
+          onClick={() => setZoomKeep({ mode: "fit-width", scale: 1 })}
           pressed={zoom.mode === "fit-width"}
           className="hidden sm:grid"
         >
@@ -359,7 +336,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
         </TB>
         <TB
           label="Fit to page"
-          onClick={() => setZoom({ mode: "fit-page", scale: 1 })}
+          onClick={() => setZoomKeep({ mode: "fit-page", scale: 1 })}
           pressed={zoom.mode === "fit-page"}
           className="hidden sm:grid"
         >
@@ -414,7 +391,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
               <button
                 key={i}
                 type="button"
-                onClick={() => setPage(i + 1)}
+                onClick={() => scrollToPage(i + 1)}
                 aria-label={`Page ${i + 1}`}
                 aria-current={page === i + 1}
                 className={cn(
@@ -450,17 +427,24 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
             tall ? "h-full" : "h-[min(88svh,1000px)]",
           )}
         >
-          <div className="flex min-h-full w-max min-w-full items-start" style={{ padding: PAD }}>
-            <div
-              key={page}
-              ref={sheetRef}
-              className="resume-sheet relative mx-auto shrink-0"
-              style={{ width: sheet.w || undefined, height: sheet.h || undefined }}
-            >
-              <canvas ref={canvasRef} className="block" aria-hidden="true" />
-              <div ref={textRef} className="textLayer" />
-              <div ref={linksRef} className="absolute inset-0" />
-            </div>
+          <div
+            ref={pagesRef}
+            className="flex w-max min-w-full origin-top flex-col items-start gap-5"
+            style={{ padding: PAD }}
+          >
+            {doc &&
+              dims.map((d, k) => (
+                <PageView
+                  key={k}
+                  doc={doc}
+                  n={k + 1}
+                  width={d.w * scale}
+                  height={d.h * scale}
+                  scale={scale}
+                  root={stageRef}
+                  onRendered={k === 0 ? () => setReady(true) : undefined}
+                />
+              ))}
           </div>
 
           {!ready && !error && (
@@ -486,6 +470,125 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * One page of the stack: sized immediately (no layout shift), rendered when it
+ * nears the viewport and again whenever the zoom changes. Canvas + selectable
+ * text layer + clickable link overlays.
+ */
+function PageView({
+  doc,
+  n,
+  width,
+  height,
+  scale,
+  root,
+  onRendered,
+}: {
+  doc: PDFDocumentProxy;
+  n: number;
+  width: number;
+  height: number;
+  scale: number;
+  root: React.RefObject<HTMLDivElement | null>;
+  onRendered?: () => void;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), {
+      root: root.current,
+      rootMargin: "100% 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [root]);
+
+  useEffect(() => {
+    if (!near) return;
+    let cancelled = false;
+    let task: RenderTask | null = null;
+    (async () => {
+      const pdfjs = await loadPdfjs();
+      const p = await doc.getPage(n);
+      const viewport = p.getViewport({ scale });
+      const canvas = canvasRef.current;
+      const textEl = textRef.current;
+      const linksEl = linksRef.current;
+      if (!canvas || !textEl || !linksEl || cancelled) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // render offscreen first, then swap — no blank flash while zooming
+      const off = document.createElement("canvas");
+      off.width = Math.floor(viewport.width * dpr);
+      off.height = Math.floor(viewport.height * dpr);
+      task = p.render({
+        canvasContext: off.getContext("2d")!,
+        viewport,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+      });
+      try {
+        await task.promise;
+      } catch {
+        return; // cancelled by a newer zoom
+      }
+      if (cancelled) return;
+      canvas.width = off.width;
+      canvas.height = off.height;
+      canvas.getContext("2d")!.drawImage(off, 0, 0);
+      textEl.replaceChildren();
+      textEl.style.setProperty("--scale-factor", String(viewport.scale));
+      await new pdfjs.TextLayer({ textContentSource: p.streamTextContent(), container: textEl, viewport }).render();
+      linksEl.replaceChildren();
+      for (const a of await p.getAnnotations()) {
+        if (a.subtype !== "Link" || !a.url) continue;
+        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(a.rect);
+        const link = document.createElement("a");
+        link.href = a.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "resume-link";
+        link.setAttribute("aria-label", a.url.replace(/^mailto:/, ""));
+        Object.assign(link.style, {
+          left: `${Math.min(x1, x2)}px`,
+          top: `${Math.min(y1, y2)}px`,
+          width: `${Math.abs(x2 - x1)}px`,
+          height: `${Math.abs(y2 - y1)}px`,
+        });
+        linksEl.appendChild(link);
+      }
+      setDrawn(true);
+      onRendered?.();
+    })().catch(() => {});
+    return () => {
+      cancelled = true;
+      task?.cancel();
+    };
+    // onRendered is a stable-per-page callback
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [near, doc, n, scale]);
+
+  return (
+    <div
+      ref={wrap}
+      className="resume-sheet relative mx-auto shrink-0"
+      style={{ width, height }}
+      role="group"
+      aria-label={`Page ${n}`}
+    >
+      {!drawn && <div aria-hidden="true" className="resume-skeleton absolute inset-0" />}
+      <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />
+      <div ref={textRef} className="textLayer" />
+      <div ref={linksRef} className="absolute inset-0" />
     </div>
   );
 }

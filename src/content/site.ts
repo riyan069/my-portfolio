@@ -606,6 +606,6 @@ export const resume = {
 /* ── CV section (the PDF viewer) ───────────────────────────────────── */
 
 export const resumeSection = {
-  heading: "Everything on one page.",
-  intro: "My CV, rendered right here. Page through it, zoom in, follow the links, or download the PDF.",
+  heading: "My CV, in full.",
+  intro: "Rendered right here: scroll through every page, zoom in, follow the links, or download the PDF.",
 };

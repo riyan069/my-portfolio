@@ -9,7 +9,7 @@ export function Resume() {
     <section id="cv" aria-labelledby="cv-heading" className="relative isolate border-t border-line py-28 md:py-40">
       <Atmosphere kind="approach" />
       <div className="container-x">
-        <SectionHeader id="cv" heading={resumeSection.heading} intro={resumeSection.intro} italic={["one", "page."]} />
+        <SectionHeader id="cv" heading={resumeSection.heading} intro={resumeSection.intro} italic={["in", "full."]} />
         <LazyResumeViewer variant="inline" />
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
