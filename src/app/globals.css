@@ -21,7 +21,6 @@
   --accent-glow: rgb(255 122 47 / 0.35);
   --ok: #7fd1a0;
   --shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
-  --grid: rgb(236 232 225 / 0.035);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -46,7 +45,6 @@
   --accent-glow: rgb(194 65 12 / 0.25);
   --ok: #1f7a4a;
   --shadow: 0 30px 80px -30px rgb(40 30 20 / 0.25);
-  --grid: rgb(20 20 20 / 0.04);
 }
 
 @media (min-width: 1024px) {
@@ -150,13 +148,6 @@ html.lenis body {
 
 @utility text-balance {
   text-wrap: balance;
-}
-
-@utility blueprint {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* Intro overlay: hidden before first paint when already seen / reduced motion */
@@ -565,5 +556,202 @@ html[data-intro="off"] [data-intro-overlay] {
   html,
   body {
     background: #fff !important;
+  }
+}
+
+/* ── Atmosphere system ───────────────────────────────────────────────────
+   Static gradients are the base (and the Calm / reduced-motion fallback).
+   Animated layers fade in above them. Sections cross-fade via [data-active]. */
+.atm {
+  opacity: 0.55;
+  transition: opacity 1.2s var(--ease-out);
+}
+.atm[data-active="true"] {
+  opacity: 1;
+}
+.atm-static,
+.atm-vignette,
+.atm-spot,
+.atm-horizon {
+  position: absolute;
+  inset: 0;
+}
+.atm-hero {
+  background:
+    radial-gradient(60% 55% at 72% 38%, rgb(255 122 47 / 0.1), transparent 70%),
+    radial-gradient(50% 60% at 15% 85%, rgb(120 60 30 / 0.12), transparent 70%);
+}
+.atm-about {
+  background: radial-gradient(45% 40% at 85% 20%, rgb(255 122 47 / 0.05), transparent 70%);
+}
+.atm-proof {
+  background:
+    radial-gradient(55% 45% at 20% 10%, rgb(255 122 47 / 0.07), transparent 70%),
+    radial-gradient(40% 40% at 90% 70%, rgb(127 209 160 / 0.035), transparent 70%);
+}
+.atm-stack {
+  background: radial-gradient(60% 50% at 60% 55%, rgb(255 140 70 / 0.06), transparent 72%);
+}
+.atm-journey {
+  background: linear-gradient(180deg, transparent, rgb(255 122 47 / 0.03) 60%, transparent);
+}
+.atm-approach {
+  background: radial-gradient(50% 40% at 10% 30%, rgb(255 122 47 / 0.045), transparent 70%);
+}
+.atm-contact {
+  background: linear-gradient(180deg, transparent 40%, rgb(255 122 47 / 0.05));
+}
+:root[data-theme="light"] .atm-static {
+  filter: saturate(0.8);
+  opacity: 0.8;
+}
+
+.atm-vignette {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(0 0 0 / 0.28));
+}
+:root[data-theme="light"] .atm-vignette {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 65%, rgb(80 50 20 / 0.06));
+}
+
+/* soft light leaks (transform-only animation) */
+.atm-blob {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.atm-blob-a {
+  left: -15vmax;
+  top: -10vmax;
+  background: radial-gradient(circle, rgb(255 122 47 / 0.12), transparent 65%);
+  animation: atm-drift-a 38s var(--ease-in-out) infinite alternate;
+}
+.atm-blob-b {
+  right: -20vmax;
+  bottom: -20vmax;
+  background: radial-gradient(circle, rgb(190 90 40 / 0.1), transparent 65%);
+  animation: atm-drift-b 46s var(--ease-in-out) infinite alternate;
+}
+@keyframes atm-drift-a {
+  to {
+    transform: translate3d(14vmax, 8vmax, 0) scale(1.15);
+  }
+}
+@keyframes atm-drift-b {
+  to {
+    transform: translate3d(-12vmax, -10vmax, 0) scale(0.9);
+  }
+}
+
+/* cursor / finger spotlight */
+.atm-spot {
+  opacity: 0;
+  transition: opacity 0.6s;
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(255 122 47 / 0.07),
+    transparent 60%
+  );
+}
+.atm[data-spot="on"] .atm-spot {
+  opacity: 1;
+}
+
+/* Contact: the horizon glow — a quiet sunrise at the end of the page */
+.atm-horizon {
+  top: auto;
+  height: 70%;
+  background:
+    radial-gradient(70% 55% at 50% 100%, rgb(255 122 47 / 0.22), transparent 70%),
+    radial-gradient(40% 20% at 50% 100%, rgb(255 190 140 / 0.18), transparent 70%);
+  animation: atm-breathe 9s var(--ease-in-out) infinite alternate;
+  transform-origin: 50% 100%;
+}
+.atm-horizon::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 160 100 / 0.6), transparent);
+}
+@keyframes atm-breathe {
+  from {
+    opacity: 0.75;
+    transform: scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+:root[data-theme="light"] .atm-horizon {
+  opacity: 0.6;
+}
+
+/* Animated canvas layers fade in once ready */
+.atm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+.atm-canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Global film grain (very subtle; static under Calm / reduced motion) */
+.film-grain {
+  position: fixed;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  z-index: 88;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+:root[data-theme="light"] .film-grain {
+  opacity: 0.07;
+  filter: invert(1);
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -4%);
+  }
+  60% {
+    transform: translate(-4%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Calm mode / reduced motion: everything static */
+:root[data-calm="on"] .film-grain,
+:root[data-calm="on"] .atm-blob,
+:root[data-calm="on"] .atm-horizon {
+  animation: none;
+}
+@media print {
+  .film-grain,
+  .atm {
+    display: none;
   }
 }

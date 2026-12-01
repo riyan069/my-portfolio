@@ -32,7 +32,7 @@ export function ProjectCover({ slug, name, image, className, priority }: Props) 
   }
   return (
     <div
-      className={cn("cover relative aspect-[16/10] overflow-hidden bg-bg-elev blueprint", className)}
+      className={cn("cover relative aspect-[16/10] overflow-hidden bg-bg-elev", className)}
       role="img"
       aria-label={`${name} — illustration`}
     >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MissingPath } from "@/components/layout/MissingPath";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export const metadata: Metadata = {
   title: "404 — No handler found",
@@ -11,10 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="relative isolate flex min-h-dvh items-center overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,#000_20%,transparent_70%)]"
-      />
+      <Atmosphere kind="contact" />
       <div className="mx-auto w-full max-w-3xl px-[var(--gutter)] py-24">
         <p className="font-mono text-sm text-accent">← HTTP/2 404 NOT_FOUND</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,10vw,7rem)] leading-[0.92] tracking-[-0.025em]">

@@ -4,6 +4,7 @@ import { StackDiagram } from "./StackDiagram";
 import { GyroParallax } from "./GyroParallax";
 import { HeroCtas } from "./HeroCtas";
 import { HeroMotion } from "./HeroMotion";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Hero() {
   return (
@@ -12,11 +13,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 lg:pt-24"
     >
-      <div
-        data-hero-grid
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000_30%,transparent_75%)]"
-      />
+      <Atmosphere kind="hero" />
       <HeroMotion />
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div data-hero-copy className="lg:col-span-7">

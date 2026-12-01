@@ -8,18 +8,16 @@ import { Pressable } from "@/components/interaction/Pressable";
 import { buttonStyles } from "@/lib/button-styles";
 import { CopyEmail } from "./CopyEmail";
 import { ContactForm } from "./ContactForm";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-line py-28 md:py-40"
+      className="relative isolate overflow-hidden border-t border-line py-28 md:py-40"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_60%_50%_at_30%_30%,#000_20%,transparent_70%)]"
-      />
+      <Atmosphere kind="contact" />
       <div className="container-x">
         <p className="flex items-center gap-3 eyebrow">
           <span className="text-accent">{HOP}</span>

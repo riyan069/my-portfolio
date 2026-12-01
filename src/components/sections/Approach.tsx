@@ -4,10 +4,12 @@ import { Reveal } from "@/components/interaction/Reveal";
 import { Spotlight } from "@/components/interaction/Spotlight";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Approach() {
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="relative py-28 md:py-40">
+    <section id="approach" aria-labelledby="approach-heading" className="relative isolate py-28 md:py-40">
+      <Atmosphere kind="approach" />
       <div className="container-x">
         <SectionHeader
           id="approach"

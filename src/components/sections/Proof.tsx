@@ -7,6 +7,7 @@ import { Pressable } from "@/components/interaction/Pressable";
 import { buttonStyles } from "@/lib/button-styles";
 import { LiveStatus } from "./LiveStatus";
 import { ProofMotion } from "./ProofMotion";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 function List({ title, items, index }: { title: string; items: readonly string[]; index: string }) {
   return (
@@ -31,8 +32,9 @@ export function Proof() {
     <section
       id="proof"
       aria-labelledby="proof-heading"
-      className="relative border-t border-line bg-bg-elev py-28 md:py-40"
+      className="relative isolate border-t border-line bg-bg-elev py-28 md:py-40"
     >
+      <Atmosphere kind="proof" />
       <ProofMotion />
       <div className="container-x">
         <SectionHeader id="proof" heading={proof.heading} intro={proof.intro} italic={["live,"]} />

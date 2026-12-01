@@ -1,10 +1,12 @@
 import { about } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/interaction/Reveal";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="relative py-28 md:py-40">
+    <section id="about" aria-labelledby="about-heading" className="relative isolate py-28 md:py-40">
+      <Atmosphere kind="about" />
       <div className="container-x">
         <SectionHeader id="about" heading={about.heading} italic={["hold", "up"]} />
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">

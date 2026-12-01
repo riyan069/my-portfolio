@@ -82,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <AppProviders>{children}</AppProviders>
+        <div aria-hidden="true" className="film-grain" />
       </body>
     </html>
   );

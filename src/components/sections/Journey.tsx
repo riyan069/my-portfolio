@@ -3,14 +3,16 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/interaction/Reveal";
 import { TimelineLine } from "./TimelineLine";
 import { cn } from "@/lib/cn";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Journey() {
   return (
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative border-t border-line bg-bg-elev py-28 md:py-40"
+      className="relative isolate border-t border-line bg-bg-elev py-28 md:py-40"
     >
+      <Atmosphere kind="journey" />
       <div className="container-x">
         <SectionHeader id="journey" heading={sectionCopy.journey.heading} italic={["learning", "building."]} />
         <div className="relative">

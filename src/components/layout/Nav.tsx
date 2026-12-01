@@ -6,6 +6,7 @@ import { useActiveSection } from "@/lib/active-section";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { useUI } from "@/components/providers/UIState";
 import { ThemeToggle } from "./ThemeToggle";
+import { CalmToggle } from "./CalmToggle";
 import { cn } from "@/lib/cn";
 
 /** Sticky minimal top bar with active-section highlighting (desktop links; phones use <MobileDock>). */
@@ -90,6 +91,7 @@ export function Nav() {
           >
             <span>{isMac ? "⌘" : "Ctrl"} K</span>
           </button>
+          <CalmToggle />
           <ThemeToggle />
         </div>
       </nav>

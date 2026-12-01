@@ -1,10 +1,12 @@
 import { sectionCopy } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SkillsExplorer } from "./SkillsExplorer";
+import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="relative py-28 md:py-40">
+    <section id="skills" aria-labelledby="skills-heading" className="relative isolate py-28 md:py-40">
+      <Atmosphere kind="stack" />
       <div className="container-x">
         <SectionHeader
           id="skills"
