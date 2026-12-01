@@ -62,22 +62,33 @@ npm run dev                  # http://localhost:3000
 
 ### Swapping your photo
 
-1. Replace `public/images/riyan.jpg` with a head-and-shoulders photo on a plain, light background. Face the camera and keep the face well lit.
-2. Run `npm run portrait`.
+The pipeline has two steps. The originals are kept in `assets/photo/`, so you can always re-run it.
 
-The script uses `sharp` to:
+1. **Cut-out (once per photo):** put the full-resolution photo at `assets/photo/riyan-original.jpg`, then run [`scripts/matte_portrait.py`](scripts/matte_portrait.py):
 
-- cut you out of the background, then feather and defringe the edges
-- apply a gentle warm grade (the face is never blurred or filtered)
-- write the hero portrait (`public/images/riyan-portrait.webp`) and its blur placeholder
-- write the round brand mark (`public/images/avatar.webp`)
-- write the favicon and apple icon (`src/app/icon.png`, `src/app/apple-icon.png`)
-- write the manifest icons (`public/icons/icon-192.png`, `icon-512.png`)
-- write the Open Graph photo (`src/assets/og-portrait.png`)
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install numpy onnxruntime pillow
+   # MODNet portrait-matting model, about 25 MB
+   curl -L -o modnet.onnx https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx
+   .venv/bin/python scripts/matte_portrait.py assets/photo/riyan-original.jpg modnet.onnx assets/photo/riyan-matte.png
+   ```
 
-If your new photo is framed differently, adjust the `PORTRAIT`, `FACE` and `LOOSE` crop fractions at the top of [`scripts/process-portrait.mjs`](scripts/process-portrait.mjs). `FACE` is the tight crop that keeps the 32px favicon recognisable.
+   The script:
+   - runs MODNet to get a soft portrait matte
+   - builds a trimap from it
+   - applies known-background matting in the edge band, so individual hair strands, the beard line, ears and glasses keep accurate soft edges
+   - decontaminates colour along the edges (no white halo or fringes)
+   - applies a gentle warm grade
 
-With no photo, the card shows a clean placeholder.
+   Example checks are in `assets/photo/checks/`. Plain, light, evenly lit backdrops work best.
+
+2. **Assets:** run `npm run portrait`. It writes:
+   - the hero portrait: `public/images/riyan-portrait.webp` (1000px, plus a PNG fallback)
+   - the 4:5 nav/footer badge: `public/images/badge.webp`
+   - the favicon and app icons (32/48/64/180/192/512)
+   - the Open Graph photo
+
+   Every logo uses the **full, uncropped photo**, letterboxed on the studio backdrop. Without a matte, the original photo is used as-is.
 
 ### Adding project screenshots
 
@@ -127,31 +138,43 @@ You can also open `/resume` and use **Print → Save as PDF**.
 
 ---
 
-## Backgrounds ("atmospheres") and Calm mode
+## Background ("atmosphere") and Calm mode
 
-Each section has its own generative background, all in one family:
+One fixed atmosphere sits behind every section, in three layers:
+1. A CSS gradient, which renders instantly.
+2. A pre-rendered still of the contour field (`public/images/atmosphere/contours-{dark,light}.webp`), drawn into a canvas after load. Canvases never become the LCP element.
+3. The live WebGL2 shader ([`shader.ts`](src/components/atmosphere/shader.ts), [`AtmosphereGL.tsx`](src/components/atmosphere/AtmosphereGL.tsx)), cross-faded in when the device can afford it.
 
-| Section                    | Background                                                                                                                                           |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero                       | WebGL2 curl-noise topographic contours that bend toward the cursor or a dragging finger ([`FlowField.tsx`](src/components/atmosphere/FlowField.tsx)) |
-| In production              | Packets travelling along curved signal paths                                                                                                         |
-| Stack                      | A drifting constellation that leans toward the graph's selected node                                                                                 |
-| Journey, Approach, Contact | Layered gradients with light leaks and a cursor/touch spotlight; Contact ends with a horizon glow                                                    |
+The shader draws curl-noise topographic contours with a pointer light. Each section has its own look, and they cross-fade with scroll:
 
-Global film grain and per-section vignettes tie them together, and sections cross-fade as you scroll.
+| Section | Look |
+| ------- | ---- |
+| Hero | Flowing contours |
+| About, In production, Stack, Work | Ember glows (Stack also has a reactive constellation overlay; In production has travelling signal packets) |
+| Journey | Aurora |
+| Approach | Fog |
+| Contact | Horizon glow |
 
-**Fallbacks:** every section always renders a static CSS gradient first (no layout shift). The animated layer replaces it only when all of these hold:
+**Budget:**
+- renders at 0.5–0.6× resolution, upscaled by CSS
+- 30fps ambient, 60fps while the pointer moves
+- paused on fast scroll, when the tab is hidden, and while off-screen
 
-- the page has loaded and gone idle
-- the section is near the viewport
-- Calm mode is off
-- no `prefers-reduced-motion` and no Save-Data
-- not a low-power device, and not a software WebGL renderer
-- WebGL2 is available (hero only)
+**Who sees the still instead:**
+- browsers without hardware WebGL2 (including software renderers such as SwiftShader or llvmpipe)
+- weak devices (4 cores or fewer, or 4 GB of memory or less)
+- Save-Data and `prefers-reduced-motion`
+- **Calm mode** (the wave icon in the nav, persisted)
 
-Canvases render at reduced DPR on touch screens and pause when off-screen or when the tab is hidden. The background code totals about 7 KB gzipped.
+**Regenerating the stills after changing the shader:** render one frame of the `top` look at 1600×1000 for each theme (any WebGL2 page using `VERT`/`FRAG` works), then save it as WebP.
 
-**Calm mode** is the wave icon in the nav. It turns all animated backgrounds off and persists per browser.
+## Performance
+
+- **`?perf` HUD:** add `?perf` to any URL to see rolling FPS, average and worst frame time, and long tasks.
+- **One shared ticker:** a single `requestAnimationFrame` loop ([`src/lib/ticker.ts`](src/lib/ticker.ts)) drives Lenis, the canvases, the request diagram, the graph and the cursor, each with its own fps cap.
+- **Compositing:** no `backdrop-filter`, no animated blur filters, a static grain tile, and no permanent `will-change`.
+- **Cursor:** the dot is written in the `pointermove` handler (zero added latency). The ring is a stiff spring that sleeps when settled, with no layout reads while moving.
+- **If the site feels laggy in your browser:** open `chrome://gpu` and check that hardware acceleration is enabled (Settings → System → "Use graphics acceleration when available"). Without it, Chrome renders everything in software.
 
 ## Contact form
 
