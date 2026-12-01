@@ -28,6 +28,8 @@ export default function ProjectDetail() {
   const idx = projects.findIndex((p) => p.slug === slug);
   const project = idx >= 0 ? projects[idx] : null;
   const open = project !== null;
+  // opened through a View Transition: the browser morphs the media, so skip the slide-in
+  const viaVT = typeof document !== "undefined" && document.documentElement.dataset.vt === "case";
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +98,7 @@ export default function ProjectDetail() {
                 ? "absolute top-0 right-0 bottom-0 flex w-[min(44rem,94vw)] flex-col border-l border-line-strong bg-surface"
                 : "absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-3xl border-t border-line-strong bg-surface"
             }
-            initial={wide ? { x: "100%" } : { y: "100%" }}
+            initial={viaVT ? false : wide ? { x: "100%" } : { y: "100%" }}
             animate={wide ? { x: 0 } : { y: 0 }}
             exit={wide ? { x: "100%" } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 340, damping: 38 }}
@@ -131,7 +133,7 @@ export default function ProjectDetail() {
             </div>
 
             <div data-scroll data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain">
-              <div data-playing="true" className="border-b border-line">
+              <div data-playing="true" className="border-b border-line" style={{ viewTransitionName: "case-media" }}>
                 <ProjectMedia project={project} chrome={false} sizes="(min-width: 768px) 44rem, 100vw" />
               </div>
               <div className="px-5 py-8 sm:px-7">

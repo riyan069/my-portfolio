@@ -1,5 +1,6 @@
 import { person, sectionCopy, proof } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { SystemStatus } from "./SystemStatus";
 
 export function Footer() {
   return (
@@ -50,6 +51,9 @@ export function Footer() {
             Back to top ↑
           </a>
         </nav>
+        <div className="md:col-span-12">
+          <SystemStatus />
+        </div>
         <p className="font-mono text-[0.72rem] text-subtle md:col-span-12">
           <span className="text-accent">●</span> {person.location} · press{" "}
           <kbd className="rounded border border-line px-1">⌘K</kbd> /{" "}

@@ -1,8 +1,20 @@
 import type { NextConfig } from "next";
+import { execSync } from "node:child_process";
+
+// Honest build info for the footer's system-status widget (recorded at build time).
+const sha = (() => {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
+  try {
+    return execSync("git rev-parse --short HEAD").toString().trim();
+  } catch {
+    return "local";
+  }
+})();
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  env: { NEXT_PUBLIC_BUILD_SHA: sha, NEXT_PUBLIC_BUILD_TIME: new Date().toISOString() },
   async headers() {
     return [
       {

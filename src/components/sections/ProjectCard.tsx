@@ -7,6 +7,8 @@ import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { Chip } from "@/components/ui/Chip";
 import { SkillChip } from "@/components/ui/SkillChip";
 import { haptic } from "@/lib/haptics";
+import { openWithTransition } from "@/lib/view-transition";
+import { useRef } from "react";
 import { cn } from "@/lib/cn";
 
 export type CardVariant = "hero" | "compact" | "wide";
@@ -25,6 +27,7 @@ type Props = {
  * media beside text). Mouse: tilt + glare + lift; touch: press-tilt + spring.
  */
 export function ProjectCard({ project, index, onOpen, variant = "compact", playing }: Props) {
+  const mediaRef = useRef<HTMLDivElement>(null);
   const hero = variant === "hero";
   const wide = variant === "wide";
   const shown = project.stack.slice(0, hero ? 8 : wide ? 6 : 4);
@@ -39,6 +42,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
         )}
       >
         <div
+          ref={mediaRef}
           className={cn(
             "media-stage relative p-3 sm:p-4",
             wide && "md:w-[55%] md:shrink-0 md:self-center",
@@ -89,7 +93,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
               type="button"
               onClick={() => {
                 haptic(8);
-                onOpen(project.slug);
+                openWithTransition(mediaRef.current, () => onOpen(project.slug));
               }}
               data-cursor="card"
               data-cursor-label="Open"
