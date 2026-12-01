@@ -100,14 +100,14 @@ export const person = {
 } as const;
 
 /**
- * Canonical URL. On Vercel this is detected automatically; set
+  * Canonical URL (the live domain). On Vercel previews it is detected automatically; set
  * NEXT_PUBLIC_SITE_URL once you connect a custom domain.
  */
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
+    : "https://gmriyan.me")
 ).replace(/\/$/, "");
 
 export const seo = {

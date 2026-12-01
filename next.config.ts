@@ -37,7 +37,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  images: { formats: ["image/avif", "image/webp"], qualities: [70, 75] },
+  // Cloudflare Workers can't run sharp (Next's runtime image optimizer). Images are
+  // pre-optimized at build time instead (portrait: scripts/process-portrait.mjs,
+  // screenshots: WebP), so serve them as-is.
+  images: { unoptimized: true },
   partialPrefetching: true,
   turbopack: {
     root: process.cwd(),
