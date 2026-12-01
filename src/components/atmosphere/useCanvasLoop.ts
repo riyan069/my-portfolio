@@ -2,6 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 import { atmosphereDpr } from "@/lib/atmosphere";
+import { isFastScrolling, onFrame } from "@/lib/ticker";
 
 export type LoopApi<C> = {
   ctx: C;
@@ -16,6 +17,8 @@ type Options<C> = {
   frame: (api: LoopApi<C>, t: number, dt: number) => void;
   /** Called if setup fails (e.g. no WebGL): keep the static fallback. */
   onFail?: () => void;
+  /** Frame-rate cap (default 30 — ambient). */
+  fps?: number;
   /** Cleanup for anything setup attached (listeners, GL resources). */
   dispose?: (ctx: C) => void;
 };
@@ -23,8 +26,8 @@ type Options<C> = {
 /**
  * Shared render loop for atmosphere canvases:
  *  - DPR-aware sizing via ResizeObserver (reduced DPR on touch screens)
- *  - pauses when the canvas is off-screen or the tab is hidden
- *  - capped at the display refresh (rAF), skips frames > 60fps
+ *  - runs on the shared ticker (30fps ambient by default); pauses off-screen,
+ *    in hidden tabs and during fast scrolling
  *  - marks the canvas ready (fade-in) after the first frame
  */
 export function useCanvasLoop<C>(ref: RefObject<HTMLCanvasElement | null>, opts: Options<C>) {
@@ -51,38 +54,24 @@ export function useCanvasLoop<C>(ref: RefObject<HTMLCanvasElement | null>, opts:
     ro.observe(canvas);
 
     let inView = false;
-    let pageVisible = document.visibilityState === "visible";
-    let raf = 0;
-    let last = 0;
     let first = true;
-    const loop = (now: number) => {
-      raf = requestAnimationFrame(loop);
-      if (!inView || !pageVisible) return;
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-      if (now - last < 15) return; // ~60fps cap on high-refresh screens
-      last = now;
-      opts.frame(api, now / 1000, dt);
+    // ambient: 30fps on the shared ticker; skipped off-screen and while fast-scrolling
+    const tick = onFrame((t, dt) => {
+      if (!inView || (!first && isFastScrolling())) return;
+      opts.frame(api, t, dt);
       if (first) {
         first = false;
         canvas.dataset.ready = "true";
       }
-    };
-    raf = requestAnimationFrame(loop);
+    }, opts.fps ?? 30);
     const io = new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
-      last = 0;
     });
     io.observe(canvas);
-    const onVis = () => {
-      pageVisible = document.visibilityState === "visible";
-      last = 0;
-    };
-    document.addEventListener("visibilitychange", onVis);
     return () => {
-      cancelAnimationFrame(raf);
+      tick.off();
       ro.disconnect();
       io.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
       opts.dispose?.(ctx);
     };
     // options are stable per mount

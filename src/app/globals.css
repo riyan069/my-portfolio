@@ -618,39 +618,6 @@ html[data-intro="off"] [data-intro-overlay] {
   background: radial-gradient(120% 90% at 50% 45%, transparent 65%, rgb(80 50 20 / 0.06));
 }
 
-/* soft light leaks (transform-only animation) */
-.atm-blob {
-  position: absolute;
-  width: 55vmax;
-  height: 55vmax;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.5;
-  will-change: transform;
-}
-.atm-blob-a {
-  left: -15vmax;
-  top: -10vmax;
-  background: radial-gradient(circle, rgb(255 122 47 / 0.12), transparent 65%);
-  animation: atm-drift-a 38s var(--ease-in-out) infinite alternate;
-}
-.atm-blob-b {
-  right: -20vmax;
-  bottom: -20vmax;
-  background: radial-gradient(circle, rgb(190 90 40 / 0.1), transparent 65%);
-  animation: atm-drift-b 46s var(--ease-in-out) infinite alternate;
-}
-@keyframes atm-drift-a {
-  to {
-    transform: translate3d(14vmax, 8vmax, 0) scale(1.15);
-  }
-}
-@keyframes atm-drift-b {
-  to {
-    transform: translate3d(-12vmax, -10vmax, 0) scale(0.9);
-  }
-}
-
 /* cursor / finger spotlight */
 .atm-spot {
   opacity: 0;
@@ -714,45 +681,19 @@ html[data-intro="off"] [data-intro-overlay] {
 /* Global film grain (very subtle; static under Calm / reduced motion) */
 .film-grain {
   position: fixed;
-  inset: -10%;
-  width: 120%;
-  height: 120%;
+  inset: 0;
   z-index: 88;
   pointer-events: none;
   opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-html[data-settled="true"] .film-grain {
-  animation: grain 1.2s steps(6) infinite;
+  background-image: url("/images/atmosphere/grain.png");
+  background-size: 160px 160px;
 }
 :root[data-theme="light"] .film-grain {
-  opacity: 0.07;
-  filter: invert(1);
-}
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-3%, 2%);
-  }
-  40% {
-    transform: translate(2%, -4%);
-  }
-  60% {
-    transform: translate(-4%, -1%);
-  }
-  80% {
-    transform: translate(3%, 3%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
+  opacity: 0.06;
+  background-image: url("/images/atmosphere/grain-dark.png");
 }
 
 /* Calm mode / reduced motion: everything static */
-:root[data-calm="on"] .film-grain,
-:root[data-calm="on"] .atm-blob,
 :root[data-calm="on"] .atm-horizon {
   animation: none;
 }
@@ -897,7 +838,6 @@ a:focus-visible .brand-ring {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--fg-muted);
-  backdrop-filter: blur(6px);
   transition:
     color var(--dur-fast),
     border-color var(--dur-fast),
@@ -962,4 +902,10 @@ a:focus-visible .brand-ring {
 }
 .media-stage {
   background: radial-gradient(90% 80% at 50% 0%, var(--accent-soft), transparent 70%);
+}
+
+/* Heavy below-the-fold sections skip rendering work until near the viewport */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
 }

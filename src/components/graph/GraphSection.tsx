@@ -16,8 +16,8 @@ const ConnectionGraph = dynamic(() => import("./ConnectionGraph"), {
 function GraphSkeleton() {
   return (
     <div aria-hidden="true">
-      <div className="mb-3 h-11 rounded-full border border-line bg-surface/40 lg:w-64" />
-      <div className="grid h-[min(72svh,560px)] place-items-center rounded-2xl border border-line bg-surface/40 font-mono text-xs text-subtle md:h-[620px]">
+      <div className="mb-3 h-11 rounded-full border border-line bg-surface/60 lg:w-64" />
+      <div className="grid h-[min(72svh,560px)] place-items-center rounded-2xl border border-line bg-surface/60 font-mono text-xs text-subtle md:h-[620px]">
         mapping connections…
       </div>
     </div>

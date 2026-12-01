@@ -49,7 +49,7 @@ export function MobileDock() {
   return (
     <div data-print-hide className="lg:hidden">
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-line-strong bg-surface/85 p-1.5 shadow-[var(--shadow)] backdrop-blur-xl">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-line-strong bg-surface p-1.5 shadow-[var(--shadow)]">
           <span className="flex h-11 items-center gap-2 px-3 font-mono text-[0.72rem]" aria-live="polite">
             <span className="text-accent">{String(idx + 1).padStart(2, "0")}</span>
             <span className="text-muted">{current.path}</span>
@@ -74,7 +74,7 @@ export function MobileDock() {
         {open && (
           <>
             <m.div
-              className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm"
+              className="fixed inset-0 z-[70] bg-black/70"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

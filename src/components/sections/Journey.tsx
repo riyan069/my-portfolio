@@ -10,7 +10,7 @@ export function Journey() {
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative isolate border-t border-line bg-bg-elev py-28 md:py-40"
+      className="cv-auto relative isolate border-t border-line bg-bg-elev py-28 md:py-40"
     >
       <Atmosphere kind="journey" />
       <div className="container-x">

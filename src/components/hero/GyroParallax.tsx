@@ -69,7 +69,7 @@ export function GyroParallax({ children }: { children: ReactNode }) {
 
   return (
     <div className="[perspective:1200px]">
-      <div ref={ref} className="transition-transform duration-300 ease-out will-change-transform">
+      <div ref={ref} className="transition-transform duration-300 ease-out">
         {children}
       </div>
       {/* space reserved on touch screens (no layout shift when the toggle appears) */}

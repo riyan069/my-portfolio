@@ -24,12 +24,6 @@ export function Atmosphere({ kind, className }: { kind: AtmosphereKind; classNam
       data-atm={kind}
     >
       <div className={`atm-static atm-${kind}`} />
-      {(kind === "journey" || kind === "approach" || kind === "contact" || kind === "about") && (
-        <>
-          <div className="atm-blob atm-blob-a" />
-          <div className="atm-blob atm-blob-b" />
-        </>
-      )}
       {kind === "contact" && <div className="atm-horizon" />}
       <AtmosphereLive kind={live} spotlight={kind !== "hero"} />
       <div className="atm-vignette" />

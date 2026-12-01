@@ -32,8 +32,8 @@ export function Nav() {
     <header
       data-print-hide
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
-        scrolled ? "border-b border-line bg-bg/75 backdrop-blur-md" : "border-b border-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500",
+        scrolled ? "border-b border-line bg-bg/95" : "border-b border-transparent",
       )}
     >
       <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between gap-6">

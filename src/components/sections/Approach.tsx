@@ -8,7 +8,7 @@ import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function Approach() {
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="relative isolate py-28 md:py-40">
+    <section id="approach" aria-labelledby="approach-heading" className="cv-auto relative isolate py-28 md:py-40">
       <Atmosphere kind="approach" />
       <div className="container-x">
         <SectionHeader

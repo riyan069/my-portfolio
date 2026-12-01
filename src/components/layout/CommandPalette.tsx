@@ -167,7 +167,7 @@ export default function CommandPalette() {
         {open && (
           <div className="fixed inset-0 z-[85] flex items-start justify-center px-4 pt-[12vh]" data-print-hide>
             <m.div
-              className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/75"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

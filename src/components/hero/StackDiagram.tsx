@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { requestLine, responseLine, stackLayers } from "@/content/site";
 import { useFinePointer, useReducedMotionPref } from "@/lib/use-media";
 import { haptic } from "@/lib/haptics";
+import { onFrame } from "@/lib/ticker";
 
 type Mode = "auto" | "pointer" | "manual";
 
@@ -110,10 +111,8 @@ export function StackDiagram() {
     const e = engine.current;
     e.t0 = performance.now();
     if (reduced) e.mode = "manual";
-    let raf = 0;
-
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
+    const frame = (t: number) => {
+      const now = t * 1000;
       if (!e.visible || e.centers.length === 0) return;
       const first = e.centers[0];
       const last = e.centers[e.centers.length - 1];
@@ -155,7 +154,7 @@ export function StackDiagram() {
       if (best > 34) idx = e.y < first ? -1 : idx;
       if (e.mode !== "manual") setActive(idx, false);
     };
-    raf = requestAnimationFrame(frame);
+    const tick = onFrame(frame, 60);
 
     const io = new IntersectionObserver(([entry]) => {
       e.visible = entry.isIntersecting && document.visibilityState === "visible";
@@ -166,7 +165,7 @@ export function StackDiagram() {
     };
     document.addEventListener("visibilitychange", onVis);
     return () => {
-      cancelAnimationFrame(raf);
+      tick.off();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.clearTimeout(e.resumeTimer);
@@ -279,7 +278,7 @@ export function StackDiagram() {
       aria-roledescription="interactive diagram"
       aria-label="Request lifecycle through the stack I build. Use the arrow keys to step through each layer."
       onKeyDown={onKeyDown}
-      className="group/diagram relative rounded-2xl border border-line bg-surface/70 shadow-[var(--shadow)] backdrop-blur-[2px]"
+      className="group/diagram relative rounded-2xl border border-line bg-surface/70 shadow-[var(--shadow)]"
     >
       {/* header: the request line */}
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-[0.72rem] sm:px-5">

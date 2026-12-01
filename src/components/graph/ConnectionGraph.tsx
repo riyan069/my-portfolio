@@ -25,6 +25,7 @@ import { useUI } from "@/components/providers/UIState";
 import { useFinePointer, useReducedMotionPref } from "@/lib/use-media";
 import { useTheme } from "@/lib/theme";
 import { haptic } from "@/lib/haptics";
+import { isFastScrolling, onFrame, type TickerHandle } from "@/lib/ticker";
 import { cn } from "@/lib/cn";
 
 /* ── Data ─────────────────────────────────────────────────────────────── */
@@ -46,6 +47,8 @@ type GNode = SimulationNodeDatum & {
 type GLink = { source: GNode; target: GNode; dashed: boolean };
 
 const WORLD = { w: 1000, h: 760 };
+/** measureText is costly per frame — label widths are cached per font + text. */
+const widthCache = new Map<string, number>();
 
 function seeded(i: number) {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -460,7 +463,12 @@ export default function ConnectionGraph() {
         const sy = py(n) * v.k + v.y;
         const dim = (hood && !hood.has(n.id)) || (matches && !matches.has(n.id));
         ctx.font = isHub ? `400 ${portrait ? 16 : Math.round(17 + v.k * 3)}px ${th.serif}` : `500 11.5px ${th.sans}`;
-        const w = ctx.measureText(n.label).width;
+        const wKey = ctx.font + n.label;
+        let w = widthCache.get(wKey);
+        if (w === undefined) {
+          w = ctx.measureText(n.label).width;
+          widthCache.set(wKey, w);
+        }
         const rr = n.r * v.k + (isHub ? 12 : 6);
         const candidates: Array<[number, number, CanvasTextAlign]> = [
           [sx + rr, sy + 4, "left"],
@@ -501,30 +509,35 @@ export default function ConnectionGraph() {
     };
   });
 
-  /* render loop: continuous while visible (idle motion, pulses), on demand otherwise */
+  /* render loop on the shared ticker: 60fps while interacting, 30fps idle drift */
+  const tickRef = useRef<TickerHandle | null>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    let raf = 0;
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
-      if (!visibleRef.current || document.visibilityState !== "visible") return;
-      drawRef.current(performance.now() / 1000);
-    };
     const io = new IntersectionObserver(([e]) => {
       visibleRef.current = e.isIntersecting;
       if (e.isIntersecting) drawRef.current(performance.now() / 1000);
     });
     io.observe(canvas);
-    if (!reduced) raf = requestAnimationFrame(loop);
+    if (!reduced) {
+      tickRef.current = onFrame((t) => {
+        if (visibleRef.current && !isFastScrolling()) drawRef.current(t);
+      }, 30);
+    }
     const sim = simRef.current;
     sim?.on("tick", () => reduced && drawRef.current(performance.now() / 1000));
     return () => {
-      cancelAnimationFrame(raf);
+      tickRef.current?.off();
+      tickRef.current = null;
       io.disconnect();
       sim?.on("tick", null);
     };
   }, [reduced]);
+
+  // interactive (hover / selection pulse / drag) → 60fps; idle → 30fps
+  useEffect(() => {
+    tickRef.current?.setFps(active ? 60 : 30);
+  }, [active]);
 
   // redraw on state changes when not animating
   useEffect(() => {
@@ -899,7 +912,7 @@ export default function ConnectionGraph() {
       </div>
 
       {/* canvas */}
-      <div className="graph-frame relative h-[min(72svh,560px)] overflow-hidden rounded-2xl border border-line bg-surface/40 backdrop-blur-[1px] md:h-[620px]">
+      <div className="graph-frame relative h-[min(72svh,560px)] overflow-hidden rounded-2xl border border-line bg-surface/60 md:h-[620px]">
         <canvas
           ref={canvasRef}
           tabIndex={0}
@@ -964,7 +977,7 @@ export default function ConnectionGraph() {
         {/* desktop detail card */}
         {card && detailNode && !sheet && (
           <div
-            className="pointer-events-none absolute z-10 w-64 rounded-xl border border-line-strong bg-surface/95 p-4 shadow-[var(--shadow-card)] backdrop-blur"
+            className="pointer-events-none absolute z-10 w-64 rounded-xl border border-line-strong bg-surface p-4 shadow-[var(--shadow-card)]"
             style={{
               left: card.sx - 284 > 8 ? card.sx - 284 : Math.min(card.sx + 24, vp.w - 264),
               top: Math.min(Math.max(8, card.sy - 20), vp.h - 170),
@@ -980,7 +993,7 @@ export default function ConnectionGraph() {
         {/* touch bottom sheet */}
         {sheet && selected && detailNode && card && (
           <div
-            className="absolute inset-x-0 bottom-0 z-10 max-h-[60%] overflow-y-auto rounded-t-2xl border-t border-line-strong bg-surface/97 p-5 pb-6 shadow-[var(--shadow-card)] backdrop-blur"
+            className="absolute inset-x-0 bottom-0 z-10 max-h-[60%] overflow-y-auto rounded-t-2xl border-t border-line-strong bg-surface p-5 pb-6 shadow-[var(--shadow-card)]"
             data-lenis-prevent
           >
             <div aria-hidden="true" className="mx-auto -mt-2 mb-3 h-1 w-10 rounded-full bg-line-strong" />

@@ -79,7 +79,7 @@ export default function ProjectDetail() {
       {project && (
         <div className="fixed inset-0 z-[80]" data-print-hide>
           <m.div
-            className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

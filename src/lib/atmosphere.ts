@@ -8,7 +8,7 @@ import { useSyncExternalStore } from "react";
  *  - Calm mode is off (user toggle, persisted)
  *  - no prefers-reduced-motion
  *  - no Save-Data
- *  - not an obviously low-power device (≤ 2 GB memory or ≤ 2 cores)
+ *  - not a weak device (≤ 4 GB memory or ≤ 4 cores)
  * Otherwise every atmosphere falls back to its static CSS gradient.
  */
 const EVENT = "atmospherechange";
@@ -20,7 +20,8 @@ type NavigatorExtras = Navigator & {
 
 function lowPower(): boolean {
   const n = navigator as NavigatorExtras;
-  return (n.deviceMemory !== undefined && n.deviceMemory <= 2) || (navigator.hardwareConcurrency ?? 8) <= 2;
+  // weak-device tier: ≤ 4 GB memory or ≤ 4 cores → static backgrounds
+  return (n.deviceMemory !== undefined && n.deviceMemory <= 4) || (navigator.hardwareConcurrency ?? 8) <= 4;
 }
 
 function readAnimate(): boolean {

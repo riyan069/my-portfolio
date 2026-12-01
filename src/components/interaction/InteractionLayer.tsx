@@ -9,6 +9,7 @@ const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 const CommandPalette = dynamic(() => import("@/components/layout/CommandPalette"), { ssr: false });
 const ProjectDetail = dynamic(() => import("@/components/sections/ProjectDetail"), { ssr: false });
 const SkillSheet = dynamic(() => import("@/components/graph/SkillSheet"), { ssr: false });
+const PerfOverlay = dynamic(() => import("@/components/dev/PerfOverlay"), { ssr: false });
 
 /**
  * Lazy-loads heavy, non-critical interaction code after the page is idle:
@@ -20,11 +21,14 @@ export function InteractionLayer() {
   const reduced = useReducedMotionPref();
   const { paletteOpen, setPaletteOpen, project, skill } = useUI();
   const [idle, setIdle] = useState(false);
+  const [perf, setPerf] = useState(false);
 
   useEffect(() => {
     const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
     const id = ric(() => {
+      // ?perf → frame-time HUD (opt-in, any build)
+      setPerf(new URLSearchParams(window.location.search).has("perf"));
       setIdle(true);
       // ambient loops (grain, contour flow, pings) start only once the page has settled
       document.documentElement.dataset.settled = "true";
@@ -50,6 +54,7 @@ export function InteractionLayer() {
       {(idle || paletteOpen) && <CommandPalette />}
       {(idle || project) && <ProjectDetail />}
       {skill && <SkillSheet />}
+      {perf && <PerfOverlay />}
     </>
   );
 }

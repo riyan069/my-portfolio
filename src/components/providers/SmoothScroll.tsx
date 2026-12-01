@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import type Lenis from "lenis";
 import { useReducedMotionPref } from "@/lib/use-media";
+import { onFrame, scrollState } from "@/lib/ticker";
 
 type ScrollApi = {
   /** Smoothly scroll to a section id (or "top"). Moves focus for keyboard/screen-reader users. */
@@ -28,18 +29,22 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (reduced) return;
     let disposed = false;
     let cleanup = () => {};
-    Promise.all([import("lenis"), import("@/lib/gsap")]).then(([{ default: LenisCtor }, { gsap, ScrollTrigger }]) => {
+    Promise.all([import("lenis"), import("@/lib/gsap")]).then(([{ default: LenisCtor }, { ScrollTrigger }]) => {
       if (disposed) return;
-      const lenis = new LenisCtor({ lerp: 0.1, wheelMultiplier: 1, anchors: false });
+      // a lighter lerp keeps scrolling responsive (less perceived lag)
+      const lenis = new LenisCtor({ lerp: 0.16, wheelMultiplier: 1, anchors: false });
       lenisRef.current = lenis;
-      lenis.on("scroll", ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+      lenis.on("scroll", (l: Lenis) => {
+        scrollState.velocity = l.velocity;
+        ScrollTrigger.update();
+      });
+      // driven by the one shared ticker (no second rAF loop)
+      const tick = onFrame((t) => lenis.raf(t * 1000), 60);
       cleanup = () => {
-        gsap.ticker.remove(tick);
+        tick.off();
         lenis.destroy();
         lenisRef.current = null;
+        scrollState.velocity = 0;
       };
     });
     return () => {
