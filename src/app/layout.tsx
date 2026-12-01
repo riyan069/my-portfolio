@@ -52,6 +52,7 @@ const personJsonLd = {
   alternateName: person.shortName,
   jobTitle: `${person.title} — ${person.subtitle}`,
   url: siteUrl,
+  image: `${siteUrl}/images/riyan.jpg`,
   email: `mailto:${person.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
   knowsLanguage: person.languages,
