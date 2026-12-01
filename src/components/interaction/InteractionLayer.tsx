@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useFinePointer, useReducedMotionPref } from "@/lib/use-media";
+import { useMedia, useReducedMotionPref } from "@/lib/use-media";
 import { useUI } from "@/components/providers/UIState";
 
 const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
@@ -15,7 +15,8 @@ const SkillSheet = dynamic(() => import("@/components/graph/SkillSheet"), { ssr:
  * custom cursor (fine pointers, motion allowed), command palette, case-study sheet.
  */
 export function InteractionLayer() {
-  const fine = useFinePointer();
+  // custom cursor: precise pointer AND wide screen only — never on touch / below 1280px
+  const fine = useMedia("(hover: hover) and (pointer: fine) and (min-width: 1280px)");
   const reduced = useReducedMotionPref();
   const { paletteOpen, setPaletteOpen, project, skill } = useUI();
   const [idle, setIdle] = useState(false);

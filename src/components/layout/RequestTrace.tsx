@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * The scroll progress indicator *is* the request: a trace down the left rail
- * with a hop per section. Desktop (lg+) shows the rail; smaller screens get a
+ * with a hop per section. Wide screens (xl, ≥1280px) show the rail; smaller screens get a
  * hairline progress bar at the top (and the current hop in <MobileDock>).
  */
 export function RequestTrace() {
@@ -43,7 +43,7 @@ export function RequestTrace() {
       <motion.div
         aria-hidden="true"
         data-print-hide
-        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent lg:hidden"
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent xl:hidden"
         style={{ scaleX: progress }}
       />
 
@@ -51,7 +51,7 @@ export function RequestTrace() {
       <nav
         aria-label="Page progress"
         data-print-hide
-        className="fixed top-0 bottom-0 left-0 z-40 hidden w-[var(--rail)] lg:block"
+        className="fixed top-0 bottom-0 left-0 z-40 hidden w-[var(--rail)] xl:block"
       >
         <div className="absolute top-24 bottom-10 left-1/2 w-px -translate-x-1/2">
           <span className="absolute inset-0 bg-line" />

@@ -47,7 +47,8 @@
   --shadow: 0 30px 80px -30px rgb(40 30 20 / 0.25);
 }
 
-@media (min-width: 1024px) {
+/* the left progress rail only exists ≥1280px, where it never crowds content */
+@media (min-width: 1280px) {
   :root {
     --rail: 4.5rem;
   }
@@ -116,7 +117,7 @@ html.lenis body {
 }
 
 /* Custom cursor active: hide native cursor on fine pointers only */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   html[data-cursor="on"],
   html[data-cursor="on"] * {
     cursor: none !important;
@@ -161,11 +162,15 @@ html[data-intro="off"] [data-intro-overlay] {
   left: 1rem;
   top: 1rem;
   z-index: 100;
-  transform: translateY(-200%);
-  transition: transform 0.2s var(--ease-out);
 }
-.skip-link:focus-visible {
-  transform: translateY(0);
+.skip-link:not(:focus) {
+  /* fully removed from view until focused (robust in every capture / zoom) */
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
 }
 
 /* Press feedback ripple (touch) */

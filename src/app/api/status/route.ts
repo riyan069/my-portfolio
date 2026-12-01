@@ -3,7 +3,10 @@ import { cacheLife } from "next/cache";
 import { proof } from "@/content/site";
 
 export type StatusPayload = {
+  /** 2xx/3xx only. A 4xx (e.g. a bot challenge) is "responding", not "operational". */
   up: boolean;
+  /** Any HTTP response below 500. */
+  reachable: boolean;
   status: number;
   ms: number | null;
   checkedAt: string;
@@ -24,13 +27,14 @@ async function checkStatus(): Promise<StatusPayload> {
     // Drain nothing; we only need the status line.
     res.body?.cancel().catch(() => {});
     return {
-      up: res.status < 500,
+      up: res.status >= 200 && res.status < 400,
+      reachable: res.status > 0 && res.status < 500,
       status: res.status,
       ms: Math.round(performance.now() - started),
       checkedAt: new Date().toISOString(),
     };
   } catch {
-    return { up: false, status: 0, ms: null, checkedAt: new Date().toISOString() };
+    return { up: false, reachable: false, status: 0, ms: null, checkedAt: new Date().toISOString() };
   }
 }
 
