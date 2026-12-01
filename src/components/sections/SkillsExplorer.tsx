@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { projects, sectionCopy, skillGroups } from "@/content/site";
 import { skillInfo } from "@/lib/skill-usage";
 import { useFinePointer } from "@/lib/use-media";
@@ -128,7 +128,7 @@ export function SkillsExplorer() {
         className="card-surface relative flex flex-col rounded-2xl p-6 sm:p-8 lg:col-span-7"
       >
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={group.id}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -152,7 +152,7 @@ export function SkillsExplorer() {
                 const count = usage.get(skill)?.length ?? 0;
                 const isFocus = focusSkill === skill;
                 return (
-                  <motion.li
+                  <m.li
                     key={skill}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -186,7 +186,7 @@ export function SkillsExplorer() {
                         </span>
                       )}
                     </button>
-                  </motion.li>
+                  </m.li>
                 );
               })}
             </ul>
@@ -235,7 +235,7 @@ export function SkillsExplorer() {
                 <p className="text-sm text-subtle">{sectionCopy.skills.notInProjects}</p>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </div>

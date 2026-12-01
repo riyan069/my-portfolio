@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 
 const LINES = [
   { text: "→ GET / HTTP/2", tone: "fg" },
@@ -10,7 +10,7 @@ const LINES = [
 ] as const;
 
 /**
- * Intro reveal (< 1.6s, skippable by click, tap, key, wheel or touch-move).
+ * Intro reveal (≈ 1.5s, skippable by click, tap, key, wheel or touch-move).
  * Rendered in the server HTML so it covers the first paint; the hero beneath is
  * already painted, so it doesn't delay LCP. Skipped before paint on repeat
  * visits in the session and under reduced motion (see theme-script).
@@ -32,7 +32,7 @@ export function Intro() {
         /* storage unavailable */
       }
     };
-    const timer = window.setTimeout(done, 1500);
+    const timer = window.setTimeout(done, 1000);
     const skip = () => done();
     window.addEventListener("keydown", skip, { once: true });
     window.addEventListener("wheel", skip, { once: true, passive: true });
@@ -48,14 +48,14 @@ export function Intro() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           data-intro-overlay
           data-print-hide
           aria-hidden="true"
           onClick={() => setVisible(false)}
           className="fixed inset-0 z-[95] flex items-end bg-bg p-[var(--gutter)] pb-[12vh]"
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="w-full max-w-3xl font-mono text-[0.8rem] leading-7 sm:text-sm lg:ml-[var(--rail)]">
             {LINES.map((line, i) => (
@@ -63,7 +63,7 @@ export function Intro() {
                 key={line.text}
                 className="intro-line whitespace-pre"
                 style={{
-                  animationDelay: `${i * 320}ms`,
+                  animationDelay: `${i * 220}ms`,
                   color:
                     line.tone === "accent" ? "var(--accent)" : line.tone === "muted" ? "var(--fg-subtle)" : "var(--fg)",
                 }}
@@ -76,7 +76,7 @@ export function Intro() {
             </div>
             <p className="mt-3 text-[0.7rem] text-subtle">click or press any key to skip</p>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

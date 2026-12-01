@@ -21,7 +21,7 @@ export function PortraitCard() {
             <span className="flex items-center gap-2">
               <span className="relative flex size-2">
                 <span className="absolute inset-0 rounded-full bg-accent" />
-                <span className="absolute -inset-1 animate-ping rounded-full bg-accent/40 motion-reduce:hidden" />
+                <span className="settled-ping absolute -inset-1 rounded-full bg-accent/40 motion-reduce:hidden" />
               </span>
               <span className="text-fg">← {profileCard.status}</span>
               <span className="text-subtle">· {profileCard.type}</span>
@@ -38,10 +38,11 @@ export function PortraitCard() {
                 width={portrait.width}
                 height={portrait.height}
                 priority
+                quality={70}
                 fetchPriority="high"
                 placeholder="blur"
                 blurDataURL={portrait.blurDataURL}
-                sizes="(min-width: 1024px) 26rem, (min-width: 640px) 28rem, 92vw"
+                sizes="(min-width: 640px) 26rem, 92vw"
                 className="portrait-img absolute inset-x-0 bottom-0 mx-auto h-[96%] w-auto max-w-none object-contain object-bottom"
               />
             ) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -18,7 +18,7 @@ type Props = {
  * aria-label; the animated spans are hidden from it.
  */
 export function SplitText({ text, id, className, as = "h2", delay = 0, italic = [] }: Props) {
-  const Tag = motion[as];
+  const Tag = m[as];
   const words = text.split(" ");
   const italicSet = new Set(italic.map((w) => w.replace(/[.,]/g, "")));
   return (
@@ -37,7 +37,7 @@ export function SplitText({ text, id, className, as = "h2", delay = 0, italic = 
           aria-hidden="true"
           className="-mx-[0.06em] -mb-[0.14em] inline-block overflow-hidden px-[0.06em] pt-[0.02em] pb-[0.2em] align-top"
         >
-          <motion.span
+          <m.span
             className={cn("inline-block", italicSet.has(word.replace(/[.,]/g, "")) && "italic")}
             variants={{
               hidden: { y: "110%" },
@@ -46,7 +46,7 @@ export function SplitText({ text, id, className, as = "h2", delay = 0, italic = 
           >
             {word}
             {i < words.length - 1 ? " " : ""}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </Tag>

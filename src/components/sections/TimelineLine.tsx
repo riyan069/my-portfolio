@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { m, useScroll, useSpring } from "motion/react";
 
 /** Timeline spine that draws itself as you scroll through the section. */
 export function TimelineLine() {
@@ -11,7 +11,7 @@ export function TimelineLine() {
   return (
     <div ref={ref} aria-hidden="true" className="absolute top-2 bottom-2 left-2 w-px md:left-1/4">
       <span className="absolute inset-0 bg-line-strong" />
-      <motion.span className="absolute inset-0 origin-top bg-accent" style={{ scaleY }} />
+      <m.span className="absolute inset-0 origin-top bg-accent" style={{ scaleY }} />
     </div>
   );
 }

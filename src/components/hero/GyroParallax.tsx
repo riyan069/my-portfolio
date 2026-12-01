@@ -72,17 +72,20 @@ export function GyroParallax({ children }: { children: ReactNode }) {
       <div ref={ref} className="transition-transform duration-300 ease-out will-change-transform">
         {children}
       </div>
-      {showToggle && (
-        <button
-          type="button"
-          onClick={enable}
-          aria-pressed={state === "on"}
-          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-mono text-[0.7rem] text-muted transition-transform active:scale-95"
-        >
-          <span className={`size-1.5 rounded-full ${state === "on" ? "bg-accent" : "bg-subtle"}`} />
-          {state === "on" ? "Tilt parallax on" : state === "denied" ? "Motion access denied" : "Enable tilt parallax"}
-        </button>
-      )}
+      {/* space reserved on touch screens (no layout shift when the toggle appears) */}
+      <div className="mt-3 hidden min-h-11 motion-reduce:hidden pointer-coarse:block">
+        {showToggle && (
+          <button
+            type="button"
+            onClick={enable}
+            aria-pressed={state === "on"}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 font-mono text-[0.7rem] text-muted transition-transform active:scale-95"
+          >
+            <span className={`size-1.5 rounded-full ${state === "on" ? "bg-accent" : "bg-subtle"}`} />
+            {state === "on" ? "Tilt parallax on" : state === "denied" ? "Motion access denied" : "Enable tilt parallax"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

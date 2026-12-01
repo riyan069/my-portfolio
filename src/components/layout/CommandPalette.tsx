@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { person, projects, proof, sections } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
@@ -166,7 +166,7 @@ export default function CommandPalette() {
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-[85] flex items-start justify-center px-4 pt-[12vh]" data-print-hide>
-            <motion.div
+            <m.div
               className="absolute inset-0 bg-black/55 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -174,7 +174,7 @@ export default function CommandPalette() {
               onClick={() => setOpen(false)}
               aria-hidden="true"
             />
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-label="Command palette"
@@ -256,13 +256,13 @@ export default function CommandPalette() {
                 <span>↵ run</span>
                 <span className="ml-auto">{results.length} routes</span>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
       <AnimatePresence>
         {toast && (
-          <motion.p
+          <m.p
             role="status"
             className="fixed bottom-24 left-1/2 z-[86] -translate-x-1/2 rounded-full border border-line-strong bg-surface px-4 py-2 font-mono text-xs text-fg shadow-[var(--shadow)] lg:bottom-8"
             initial={{ opacity: 0, y: 8 }}
@@ -270,7 +270,7 @@ export default function CommandPalette() {
             exit={{ opacity: 0, y: 8 }}
           >
             <span className="text-ok">✓</span> {toast}
-          </motion.p>
+          </m.p>
         )}
       </AnimatePresence>
     </>

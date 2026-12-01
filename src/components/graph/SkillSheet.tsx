@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { projects } from "@/content/site";
 import { skillInfo, contextNode } from "@/lib/skill-usage";
 import { useUI } from "@/components/providers/UIState";
@@ -36,7 +36,7 @@ export default function SkillSheet() {
     <AnimatePresence>
       {info && (
         <div className="fixed inset-0 z-[82] flex items-end justify-center sm:items-center" data-print-hide>
-          <motion.div
+          <m.div
             className="absolute inset-0 bg-black/55 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -44,7 +44,7 @@ export default function SkillSheet() {
             onClick={() => openSkill(null)}
             aria-hidden="true"
           />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="skill-title"
@@ -115,7 +115,7 @@ export default function SkillSheet() {
                 ))}
               </ul>
             )}
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

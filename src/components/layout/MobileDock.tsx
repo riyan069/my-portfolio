@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { person, sections } from "@/content/site";
 import { useActiveSection } from "@/lib/active-section";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
@@ -73,7 +73,7 @@ export function MobileDock() {
       <AnimatePresence>
         {open && (
           <>
-            <motion.div
+            <m.div
               className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -81,7 +81,7 @@ export function MobileDock() {
               onClick={() => setOpen(false)}
               aria-hidden="true"
             />
-            <motion.div
+            <m.div
               ref={sheetRef}
               role="dialog"
               aria-modal="true"
@@ -139,7 +139,7 @@ export function MobileDock() {
                   Search…
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>

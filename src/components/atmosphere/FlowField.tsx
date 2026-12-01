@@ -75,6 +75,11 @@ export default function FlowField() {
         powerPreference: "low-power",
       });
       if (!gl) return null;
+      // Software rasterisers (SwiftShader, llvmpipe, Basic Render) would burn the
+      // CPU every frame — treat them as low power and keep the static gradient.
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+      if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) return null;
       const vs = compile(gl, gl.VERTEX_SHADER, VERT);
       const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
       const prog = gl.createProgram();

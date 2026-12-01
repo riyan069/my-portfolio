@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 
 type Props = {
   children: ReactNode;
@@ -13,7 +13,7 @@ type Props = {
 
 /** Fade + rise when scrolled into view. Reduced motion → opacity only (MotionConfig). */
 export function Reveal({ children, className, delay = 0, y = 24, as = "div" }: Props) {
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       className={className}

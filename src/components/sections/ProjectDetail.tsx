@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion, useDragControls } from "motion/react";
+import { AnimatePresence, m, useDragControls } from "motion/react";
 import { projects } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
@@ -78,7 +78,7 @@ export default function ProjectDetail() {
     <AnimatePresence>
       {project && (
         <div className="fixed inset-0 z-[80]" data-print-hide>
-          <motion.div
+          <m.div
             className="absolute inset-0 bg-black/55 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -86,7 +86,7 @@ export default function ProjectDetail() {
             onClick={() => openProject(null)}
             aria-hidden="true"
           />
-          <motion.div
+          <m.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
@@ -239,7 +239,7 @@ export default function ProjectDetail() {
                 {projects[(idx + 1) % projects.length].name} →
               </button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

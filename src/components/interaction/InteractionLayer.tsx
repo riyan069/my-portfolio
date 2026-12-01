@@ -24,7 +24,11 @@ export function InteractionLayer() {
   useEffect(() => {
     const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = ric(() => setIdle(true));
+    const id = ric(() => {
+      setIdle(true);
+      // ambient loops (grain, contour flow, pings) start only once the page has settled
+      document.documentElement.dataset.settled = "true";
+    });
     return () => cancel(id);
   }, []);
 

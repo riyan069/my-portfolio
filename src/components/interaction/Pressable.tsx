@@ -7,7 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 import { useFinePointer, useReducedMotionPref } from "@/lib/use-media";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
@@ -76,9 +76,9 @@ export function Pressable(props: AsLink | AsButton) {
   };
 
   const inner = (
-    <motion.span style={{ x, y }} className="relative z-[1] inline-flex items-center gap-2">
+    <m.span style={{ x, y }} className="relative z-[1] inline-flex items-center gap-2">
       {children}
-    </motion.span>
+    </m.span>
   );
 
   const shared = {
@@ -91,7 +91,7 @@ export function Pressable(props: AsLink | AsButton) {
   };
 
   return (
-    <motion.span
+    <m.span
       ref={ref}
       className="inline-flex"
       whileTap={reduced ? undefined : { scale: 0.96 }}
@@ -106,6 +106,6 @@ export function Pressable(props: AsLink | AsButton) {
           {inner}
         </button>
       )}
-    </motion.span>
+    </m.span>
   );
 }

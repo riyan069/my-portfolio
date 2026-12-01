@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { m, useScroll, useSpring, useTransform } from "motion/react";
 import { sections } from "@/content/site";
 import { useActiveSection } from "@/lib/active-section";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
@@ -40,7 +40,7 @@ export function RequestTrace() {
   return (
     <>
       {/* phones / tablets */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         data-print-hide
         className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent xl:hidden"
@@ -55,11 +55,11 @@ export function RequestTrace() {
       >
         <div className="absolute top-24 bottom-10 left-1/2 w-px -translate-x-1/2">
           <span className="absolute inset-0 bg-line" />
-          <motion.span className="absolute inset-0 origin-top bg-accent/70" style={{ scaleY: progress }} />
+          <m.span className="absolute inset-0 origin-top bg-accent/70" style={{ scaleY: progress }} />
           {/* the request */}
-          <motion.span aria-hidden="true" className="absolute inset-x-0 top-0 h-full" style={{ y: packetY }}>
+          <m.span aria-hidden="true" className="absolute inset-x-0 top-0 h-full" style={{ y: packetY }}>
             <span className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_var(--accent-soft),0_0_18px_2px_var(--accent-glow)]" />
-          </motion.span>
+          </m.span>
 
           <ol>
             {sections.map((s, i) => (

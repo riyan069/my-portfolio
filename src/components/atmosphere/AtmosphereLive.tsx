@@ -19,6 +19,21 @@ export function AtmosphereLive({ kind, spotlight }: { kind?: LiveKind; spotlight
   const ref = useRef<HTMLDivElement>(null);
   const animate = useAnimatedAtmosphere();
   const [near, setNear] = useState(false);
+  const [settled, setSettled] = useState(false);
+
+  // Animated layers never compete with first paint: start after load + idle.
+  useEffect(() => {
+    let id = 0;
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const go = () => (id = ric(() => setSettled(true), { timeout: 2500 }));
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      cancel(id);
+    };
+  }, []);
 
   useEffect(() => {
     const host = ref.current?.parentElement; // .atm
@@ -66,7 +81,7 @@ export function AtmosphereLive({ kind, spotlight }: { kind?: LiveKind; spotlight
     };
   }, [spotlight]);
 
-  const show = animate && near && kind;
+  const show = animate && settled && near && kind;
   return (
     <div ref={ref} className="absolute inset-0">
       {spotlight && <div className="atm-spot" />}

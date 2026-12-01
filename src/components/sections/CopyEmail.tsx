@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { person } from "@/content/site";
 import { haptic } from "@/lib/haptics";
 
@@ -44,7 +44,7 @@ export function CopyEmail() {
       <div className="flex items-center gap-4 font-mono text-[0.75rem]">
         <span id="copy-status" role="status" className="relative inline-flex min-w-[9rem] text-subtle">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.span
+            <m.span
               key={copied ? "y" : "n"}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ export function CopyEmail() {
               className={copied ? "text-ok" : undefined}
             >
               {copied ? "✓ copied to clipboard" : "click to copy"}
-            </motion.span>
+            </m.span>
           </AnimatePresence>
         </span>
         <a

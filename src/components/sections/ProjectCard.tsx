@@ -42,7 +42,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
           className={cn(
             "media-stage relative p-3 sm:p-4",
             wide && "md:w-[55%] md:shrink-0 md:self-center",
-            hero && "sm:p-5",
+            hero && "md:p-5",
           )}
         >
           <ProjectMedia
@@ -74,7 +74,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
           <h3
             className={cn(
               "mt-3 font-display leading-[1] tracking-tight",
-              hero ? "text-[clamp(2.4rem,4.4vw,3.6rem)]" : "text-[2rem]",
+              hero ? "text-[2rem] md:text-[clamp(2.4rem,4.4vw,3.6rem)]" : "text-[2rem]",
             )}
           >
             {/* Full-card hit area: the heading button stretches over the card */}
