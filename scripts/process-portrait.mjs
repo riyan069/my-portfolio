@@ -66,8 +66,14 @@ const seed = (x, y) => {
     stack.push(i);
   }
 };
-for (let x = 0; x < W; x++) (seed(x, 0), seed(x, H - 1));
-for (let y = 0; y < H; y++) (seed(0, y), seed(W - 1, y));
+for (let x = 0; x < W; x++) {
+  seed(x, 0);
+  seed(x, H - 1);
+}
+for (let y = 0; y < H; y++) {
+  seed(0, y);
+  seed(W - 1, y);
+}
 while (stack.length) {
   const i = stack.pop();
   const x = i % W, y = (i / W) | 0;
