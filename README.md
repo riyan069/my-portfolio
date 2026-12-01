@@ -58,7 +58,7 @@ npm run dev                  # http://localhost:3000
 | Engineering-approach cards                         | `principles`                                 |
 | Section headings                                   | `sectionCopy`                                |
 | Contact closing                                    | `contact`                                    |
-| Resume page summary / additional                   | `resume`                                     |
+| CV page summary / additional                       | `resume`                                     |
 
 ### Swapping your photo
 
@@ -148,10 +148,10 @@ To add a connection, describe the work in `site.ts`; to add a synonym, edit `ALI
 It appears in three places:
 
 - the Resume section, just before Contact
-- the hero's **View resume** button, which opens it in an accessible modal
+- the hero's **View CV** button, which opens it in an accessible modal
 - the full-size `/cv` page
 
-`/cv/print` is the printable, brand-matching HTML resume generated from `site.ts`. To regenerate the PDF from it:
+`/cv/print` is the printable, brand-matching HTML CV generated from `site.ts`. To regenerate the PDF from it:
 
 ```bash
 npm run build && npm start   # in one terminal
@@ -263,7 +263,7 @@ Without a custom domain, Vercel's production URL is picked up automatically (`VE
 ```
 src/
   content/site.ts          ← all content (edit this)
-  app/                     ← routes: /, /resume, 404, api/{contact,status}, OG images, icons, sitemap, robots, manifest
+  app/                     ← routes: /, /cv, /cv/print, 404, api/{contact,status}, OG images, icons, sitemap, robots, manifest
   components/
     atmosphere/            ← per-section backgrounds (WebGL flow field, signals, constellation), shared canvas loop
     graph/                 ← ConnectionGraph (d3-force + canvas), GraphSection (Graph | Layers), MiniGraph, SkillSheet
