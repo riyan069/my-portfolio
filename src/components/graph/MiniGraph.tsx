@@ -23,16 +23,18 @@ export function MiniGraph({
   className?: string;
 }) {
   const light = useTheme() === "light";
-  const W = 360;
-  const H = 240;
+  const W = 560;
+  const H = 330;
   const cx = W / 2;
   const cy = H / 2;
   const n = satellites.length;
   const sorted = [...satellites].sort((a, b) => a.layer - b.layer);
   const pts = sorted.map((s, i) => {
     const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
-    const rx = n > 10 ? 150 : 130;
-    const ry = n > 10 ? 96 : 84;
+    // many satellites: two staggered rings keep labels apart
+    const stagger = n > 12 && i % 2 === 1 ? 0.78 : 1;
+    const rx = (n > 12 ? 175 : 150) * stagger;
+    const ry = (n > 12 ? 128 : 105) * stagger;
     return { ...s, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, a };
   });
   const col = (layer: number) =>
@@ -40,7 +42,7 @@ export function MiniGraph({
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className={cn("w-full", className)}
+      className={cn("mx-auto w-full max-w-[36rem]", className)}
       role="img"
       aria-label={`${center} connects to ${satellites.map((s) => s.label).join(", ")}`}
     >
@@ -73,7 +75,7 @@ export function MiniGraph({
             x={p.x + (Math.cos(p.a) >= 0 ? 8 : -8)}
             y={p.y + 3.5}
             textAnchor={Math.cos(p.a) >= 0 ? "start" : "end"}
-            fontSize="9.5"
+            fontSize={n > 12 ? 10.5 : 12}
             fill="var(--fg-muted)"
             fontFamily="var(--font-geist)"
           >

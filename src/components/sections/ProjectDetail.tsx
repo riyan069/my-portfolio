@@ -7,7 +7,9 @@ import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { useMedia } from "@/lib/use-media";
 import { ProjectCover } from "@/components/ui/ProjectCover";
-import { Chip } from "@/components/ui/Chip";
+import { SkillChip } from "@/components/ui/SkillChip";
+import { MiniGraph } from "@/components/graph/MiniGraph";
+import { skillsForProject } from "@/lib/skill-usage";
 import { haptic } from "@/lib/haptics";
 
 /**
@@ -15,7 +17,7 @@ import { haptic } from "@/lib/haptics";
  * A real modal: focus trapped, Escape closes, focus returns to the trigger.
  */
 export default function ProjectDetail() {
-  const { project: slug, openProject } = useUI();
+  const { project: slug, openProject, openSkill } = useUI();
   const { lock } = useScrollApi();
   const wide = useMedia("(min-width: 768px)", true);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -33,7 +35,11 @@ export default function ProjectDetail() {
     lock(true);
     const t = window.setTimeout(() => closeRef.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return openProject(null);
+      if (e.key === "Escape") {
+        // a skill sheet opened from here handles its own Escape first
+        if (document.getElementById("skill-title")) return;
+        return openProject(null);
+      }
       if (e.key !== "Tab" || !panelRef.current) return;
       const f = panelRef.current.querySelectorAll<HTMLElement>(
         "a[href],button:not([disabled]),[tabindex]:not([tabindex='-1'])",
@@ -180,10 +186,22 @@ export default function ProjectDetail() {
                     ))}
                   </ol>
                 </Block>
+                <Block title="Skills used here">
+                  <MiniGraph
+                    center={project.name}
+                    centerKind="project"
+                    satellites={skillsForProject(project.slug).map((sk) => ({
+                      id: sk.name,
+                      label: sk.name,
+                      layer: sk.layer,
+                      onClick: () => openSkill(sk.name),
+                    }))}
+                  />
+                </Block>
                 <Block title="Stack">
                   <div className="flex flex-wrap gap-1.5">
                     {project.stack.map((t) => (
-                      <Chip key={t}>{t}</Chip>
+                      <SkillChip key={t} label={t} />
                     ))}
                   </div>
                 </Block>

@@ -2,7 +2,7 @@ import { principles, sectionCopy } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/interaction/Reveal";
 import { Spotlight } from "@/components/interaction/Spotlight";
-import { Chip } from "@/components/ui/Chip";
+import { SkillChip } from "@/components/ui/SkillChip";
 import { cn } from "@/lib/cn";
 import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
@@ -33,7 +33,7 @@ export function Approach() {
                 <p className="mt-3 leading-relaxed text-pretty text-muted">{p.body}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-6">
                   {p.tags.map((t) => (
-                    <Chip key={t}>{t}</Chip>
+                    <SkillChip key={t} label={t} />
                   ))}
                   {p.link && (
                     <a

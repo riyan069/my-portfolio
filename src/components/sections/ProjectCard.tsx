@@ -5,6 +5,7 @@ import { sectionCopy } from "@/content/site";
 import { TiltCard } from "@/components/interaction/TiltCard";
 import { ProjectCover } from "@/components/ui/ProjectCover";
 import { Chip } from "@/components/ui/Chip";
+import { SkillChip } from "@/components/ui/SkillChip";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 
@@ -79,7 +80,7 @@ export function ProjectCard({ project, index, onOpen, featured, playing }: Props
           <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-muted">{project.tagline}</p>
           <div className="mt-6 flex flex-wrap gap-1.5">
             {shown.map((t) => (
-              <Chip key={t}>{t}</Chip>
+              <SkillChip key={t} label={t} />
             ))}
             {extra > 0 && <Chip className="text-subtle">+{extra}</Chip>}
           </div>

@@ -1,7 +1,7 @@
 import { proof } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectCover } from "@/components/ui/ProjectCover";
-import { Chip } from "@/components/ui/Chip";
+import { SkillChip } from "@/components/ui/SkillChip";
 import { Reveal } from "@/components/interaction/Reveal";
 import { Pressable } from "@/components/interaction/Pressable";
 import { buttonStyles } from "@/lib/button-styles";
@@ -72,7 +72,7 @@ export function Proof() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {proof.stack.map((t) => (
-              <Chip key={t}>{t}</Chip>
+              <SkillChip key={t} label={t} />
             ))}
           </div>
           <Pressable

@@ -69,13 +69,17 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     history.replaceState(null, "", id === "top" ? "/" : `#${id}`);
   }, []);
 
+  // Ref-counted: stacked overlays (case study + skill sheet) unlock only when the last closes.
+  const locks = useRef(0);
   const lock = useCallback((locked: boolean) => {
+    locks.current = Math.max(0, locks.current + (locked ? 1 : -1));
+    const on = locks.current > 0;
     const lenis = lenisRef.current;
     if (lenis) {
-      if (locked) lenis.stop();
+      if (on) lenis.stop();
       else lenis.start();
     }
-    document.documentElement.style.overflow = locked ? "hidden" : "";
+    document.documentElement.style.overflow = on ? "hidden" : "";
   }, []);
 
   return <ScrollContext.Provider value={{ scrollTo, lock }}>{children}</ScrollContext.Provider>;
