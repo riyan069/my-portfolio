@@ -43,3 +43,6 @@ next-env.d.ts
 
 # generated: pdf.js worker (copied from node_modules by scripts/copy-pdf-worker.mjs)
 /public/pdfjs/
+
+# certificate originals (contain a student ID) — only redacted copies are published
+/assets/certificates/originals/
