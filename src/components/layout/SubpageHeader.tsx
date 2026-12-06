@@ -13,7 +13,10 @@ export function SubpageHeader({ crumbs, action }: { crumbs: { label: string; hre
         <nav aria-label="Breadcrumb" className="min-w-0">
           <ol className="flex min-w-0 items-center gap-2 font-mono text-xs text-subtle">
             {crumbs.map((c, i) => (
-              <li key={c.label} className="flex min-w-0 items-center gap-2">
+              <li
+                key={c.label}
+                className={`min-w-0 items-center gap-2 ${i > 1 && i === crumbs.length - 1 ? "hidden sm:flex" : "flex"}`}
+              >
                 {i > 0 && <span aria-hidden="true">/</span>}
                 {c.href ? (
                   <Link href={c.href} className="hover:text-fg">

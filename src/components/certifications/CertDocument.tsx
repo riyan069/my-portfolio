@@ -23,7 +23,7 @@ export function CertDocument({
         filename,
         label,
         aspect: "1.414/1",
-        stageClass: "h-[min(62svh,40rem)] sm:h-[min(72svh,46rem)]",
+        stageClass: "aspect-[1.36/1] max-h-[min(80svh,46rem)] w-full",
         phoneMinScale: 0,
       }}
     />

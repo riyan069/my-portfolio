@@ -128,7 +128,7 @@ export default async function CertificationPage({ params }: PageProps<"/certific
 
         {/* document + facts */}
         <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <CertDocument src={a.pdf} filename={a.filename} label={`Certificate: ${c.event}`} eager />
             {a.redacted && (
               <p className="mt-3 flex items-center gap-2 font-mono text-xs text-subtle">
@@ -138,7 +138,7 @@ export default async function CertificationPage({ params }: PageProps<"/certific
             )}
           </div>
 
-          <aside className="lg:col-span-4">
+          <aside className="min-w-0 lg:col-span-4">
             <div className="card-surface rounded-2xl p-6 sm:p-7 lg:sticky lg:top-6">
               <h2 className="eyebrow">Certificate details</h2>
               <dl className="mt-5 divide-y divide-line">
