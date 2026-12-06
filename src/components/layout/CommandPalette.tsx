@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { person, projects, proof, sections } from "@/content/site";
+import { useRouter } from "next/navigation";
+import { certifications, person, projects, proof, sections } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { toggleTheme } from "@/lib/theme";
@@ -10,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 type Command = {
   id: string;
-  group: "Navigate" | "Work" | "Actions" | "Links";
+  group: "Navigate" | "Work" | "Certifications" | "Actions" | "Links";
   method: "GET" | "POST" | "OPEN";
   label: string;
   path: string;
@@ -28,6 +29,7 @@ export default function CommandPalette() {
   const listRef = useRef<HTMLUListElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
+  const router = useRouter();
   const commands = useMemo<Command[]>(
     () => [
       ...sections.map((s) => ({
@@ -45,6 +47,22 @@ export default function CommandPalette() {
         label: p.name,
         path: `/work/${p.slug}`,
         run: () => openProject(p.slug),
+      })),
+      {
+        id: "cert-all",
+        group: "Certifications" as const,
+        method: "GET" as const,
+        label: "All certifications",
+        path: "/certifications",
+        run: () => router.push("/certifications"),
+      },
+      ...certifications.map((c) => ({
+        id: `cert-${c.slug}`,
+        group: "Certifications" as const,
+        method: "GET" as const,
+        label: c.title,
+        path: `/certifications/${c.slug}`,
+        run: () => router.push(`/certifications/${c.slug}`),
       })),
       {
         id: "copy-email",
@@ -108,7 +126,7 @@ export default function CommandPalette() {
         run: () => window.open(person.social.linkedin, "_blank", "noopener"),
       },
     ],
-    [scrollTo, openProject, setResumeOpen],
+    [scrollTo, openProject, setResumeOpen, router],
   );
 
   const results = useMemo(() => {
