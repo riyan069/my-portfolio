@@ -7,8 +7,8 @@ Certificates pipeline: originals → redacted, web-ready assets.
     → public/images/certificates/<slug>-og.jpg            1200×630 social card
     → src/content/certificate-media.ts        sizes + blur placeholders
 
-Scanned certificates are redacted by painting the student-ID line with the
-paper colour sampled around it. Vector PDFs without personal IDs ship as-is.
+Scanned certificates have the student-ID line pixelated and blurred: visibly
+hidden for privacy, and not recoverable. Vector PDFs without personal IDs ship as-is.
 Needs poppler (pdfimages/pdftoppm) and Pillow:  python3 scripts/certificates.py
 """
 import base64, io, json, shutil, subprocess, tempfile
@@ -42,12 +42,12 @@ def redact(img: Image.Image, boxes) -> Image.Image:
     for x0, y0, x1, y1 in boxes:
         box = (int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))
         bw, bh = box[2] - box[0], box[3] - box[1]
-        # paper colour: median of a thin ring just outside the box (no text there)
-        ring = [img.crop((box[0], box[1] - 4, box[2], box[1])), img.crop((box[0], box[3], box[2], box[3] + 4)),
-                img.crop((box[0] - 4, box[1], box[0], box[3])), img.crop((box[2], box[1], box[2] + 4, box[3]))]
-        px = [c for r in ring for c in r.getdata()]
-        colour = tuple(sorted(c[i] for c in px)[len(px) // 2] for i in range(3))
-        patch = Image.new("RGB", (bw, bh), colour)
+        # visibly blurred (so visitors see it was hidden on purpose), but unrecoverable:
+        # pixelate to a coarse mosaic first (destroys the digits), then blur the blocks smooth
+        region = img.crop(box)
+        cell = max(1, bh // 3)
+        mosaic = region.resize((max(1, bw // cell), max(1, bh // cell)), Image.BILINEAR).resize((bw, bh), Image.NEAREST)
+        patch = mosaic.filter(ImageFilter.GaussianBlur(bh / 5))
         img.paste(patch, box[:2])
     return img
 

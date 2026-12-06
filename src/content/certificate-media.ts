@@ -5,14 +5,14 @@ export const certificateMedia: Record<string, { width: number; height: number; b
     "height": 1133,
     "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JYgCdAB6QZX1hN+iFgVEagoAA/ktNrO8r7IzLN110vmOP7FtfO60K9l37fcYSprBHbieIbimkS5Ycu+8SQv+SroOaY9T52+rfI/lMpIXAtdISE1P2qODQ877LDanhAddKspoqAAA=",
     "redacted": true,
-    "pdfBytes": 510148
+    "pdfBytes": 511447
   },
   "unlock-the-algorithm-summer-2025": {
     "width": 1600,
     "height": 1131,
-    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JaQAAV8lo7knP9YPz5wAA/vHgVT50qsfSsbYzp+Xw4URA4LgQu6ksYyqnggucJ2vyooGb1Ojwiz5T+BogjXYIDFjoV86xswmH8AAA",
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JaQAAV8lo4agQKT2rkAD+8eBVPnSqx9KxtjOn5fDhREDguBC7qS7NaEUvJmjXX/DrIAjWxC6fK+v/okIWzmqHJ+hXzrGzCYfwAA==",
     "redacted": true,
-    "pdfBytes": 319031
+    "pdfBytes": 321027
   },
   "datathon-ai-dev-fest-2026": {
     "width": 1600,
