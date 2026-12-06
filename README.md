@@ -102,11 +102,23 @@ Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/
 
 - **Format:** `png`, `jpg`, `webp` or `avif`, ideally about 1600×1000 (16:10).
 - **Order:** files are sorted by name, and the first one is the cover.
-- **Discovery:** happens at build time, with intrinsic sizes and blur placeholders generated automatically. Re-build or re-deploy after adding images.
+- **Discovery:** run `npm run media` after adding images. It writes `src/content/project-media.ts` (intrinsic sizes and blur placeholders); commit that file. The live site never reads the folder or runs `sharp` (Cloudflare Workers can't).
 - **Frame:** each project's `frame` in `site.ts` picks the device frame: `browser` (web apps), `window` (Swing-style title bar for Proyojon) or `terminal` (distributed prototype). `frameLabel` is the text in its address or title bar.
 - **No screenshots:** the designed illustration is shown in the same frame.
 
 `diu-notes/01-home.webp` is a real capture of the public diunotes.com homepage. Replace it with curated screens whenever you like.
+
+### Certifications
+
+Shown as a horizontal rail on the home page, at `/certifications`, and on one shareable page per certificate at `/certifications/<slug>` (each with its own social preview card).
+
+To add one:
+
+1. Put the original PDF at `assets/certificates/originals/<slug>.pdf`. This folder is gitignored because originals can carry a student ID.
+2. Add `<slug>` to `CERTS` in `scripts/certificates.py`. If the certificate shows an ID, add its box, as fractions of the page, under `redact`. That line is pixelated and blurred so it's visibly hidden and can't be recovered.
+3. Run `python3 scripts/certificates.py` (needs poppler and Pillow). It writes the redacted PDF, WebP previews, the 1200×630 social card and `src/content/certificate-media.ts`.
+4. Add an entry to `certifications` in `src/content/site.ts`. Keep `recognition` and `statement` exactly as printed on the certificate. Put your own result (for example "Finalist") in `result`.
+5. Commit the generated files.
 
 ### Adding metrics
 
