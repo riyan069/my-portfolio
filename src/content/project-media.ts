@@ -4,18 +4,20 @@ import type { MediaMap } from "@/lib/project-media";
 export const projectMedia: MediaMap = {
   "diu-notes": [
     {
-      "src": "/images/projects/diu-notes/01-home.webp",
-      "width": 1440,
-      "height": 1700,
-      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoQABMAPu1iqU2ppaOiMAgBMB2JZ2jZADtSAAD+8GfFhfVFqKp9IpNiuk1kBfC1YdajE3v52EAAAA=="
-    }
+      src: "/images/projects/diu-notes/01-home.webp",
+      width: 1440,
+      height: 1700,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoQABMAPu1iqU2ppaOiMAgBMB2JZ2jZADtSAAD+8GfFhfVFqKp9IpNiuk1kBfC1YdajE3v52EAAAA==",
+    },
   ],
-  "proyojon": [
+  proyojon: [
     {
-      "src": "/images/projects/proyojon/01-login.webp",
-      "width": 968,
-      "height": 719,
-      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAwAA4BaJbACw7YuHsRslf2yYADN8/Wb8d5yz3aTQPav/hXagzL4OiOuTtJSVDaiAcPOv9clBOwhXizBzeF7VYazLAgmOC0gRy8MaANifvRQdscrAHofr2IbgZ0+UXLazdMAAAA="
-    }
-  ]
+      src: "/images/projects/proyojon/01-login.webp",
+      width: 968,
+      height: 719,
+      blurDataURL:
+        "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAwAA4BaJbACw7YuHsRslf2yYADN8/Wb8d5yz3aTQPav/hXagzL4OiOuTtJSVDaiAcPOv9clBOwhXizBzeF7VYazLAgmOC0gRy8MaANifvRQdscrAHofr2IbgZ0+UXLazdMAAAA=",
+    },
+  ],
 };

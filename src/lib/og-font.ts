@@ -1,4 +1,3 @@
-
 /**
  * Loads a Google Font subset (TTF) for ImageResponse at build time.
  * Returns null on failure so OG generation never breaks the build.

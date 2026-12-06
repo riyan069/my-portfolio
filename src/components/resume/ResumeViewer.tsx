@@ -66,7 +66,15 @@ export default function ResumeViewer({
   onClose?: () => void;
   document?: ViewerDoc;
 }) {
-  const { src, filename, label, stageClass = "h-[min(88svh,1000px)]", aspect = "1/1.414", showUpdated = false, phoneMinScale = 0.85 } = d0;
+  const {
+    src,
+    filename,
+    label,
+    stageClass = "h-[min(88svh,1000px)]",
+    aspect = "1/1.414",
+    showUpdated = false,
+    phoneMinScale = 0.85,
+  } = d0;
   const [aw, ah] = aspect.split("/").map(Number);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -104,12 +112,12 @@ export default function ResumeViewer({
     // honest "last updated": the file's Last-Modified header, if the server sends one
     if (showUpdated)
       fetch(src, { method: "HEAD" })
-      .then((r) => r.headers.get("last-modified"))
-      .then((lm) => {
-        if (!cancelled && lm)
-          setUpdated(new Date(lm).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
-      })
-      .catch(() => {});
+        .then((r) => r.headers.get("last-modified"))
+        .then((lm) => {
+          if (!cancelled && lm)
+            setUpdated(new Date(lm).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
+        })
+        .catch(() => {});
     return () => {
       cancelled = true;
       loaded?.destroy();
