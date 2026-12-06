@@ -33,7 +33,41 @@ const FIT_MAX = 1.6;
  * Pages render lazily as they near the viewport; DPR capped at 2; render tasks
  * cancelled when the zoom changes or a page unmounts.
  */
-export default function ResumeViewer({ variant = "inline", onClose }: { variant?: Variant; onClose?: () => void }) {
+export type ViewerDoc = {
+  /** PDF URL (same origin). */
+  src: string;
+  /** Suggested download filename. */
+  filename: string;
+  /** Accessible name of the document. */
+  label: string;
+  /** Height of the inline stage (Tailwind classes). */
+  stageClass?: string;
+  /** Skeleton aspect ratio while loading (CSS aspect-ratio). */
+  aspect?: string;
+  /** Show the file's Last-Modified date in the toolbar. */
+  showUpdated?: boolean;
+  /** Fit-to-width floor on phones (the CV stays readable at 0.85; landscape documents fit fully with 0). */
+  phoneMinScale?: number;
+};
+
+const CV_DOC: ViewerDoc = {
+  src: RESUME_URL,
+  filename: RESUME_FILENAME,
+  label: "CV of G.M. Shahariyar Riyan",
+  showUpdated: true,
+};
+
+export default function ResumeViewer({
+  variant = "inline",
+  onClose,
+  document: d0 = CV_DOC,
+}: {
+  variant?: Variant;
+  onClose?: () => void;
+  document?: ViewerDoc;
+}) {
+  const { src, filename, label, stageClass = "h-[min(88svh,1000px)]", aspect = "1/1.414", showUpdated = false, phoneMinScale = 0.85 } = d0;
+  const [aw, ah] = aspect.split("/").map(Number);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
@@ -55,7 +89,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
     let cancelled = false;
     let loaded: PDFDocumentProxy | null = null;
     loadPdfjs()
-      .then((pdfjs) => pdfjs.getDocument({ url: RESUME_URL }).promise)
+      .then((pdfjs) => pdfjs.getDocument({ url: src }).promise)
       .then((d) => {
         if (cancelled) return d.destroy();
         loaded = d;
@@ -68,7 +102,8 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
       })
       .catch(() => !cancelled && setError(true));
     // honest "last updated": the file's Last-Modified header, if the server sends one
-    fetch(RESUME_URL, { method: "HEAD" })
+    if (showUpdated)
+      fetch(src, { method: "HEAD" })
       .then((r) => r.headers.get("last-modified"))
       .then((lm) => {
         if (!cancelled && lm)
@@ -79,7 +114,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
       cancelled = true;
       loaded?.destroy();
     };
-  }, []);
+  }, [src, showUpdated]);
 
   /* stage size → fit modes */
   useEffect(() => {
@@ -92,7 +127,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
 
   /* effective scale from the zoom mode and the stage size */
   const base = dims[0];
-  const fitW = base ? Math.max(Math.min(FIT_MAX, (size.w - PAD * 2) / base.w), size.w < 640 ? 0.85 : 0) : 1;
+  const fitW = base ? Math.max(Math.min(FIT_MAX, (size.w - PAD * 2) / base.w), size.w < 640 ? phoneMinScale : 0) : 1;
   const fitP = base ? Math.min(fitW, (size.h - PAD * 2) / base.h) : 1;
   const scale = Math.max(
     MIN,
@@ -196,13 +231,13 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
   const print = () => {
     const f = document.createElement("iframe");
     f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-    f.src = RESUME_URL;
+    f.src = src;
     f.onload = () => {
       try {
         f.contentWindow?.focus();
         f.contentWindow?.print();
       } catch {
-        window.open(RESUME_URL, "_blank", "noopener");
+        window.open(src, "_blank", "noopener");
       }
       window.setTimeout(() => f.remove(), 60_000);
     };
@@ -308,18 +343,22 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           variant === "inline" ? "order-first border-b" : "order-last border-t",
         )}
         role="toolbar"
-        aria-label="CV viewer controls"
+        aria-label={`${label}: viewer controls`}
       >
-        <TB label="Previous page (PageUp)" onClick={() => go(-1)} disabled={page <= 1}>
-          ‹
-        </TB>
-        <span className="min-w-[4.5rem] text-center font-mono text-xs text-white/70" aria-live="polite">
-          {pages ? `${page} / ${pages}` : "– / –"}
-        </span>
-        <TB label="Next page (PageDown)" onClick={() => go(1)} disabled={!pages || page >= pages}>
-          ›
-        </TB>
-        <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-white/10 sm:block" />
+        {pages !== 1 && (
+          <>
+            <TB label="Previous page (PageUp)" onClick={() => go(-1)} disabled={page <= 1}>
+              ‹
+            </TB>
+            <span className="min-w-[4.5rem] text-center font-mono text-xs text-white/70" aria-live="polite">
+              {pages ? `${page} / ${pages}` : "– / –"}
+            </span>
+            <TB label="Next page (PageDown)" onClick={() => go(1)} disabled={!pages || page >= pages}>
+              ›
+            </TB>
+            <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-white/10 sm:block" />
+          </>
+        )}
         <TB label="Zoom out (−)" onClick={() => zoomBy(1 / 1.2)}>
           −
         </TB>
@@ -353,7 +392,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
             ⎙
           </TB>
           <a
-            href={RESUME_URL}
+            href={src}
             target="_blank"
             rel="noopener noreferrer"
             className="rv-btn hidden sm:grid"
@@ -363,8 +402,8 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
             ↗
           </a>
           <a
-            href={RESUME_URL}
-            download={RESUME_FILENAME}
+            href={src}
+            download={filename}
             className="rv-btn rv-btn-primary"
             aria-label="Download PDF"
             title="Download PDF"
@@ -382,7 +421,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
 
       <div className="flex min-h-0 flex-1">
         {/* thumbnail rail (desktop) */}
-        {tall && (
+        {tall && pages !== 1 && (
           <div
             className="hidden w-28 shrink-0 flex-col gap-3 overflow-y-auto border-r border-white/10 p-3 lg:flex"
             data-lenis-prevent
@@ -416,7 +455,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           ref={stageRef}
           tabIndex={0}
           role="document"
-          aria-label={`CV of G.M. Shahariyar Riyan${pages ? `, page ${page} of ${pages}` : ""}`}
+          aria-label={`${label}${pages > 1 ? `, page ${page} of ${pages}` : ""}`}
           data-lenis-prevent
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -424,7 +463,7 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
           onPointerCancel={onPointerUp}
           className={cn(
             "resume-stage relative min-w-0 flex-1 [touch-action:pan-x_pan-y] overflow-auto overscroll-contain",
-            tall ? "h-full" : "h-[min(88svh,1000px)]",
+            tall ? "h-full" : stageClass,
           )}
         >
           <div
@@ -449,7 +488,13 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
 
           {!ready && !error && (
             <div className="absolute inset-0 grid place-items-center p-6" aria-hidden="true">
-              <div className="resume-skeleton aspect-[1/1.414] h-[85%] max-h-full max-w-full rounded-sm" />
+              <div
+                className={cn(
+                  "resume-skeleton max-h-full max-w-full rounded-sm",
+                  aw < ah ? "h-[85%]" : "w-[min(85%,900px)]",
+                )}
+                style={{ aspectRatio: aspect }}
+              />
             </div>
           )}
           {error && (
@@ -458,10 +503,10 @@ export default function ResumeViewer({ variant = "inline", onClose }: { variant?
                 <p className="font-display text-2xl">The viewer couldn&apos;t load.</p>
                 <p className="mt-2 text-sm text-white/60">You can still read or save the PDF directly.</p>
                 <div className="mt-5 flex justify-center gap-2">
-                  <a className="rv-btn rv-btn-primary px-4" href={RESUME_URL} download={RESUME_FILENAME}>
+                  <a className="rv-btn rv-btn-primary px-4" href={src} download={filename}>
                     Download PDF
                   </a>
-                  <a className="rv-btn px-4" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+                  <a className="rv-btn px-4" href={src} target="_blank" rel="noopener noreferrer">
                     Open in new tab
                   </a>
                 </div>
