@@ -70,6 +70,7 @@ export const LOOKS: Record<string, Look> = {
   skills: { contour: 0.45, density: 8, glow: 0.5, side: 0.7, gx: 0.6, gy: 0.45, aurora: 0, fog: 0, horizon: 0 },
   projects: { contour: 0.6, density: 11, glow: 0.45, side: 0.7, gx: 0.5, gy: 0.9, aurora: 0, fog: 0, horizon: 0 },
   journey: { contour: 0.4, density: 9, glow: 0.3, side: 0.7, gx: 0.15, gy: 0.5, aurora: 1, fog: 0, horizon: 0 },
+  certifications: { contour: 0.45, density: 10, glow: 0.5, side: 0.7, gx: 0.85, gy: 0.35, aurora: 0.4, fog: 0, horizon: 0 },
   approach: { contour: 0.35, density: 8, glow: 0.35, side: 0.7, gx: 0.1, gy: 0.7, aurora: 0, fog: 1, horizon: 0 },
   cv: { contour: 0.35, density: 9, glow: 0.4, side: 0.7, gx: 0.8, gy: 0.6, aurora: 0, fog: 0.6, horizon: 0 },
   contact: { contour: 0.5, density: 10, glow: 0.3, side: 0.7, gx: 0.5, gy: 0.2, aurora: 0, fog: 0, horizon: 1 },

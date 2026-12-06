@@ -68,6 +68,36 @@ export type TimelineEntry = {
   points: string[];
 };
 
+export type Signatory = { name: string; role: string };
+
+export type Certification = {
+  /** URL segment: /certifications/<slug>. Must match the asset names from scripts/certificates.py. */
+  slug: string;
+  /** Short display title. */
+  title: string;
+  /** The event, exactly as printed on the certificate. */
+  event: string;
+  /** What the certificate itself is: printed title (+ seal). */
+  certificate: string;
+  /** The award line printed on the certificate (verbatim recognition). */
+  recognition: string;
+  /** Your own result in the event, beyond what the certificate states (optional). */
+  result?: string;
+  /** The sentence printed on the certificate. */
+  statement: string;
+  issuer: string;
+  organizers: string[];
+  /** Date as printed (an exact date only when the certificate gives one). */
+  date: string;
+  /** ISO date or month, for structured data. */
+  dateISO: string;
+  kind: "Programming contest" | "Datathon";
+  summary: string;
+  details: string[];
+  skills: string[];
+  signatories: Signatory[];
+};
+
 export type Principle = {
   id: string;
   title: string;
@@ -164,6 +194,7 @@ export const sections = [
   { id: "skills", label: "Stack", path: "/stack" },
   { id: "projects", label: "Work", path: "/work" },
   { id: "journey", label: "Journey", path: "/journey" },
+  { id: "certifications", label: "Certifications", path: "/certifications" },
   { id: "approach", label: "Approach", path: "/approach" },
   { id: "cv", label: "CV", path: "/cv" },
   { id: "contact", label: "Contact", path: "/contact" },
@@ -505,6 +536,107 @@ export const timeline: TimelineEntry[] = [
     points: ["GPA 5.00 / 5.00"],
   },
 ];
+
+/* ── Certifications (newest first; details match each certificate PDF) ── */
+
+const NOORI: Signatory = { name: "Prof. Dr. Sheak Rashed Haider Noori", role: "Professor & Head, Dept. of CSE, DIU" };
+const MOJUMDAR: Signatory = {
+  name: "Mayen Uddin Mojumdar",
+  role: "Assistant Professor, Dept. of CSE, DIU · Convenor, DIU CPC",
+};
+const HASAN: Signatory = { name: "Mehadi Hasan", role: "Lecturer, Dept. of CSE, DIU · Convenor, DIU ACM" };
+const DIU_ORGANIZERS = [
+  "Daffodil International University",
+  "Department of CSE, DIU",
+  "DIU Computer & Programming Club (DIU CPC)",
+];
+
+export const certifications: Certification[] = [
+  {
+    slug: "datathon-ai-dev-fest-2026",
+    title: "Datathon — AI Dev Fest 2026",
+    event: "Datathon at AI Dev Fest 2026",
+    certificate: "Certificate of Appreciation · Certificate of Achievement seal",
+    recognition: "Awarded for participation",
+    statement:
+      "Awarded for participation in the Datathon at AI Dev Fest 2026, organized by DIU CPC under the Department of CSE, Daffodil International University, held on October 6, 2026.",
+    issuer: "DIU CPC · Department of CSE, Daffodil International University",
+    organizers: DIU_ORGANIZERS,
+    date: "October 6, 2026",
+    dateISO: "2026-10-06",
+    kind: "Datathon",
+    summary:
+      "A machine-learning competition at DIU AI Dev Fest 2026. I built a brain CT scan classification model with PyTorch and EfficientNet.",
+    details: [
+      "Built a brain CT scan image-classification model using PyTorch and an EfficientNet backbone.",
+      "Worked through the full loop under contest time: data preparation, training and model evaluation.",
+      "Strengthened practical deep-learning skills in transfer learning and model evaluation.",
+    ],
+    skills: ["PyTorch", "EfficientNet", "Machine Learning", "Image Classification", "Python"],
+    signatories: [
+      NOORI,
+      MOJUMDAR,
+      { name: "Mr. Md. Sadekur Rahman", role: "Assistant Professor, Dept. of CSE, DIU · Judging Director, Datathon" },
+    ],
+  },
+  {
+    slug: "unlock-the-algorithm-summer-2025",
+    title: "Unlock the Algorithm — Summer 2025",
+    event: "Unlock the Algorithm Programming Contest, Summer 2025",
+    certificate: "Certificate of Appreciation",
+    recognition: "2025 Participation Award",
+    result: "Finalist",
+    statement: "Has successfully participated in Unlock the Algorithm Programming Contest, Summer 2025.",
+    issuer: "DIU CPC · Department of CSE, Daffodil International University",
+    organizers: DIU_ORGANIZERS,
+    date: "Summer 2025",
+    dateISO: "2025-06",
+    kind: "Programming contest",
+    summary: "An algorithmic problem-solving contest by DIU CPC. I qualified for the final round as a finalist.",
+    details: [
+      "Competed in an algorithmic programming contest organized by DIU CPC under the Department of CSE.",
+      "Qualified for the final round as a finalist.",
+      "Sharpened algorithms, data structures and solving problems under time pressure.",
+    ],
+    skills: ["Algorithms", "Data Structures", "Competitive Programming", "Problem Solving"],
+    signatories: [NOORI, MOJUMDAR, HASAN],
+  },
+  {
+    slug: "take-off-fall-2024",
+    title: "Take-Off Programming Contest — Fall 2024",
+    event: "Take-Off Programming Contest Fall 2024",
+    certificate: "Certificate of Appreciation",
+    recognition: "2024 Participation Award",
+    result: "Finalist · among the highest solvers in the preliminary round",
+    statement: "Has successfully participated in the Take-Off Programming Contest Fall 2024.",
+    issuer: "DIU CPC · Department of CSE, Daffodil International University",
+    organizers: DIU_ORGANIZERS,
+    date: "Fall 2024",
+    dateISO: "2024-10",
+    kind: "Programming contest",
+    summary:
+      "An algorithmic problem-solving contest by DIU CPC. I was among the highest solvers in the preliminary round and advanced to the finals.",
+    details: [
+      "Competed in an algorithmic programming contest organized by DIU CPC under the Department of CSE.",
+      "Ranked among the highest solvers in the preliminary round and advanced to the final round.",
+      "Strengthened data structures, algorithms and solving problems under time pressure.",
+    ],
+    skills: ["Algorithms", "Data Structures", "Competitive Programming", "Problem Solving"],
+    signatories: [
+      { name: "Prof. Dr. Syed Akhter Hossain", role: "Dean, FSIT · Professor, Dept. of CSE, DIU" },
+      NOORI,
+      { name: "Mohammad Jehangir Alam", role: "Assistant Professor, Dept. of CSE, DIU · Convenor, DIU CPC" },
+      HASAN,
+    ],
+  },
+];
+
+export const certificationsSection = {
+  heading: "Certified, on the record.",
+  intro:
+    "Contests and competitions I've taken part in, each backed by the original certificate. Open one for the full details and a link you can share.",
+  privacyNote: "Student ID blurred for privacy.",
+};
 
 /* ── Engineering approach ──────────────────────────────────────────────── */
 

@@ -1103,3 +1103,54 @@ a:focus-visible .brand-ring {
     animation: none !important;
   }
 }
+
+/* ── Certifications ─────────────────────────────────────────────────────── */
+/* full-bleed horizontal rail whose first slide lines up with the container */
+.cert-track {
+  --cert-edge: max(calc(var(--gutter) + var(--rail)), calc((100% - 88rem) / 2 + var(--gutter) + var(--rail)));
+  padding-inline: var(--cert-edge) calc(var(--gutter) - 1px);
+  scroll-padding-inline: var(--cert-edge);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.cert-track::-webkit-scrollbar {
+  display: none;
+}
+.cert-track::after {
+  /* end spacer: inline-end padding is dropped by some engines in flex scrollers */
+  content: "";
+  flex: 0 0 1px;
+}
+.cert-track[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.cert-track[data-dragging] a {
+  pointer-events: none;
+}
+.cert-slide {
+  flex: 0 0 min(86vw, 34rem);
+  scroll-snap-align: start;
+}
+.cert-stage {
+  background:
+    radial-gradient(70% 90% at 50% 0%, var(--accent-soft), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 3%, transparent), transparent);
+}
+.cert-sheet {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.5) inset,
+    0 2px 4px rgb(0 0 0 / 0.18),
+    0 18px 40px -12px rgb(0 0 0 / 0.55);
+}
+.cert-sheen {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.38) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .cert-sheen {
+    transform: translateX(120%);
+    transition: transform 1.1s var(--ease-out);
+  }
+}

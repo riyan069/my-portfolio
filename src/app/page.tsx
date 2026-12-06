@@ -16,6 +16,7 @@ import { Journey } from "@/components/sections/Journey";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { Resume } from "@/components/sections/Resume";
+import { Certifications } from "@/components/sections/Certifications";
 
 export default function Home() {
   const media = getProjectMedia();
@@ -32,6 +33,7 @@ export default function Home() {
         <Skills />
         <Projects />
         <Journey />
+        <Certifications />
         <Approach />
         <Resume />
         <Contact />
