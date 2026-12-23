@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 type Command = {
   id: string;
-  group: "Navigate" | "Work" | "Certifications" | "Actions" | "Links";
+  group: "Navigate" | "Work" | "Case studies" | "Certifications" | "Actions" | "Links";
   method: "GET" | "POST" | "OPEN";
   label: string;
   path: string;
@@ -45,8 +45,16 @@ export default function CommandPalette() {
         group: "Work" as const,
         method: "GET" as const,
         label: p.name,
-        path: `/work/${p.slug}`,
+        path: "quick look",
         run: () => openProject(p.slug),
+      })),
+      ...projects.map((p) => ({
+        id: `case-${p.slug}`,
+        group: "Case studies" as const,
+        method: "GET" as const,
+        label: `${p.name} — full case study`,
+        path: `/work/${p.slug}`,
+        run: () => router.push(`/work/${p.slug}`),
       })),
       {
         id: "cert-all",
@@ -108,6 +116,22 @@ export default function CommandPalette() {
         label: "DIU Notes (live)",
         path: proof.host,
         run: () => window.open(proof.url, "_blank", "noopener"),
+      },
+      {
+        id: "fixscope",
+        group: "Links",
+        method: "OPEN",
+        label: "FixScope (live demo)",
+        path: "fixscope.pages.dev",
+        run: () => window.open("https://fixscope.pages.dev", "_blank", "noopener"),
+      },
+      {
+        id: "folio",
+        group: "Links",
+        method: "OPEN",
+        label: "Folio (live)",
+        path: "folio.gmriyan.me",
+        run: () => window.open("https://folio.gmriyan.me", "_blank", "noopener"),
       },
       {
         id: "github",
