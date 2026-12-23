@@ -23,6 +23,7 @@ export function ProjectCover({ slug, name, className }: Props) {
         {slug === "folio" && <FolioArt />}
         {slug === "crm-mcp-server" && <ToolsArt />}
         {slug === "mini-shop" && <ServicesArt />}
+        {slug === "trend-engine" && <EngineArt />}
         {slug === "proyojon" && <ShopArt />}
         {slug === "distributed-computing" && <DistributedArt />}
       </svg>
@@ -315,6 +316,43 @@ function ServicesArt() {
       </text>
       <circle r="5" cx="220" cy="288" className="cv-acc cv-packet-a" />
       <circle r="5" cx="420" cy="112" className="cv-packet-b" fill="none" stroke="var(--accent)" strokeWidth="2" />
+    </g>
+  );
+}
+
+/** Rising trend bars feeding a vertical video with a timeline. */
+function EngineArt() {
+  const bars = [46, 70, 58, 96, 124, 108, 168];
+  return (
+    <g fontFamily="var(--font-mono)" fontSize="12">
+      <line x1="80" y1="308" x2="350" y2="308" className="cv-line" />
+      {bars.map((h, i) => {
+        const top = i === bars.length - 1;
+        return (
+          <rect
+            key={i}
+            x={88 + i * 37}
+            y={308 - h}
+            width="24"
+            height={h}
+            rx="5"
+            className={top ? "cv-acc cv-rise" : "cv-muted cv-rise"}
+            opacity={top ? 1 : 0.35}
+            style={{ animationDelay: `${i * 110}ms` }}
+          />
+        );
+      })}
+      <text x="88" y="92" className="cv-muted-fill">
+        rising now
+      </text>
+      <path d="M366 214 H420" className="cv-acc-s" strokeDasharray="4 5" />
+      <rect x="430" y="66" width="140" height="248" rx="18" className="cv-fill cv-line" />
+      <rect x="442" y="78" width="116" height="180" rx="10" className="cv-acc-soft" />
+      <path d="M490 150 l28 18 l-28 18 z" className="cv-acc" />
+      <rect x="456" y="222" width="88" height="8" rx="4" className="cv-text" />
+      <rect x="466" y="238" width="68" height="8" rx="4" className="cv-muted" />
+      <rect x="444" y="284" width="112" height="4" rx="2" className="cv-muted" opacity="0.4" />
+      <rect x="444" y="284" width="68" height="4" rx="2" className="cv-acc" />
     </g>
   );
 }
