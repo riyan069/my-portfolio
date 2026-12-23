@@ -1195,3 +1195,29 @@ a:focus-visible .brand-ring {
     transform: scale(0.96);
   }
 }
+
+/* ── API console ─────────────────────────────────────────────────────── */
+.console-beam {
+  animation: console-beam 0.9s var(--ease-in-out) infinite;
+}
+@keyframes console-beam {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.console-body {
+  animation: console-body 0.55s var(--ease-out);
+}
+@keyframes console-body {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
