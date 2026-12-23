@@ -74,7 +74,7 @@ export function ProjectCard({ project, index, onOpen, variant = "compact", playi
             <p className="font-mono text-[0.7rem] text-subtle">
               <span className="text-accent">{String(index + 1).padStart(2, "0")}</span> · {project.role}
             </p>
-            <span className="flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[0.65rem] text-muted">
+            <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-line px-2.5 py-1 whitespace-nowrap font-mono text-[0.65rem] text-muted">
               <span
                 aria-hidden="true"
                 className={cn("size-1.5 rounded-full", project.status === "live" ? "bg-ok" : "bg-subtle")}
