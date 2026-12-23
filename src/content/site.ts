@@ -243,7 +243,7 @@ export const about = {
   paragraphs: [
     "I'm a Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development.",
     "I founded DIU Notes, which has reached more than 6,400 students. I designed it, I ship its releases, and I keep its server running.",
-    "Since then I've built FixScope, a multi-tenant platform for repair businesses, and Folio, a portfolio builder for students. Lately I've been working on MCP servers: giving AI assistants real tools, with real permission checks.",
+    "Since then I've built Folio, a portfolio builder for students that is also live. Lately I've been working on MCP servers: giving AI assistants real tools, with authentication and strict validation.",
   ],
   facts: [
     { key: "location", value: "Dhaka, Bangladesh" },
