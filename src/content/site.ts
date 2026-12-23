@@ -887,8 +887,10 @@ export const sectionCopy = {
   },
   projects: {
     heading: "Selected work, from shipped to explored.",
-    intro: "Each one opens into a short case study: the problem, the approach, my role and what I built.",
-    open: "Read case study",
+    intro: "Live products first, then open source and experiments. Open one for a quick look, or read the full case study.",
+    open: "Quick look",
+    all: "All work",
+    full: "Read the full case study",
   },
   journey: {
     heading: "Where I've been learning and building.",
