@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { AnimatePresence, m, useDragControls } from "motion/react";
-import { projects } from "@/content/site";
+import Link from "next/link";
+import { projects, sectionCopy } from "@/content/site";
+import { workPath } from "@/lib/work-path";
 import { useUI } from "@/components/providers/UIState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { useMedia } from "@/lib/use-media";
@@ -169,6 +171,20 @@ export default function ProjectDetail() {
                     ))}
                   </dl>
                 )}
+
+                <Link
+                  href={workPath(project.slug)}
+                  onClick={() => openProject(null)}
+                  className="group/full mt-8 flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line-strong px-5 font-medium text-fg transition-colors hover:border-accent"
+                >
+                  {sectionCopy.projects.full}
+                  <span
+                    aria-hidden="true"
+                    className="text-accent transition-transform duration-500 group-hover/full:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
 
                 <Block title="Problem">
                   <p>{project.problem}</p>

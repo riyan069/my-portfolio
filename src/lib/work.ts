@@ -1,9 +1,7 @@
 import { projects, type Project } from "@/content/site";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 
-export function workPath(slug: string) {
-  return `/work/${slug}`;
-}
+export { workPath } from "@/lib/work-path";
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
