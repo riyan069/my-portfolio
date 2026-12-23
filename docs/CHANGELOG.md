@@ -31,6 +31,10 @@ The CV (`public/cv.pdf`) was regenerated with the same facts and is still two pa
 - **Windows:** `npm run build`, `npm run dev` and `npm run portrait` failed because of a file-path bug in two scripts.
 - **Status badge:** a Cloudflare bot check no longer shows as "HTTP 403".
 
-### Checked
+### Released
+
+Merged into `main` as `187c12e` on 2026-12-23 and deployed to https://gmriyan.me by Cloudflare Workers Builds. The API routes, work filters, console, case-study navigation, social image, CV file and 1024px navigation were checked again on the live site.
+
+### Checked before release
 
 ESLint (no errors), TypeScript, production build, all API routes including error cases, and a browser run at 1440, 1024 and 390px in dark and light themes. Lighthouse was not re-run.
