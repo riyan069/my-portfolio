@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { person, sectionCopy, proof } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { SystemStatus } from "./SystemStatus";
@@ -49,9 +50,9 @@ export function Footer() {
           >
             folio.gmriyan.me ↗
           </a>
-          <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/work">
+          <Link className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/work">
             All work
-          </a>
+          </Link>
           <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/cv">
             CV
           </a>
