@@ -792,7 +792,7 @@ export const principles: Principle[] = [
     id: "testing",
     title: "Tested, not hoped",
     signature: "mvn verify  →  unit · integration · API · regression",
-    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping. FixScope runs more than 800 of them, including against a real PostgreSQL database, on GitHub Actions.",
+    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping, automated with GitHub Actions.",
     tags: ["JUnit 5", "Mockito", "GitHub Actions"],
   },
   {
