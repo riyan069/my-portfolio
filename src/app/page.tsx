@@ -12,6 +12,7 @@ import { About } from "@/components/sections/About";
 import { Proof } from "@/components/sections/Proof";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
+import { Api } from "@/components/sections/Api";
 import { Journey } from "@/components/sections/Journey";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
@@ -32,6 +33,7 @@ export default function Home() {
         <Proof />
         <Skills />
         <Projects />
+        <Api />
         <Journey />
         <Certifications />
         <Approach />

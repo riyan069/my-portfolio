@@ -210,6 +210,7 @@ export const sections = [
   { id: "proof", label: "In production", path: "/proof" },
   { id: "skills", label: "Stack", path: "/stack" },
   { id: "projects", label: "Work", path: "/work" },
+  { id: "api", label: "API", path: "/api" },
   { id: "journey", label: "Journey", path: "/journey" },
   { id: "certifications", label: "Certifications", path: "/certifications" },
   { id: "approach", label: "Approach", path: "/approach" },
@@ -899,6 +900,10 @@ export const sectionCopy = {
     open: "Quick look",
     all: "All work",
     full: "Read the full case study",
+  },
+  api: {
+    heading: "This portfolio really answers.",
+    intro: "I build APIs, so my portfolio has one. These are live requests to this site. Pick one, or type your own path.",
   },
   journey: {
     heading: "Where I've been learning and building.",
