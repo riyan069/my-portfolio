@@ -6,7 +6,7 @@ Personal portfolio of G.M. Shahariyar Riyan, a Java backend and full-stack engin
 
 - **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS v4 · Motion (LazyMotion) · GSAP ScrollTrigger · Lenis · d3-force · raw WebGL2
 - **Fonts:** Instrument Serif (display) · Geist (body) · Geist Mono (technical labels)
-- **Lighthouse (mobile, production build behind an HTTP/2 proxy, like Vercel):** Performance 94–95 · Accessibility 100 · Best Practices 100 · SEO 100
+- **Lighthouse (mobile, measured before the December 2026 update):** Performance 94–95 · Accessibility 100 · Best Practices 100 · SEO 100
 
 Signature pieces:
 
@@ -284,7 +284,9 @@ The badge only says what the check proved:
 - "unreachable" or "status unavailable" otherwise
 - "checking…" until the check has run
 
-## Deploying to Vercel
+## Deploying
+
+The live site, https://gmriyan.me, runs on Cloudflare Workers through OpenNext. That deployment is set up outside this repository. The steps below are for Vercel, which also works.
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import the repo. The framework is detected automatically.
