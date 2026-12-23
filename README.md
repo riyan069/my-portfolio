@@ -17,6 +17,8 @@ Signature pieces:
 
 ---
 
+What changed and why: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+
 ## Quick start
 
 ```bash
