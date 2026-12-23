@@ -237,8 +237,8 @@ export const about = {
   heading: "I like systems that hold up when real people use them.",
   paragraphs: [
     "I'm a Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development.",
-    "I build database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL — REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment.",
-    "I founded DIU Notes, a live university resource platform I built, deploy and operate myself.",
+    "I founded DIU Notes, which has reached more than 6,400 students. I designed it, I ship its releases, and I keep its server running.",
+    "Since then I've built FixScope, a multi-tenant platform for repair businesses, and Folio, a portfolio builder for students. Lately I've been working on MCP servers: giving AI assistants real tools, with real permission checks.",
   ],
   facts: [
     { key: "location", value: "Dhaka, Bangladesh" },
@@ -246,7 +246,8 @@ export const about = {
     { key: "now", value: "Software Engineer Intern at CSE-Tech, since Aug 2026" },
     { key: "languages", value: "Bangla, English" },
     { key: "founder", value: "DIU Notes (diunotes.com)" },
-    { key: "focus", value: "Java backend · full-stack" },
+    { key: "focus", value: "Java backend · full-stack · MCP" },
+    { key: "open_to", value: "Full-time, internships, freelance" },
   ] satisfies QuickFact[],
 };
 
