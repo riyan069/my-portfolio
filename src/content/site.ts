@@ -430,7 +430,12 @@ export const projects: Project[] = [
       "Deployed and maintained on an Ubuntu VPS (systemd, MySQL, Cloudflare, DNS, HTTPS) with API testing and production debugging",
     ],
     links: [{ label: "Visit diunotes.com", href: "https://diunotes.com" }],
-    metrics: [], // PLACEHOLDER — e.g. registered users, notes uploaded (real numbers only)
+    // read from the counters on diunotes.com on 2026-12-23
+    metrics: [
+      { label: "students reached", value: "6,400+" },
+      { label: "notes available", value: "119" },
+      { label: "paid promotion", value: "0" },
+    ],
   },
   {
     slug: "diu-folio",
