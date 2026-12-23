@@ -20,8 +20,9 @@
 import sharp from "sharp";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGINAL = path.join(ROOT, "assets/photo/riyan-original.jpg");
 const MATTE = path.join(ROOT, "assets/photo/riyan-matte.png");
 const OUT_TS = path.join(ROOT, "src/content/portrait.ts");

@@ -31,7 +31,17 @@ export type SkillGroup = {
   skills: string[];
 };
 
-export type ProjectStatus = "live" | "personal" | "desktop" | "prototype";
+export type ProjectStatus = "live" | "open-source" | "desktop" | "prototype";
+
+/** Filters above the work grid. A project can belong to several. */
+export type WorkArea = "production" | "backend" | "ai" | "systems";
+
+export const workAreas: { id: WorkArea; label: string }[] = [
+  { id: "production", label: "Live products" },
+  { id: "backend", label: "Backend" },
+  { id: "ai", label: "AI & automation" },
+  { id: "systems", label: "Distributed & desktop" },
+];
 
 export type Project = {
   slug: string;
@@ -42,6 +52,9 @@ export type Project = {
   role: string;
   status: ProjectStatus;
   statusLabel: string;
+  areas: WorkArea[];
+  /** Include in the printable CV (the CV stays at two pages). */
+  onCv?: boolean;
   stack: string[];
   problem: string;
   approach: string;
@@ -122,7 +135,7 @@ export const person = {
   /** Your CV lives at /public/cv.pdf. */
   resume: "/cv.pdf",
   valueProp:
-    "I design, build and operate full-stack products — from the security filter chain to the server they run on.",
+    "I design, build and run full-stack products, from the security filter chain to the server underneath, and connect them safely to AI.",
   social: {
     linkedin: "https://www.linkedin.com/in/shahariyar-riyan-3891bb452",
     github: "https://github.com/riyan069",
@@ -143,7 +156,7 @@ export const siteUrl = (
 export const seo = {
   title: `${person.name} — Software Engineer, Java Backend & Full-Stack`,
   description:
-    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MySQL. Founder of DIU Notes, a live university resource platform.",
+    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MCP integrations. Founder of DIU Notes and creator of FixScope and Folio.",
   keywords: [
     "G.M. Shahariyar Riyan",
     "Software Engineer",
@@ -154,15 +167,19 @@ export const seo = {
     "Dhaka",
     "Daffodil International University",
     "DIU Notes",
+    "FixScope",
+    "Folio",
+    "Model Context Protocol",
+    "MCP server",
   ],
 };
 
 /**
- * Availability. PLACEHOLDER — set `open: true` only once you confirm you are
- * actively open to opportunities; it then shows on the hero card and contact.
+ * Availability, matching the public GitHub profile. It shows on the hero card
+ * and in Contact. Set `open: false` when you stop looking.
  */
 export const availability = {
-  open: false,
+  open: true,
   label: "Open to opportunities",
 };
 
@@ -173,7 +190,7 @@ export const profileCard = {
   type: "profile",
   /** Factual, non-redundant caption (the current role lives in About + Journey). */
   caption: "Dhaka, BD · DIU CSE '28",
-  tags: ["Java", "Spring Boot", "React", "MySQL"],
+  tags: ["Java", "Spring Boot", "React", "PostgreSQL", "MCP"],
   alt: "Portrait of G.M. Shahariyar Riyan",
 };
 
@@ -193,6 +210,7 @@ export const sections = [
   { id: "proof", label: "In production", path: "/proof" },
   { id: "skills", label: "Stack", path: "/stack" },
   { id: "projects", label: "Work", path: "/work" },
+  { id: "api", label: "API", path: "/api" },
   { id: "journey", label: "Journey", path: "/journey" },
   { id: "certifications", label: "Certifications", path: "/certifications" },
   { id: "approach", label: "Approach", path: "/approach" },
@@ -224,8 +242,8 @@ export const about = {
   heading: "I like systems that hold up when real people use them.",
   paragraphs: [
     "I'm a Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development.",
-    "I build database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL — REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment.",
-    "I founded DIU Notes, a live university resource platform I built, deploy and operate myself.",
+    "I founded DIU Notes, which has reached more than 6,400 students. I designed it, I ship its releases, and I keep its server running.",
+    "Since then I've built FixScope, a multi-tenant platform for repair businesses, and Folio, a portfolio builder for students. Lately I've been working on MCP servers: giving AI assistants real tools, with real permission checks.",
   ],
   facts: [
     { key: "location", value: "Dhaka, Bangladesh" },
@@ -233,9 +251,18 @@ export const about = {
     { key: "now", value: "Software Engineer Intern at CSE-Tech, since Aug 2026" },
     { key: "languages", value: "Bangla, English" },
     { key: "founder", value: "DIU Notes (diunotes.com)" },
-    { key: "focus", value: "Java backend · full-stack" },
+    { key: "focus", value: "Java backend · full-stack · MCP" },
+    { key: "open_to", value: "Full-time, internships, freelance" },
   ] satisfies QuickFact[],
 };
+
+/** Headline figures. Real numbers only; each has a source. */
+export const impact: { value: string; label: string }[] = [
+  { value: "6,400+", label: "students reached by DIU Notes" }, // counter on diunotes.com, 2026-12-23
+  { value: "4", label: "products running in public today" }, // DIU Notes, FixScope, Folio, Trend Engine
+  { value: "800+", label: "automated tests in FixScope" }, // work log: 424 + 124 + 259
+  { value: "220+", label: "Codeforces solutions in my public repo" }, // riyan069/CF-Problems
+];
 
 /* ── Proof: DIU Notes in production ────────────────────────────────────── */
 
@@ -308,6 +335,8 @@ export const skillGroups: SkillGroup[] = [
       "JDBC",
       "Maven",
       "Lombok",
+      "Spring Cloud Gateway",
+      "RabbitMQ",
       "Laravel",
     ],
   },
@@ -373,7 +402,13 @@ export const skillGroups: SkillGroup[] = [
     id: "deploy",
     name: "Deployment",
     summary: "Shipping it, and keeping it up.",
-    skills: ["Ubuntu VPS", "systemd", "Cloudflare", "DNS", "HTTPS"],
+    skills: ["Ubuntu VPS", "systemd", "Docker", "Nginx", "Cloudflare", "DNS", "HTTPS"],
+  },
+  {
+    id: "ai",
+    name: "AI & Integrations",
+    summary: "Giving models tools, and limits.",
+    skills: ["Model Context Protocol", "Gemini API", "Pydantic", "PyTorch"],
   },
 ];
 
@@ -387,6 +422,8 @@ export const projects: Project[] = [
     role: "Founder & Developer",
     status: "live",
     statusLabel: "Live",
+    areas: ["production", "backend"],
+    onCv: true,
     frame: "browser",
     frameLabel: "diunotes.com",
     stack: [
@@ -415,50 +452,203 @@ export const projects: Project[] = [
       "Deployed and maintained on an Ubuntu VPS (systemd, MySQL, Cloudflare, DNS, HTTPS) with API testing and production debugging",
     ],
     links: [{ label: "Visit diunotes.com", href: "https://diunotes.com" }],
-    metrics: [], // PLACEHOLDER — e.g. registered users, notes uploaded (real numbers only)
+    // read from the counters on diunotes.com on 2026-12-23
+    metrics: [
+      { label: "students reached", value: "6,400+" },
+      { label: "notes available", value: "119" },
+      { label: "paid promotion", value: "0" },
+    ],
   },
   {
-    slug: "diu-folio",
-    name: "DIU Folio",
-    tagline: "Student portfolio management platform.",
-    role: "Personal project",
-    status: "personal",
-    statusLabel: "Personal",
+    slug: "fixscope",
+    name: "FixScope",
+    tagline: "Multi-tenant workspace for device-repair businesses.",
+    role: "Creator & Developer",
+    status: "live",
+    statusLabel: "Live demo",
+    areas: ["production", "backend", "ai"],
+    onCv: true,
     frame: "browser",
-    frameLabel: "DIU Folio",
+    frameLabel: "fixscope.pages.dev",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "Flyway Migrations",
+      "React",
+      "Vite",
+      "Model Context Protocol",
+      "Gemini API",
+      "Docker",
+      "GitHub Actions",
+      "Cloudflare",
+    ],
+    problem:
+      "A repair shop juggles customers, devices, technicians, parts and payments, often on paper. Records get lost between the counter and the workbench, and the customer never knows what is happening.",
+    approach:
+      "One repair record that travels from intake to handover, inside a multi-tenant system design: organizations own shops, shops own staff, and every query is scoped to its tenant. Spring Boot and PostgreSQL enforce the rules; React gives each role its own workspace.",
+    highlights: [
+      "Full repair workflow: intake, diagnosis, customer approval, parts and stock, quality check, invoice, payment and handover",
+      "Custom roles with granular permissions and multi-tenant isolation, checked on the server for every request",
+      "JWT access tokens with rotating refresh families, CSRF protection and privileged audit logging",
+      "An in-app assistant built on MCP tools: it sees only what the signed-in user may do, and every change needs a confirm click",
+      "Fully bilingual interface in Bangla and English, down to digits and device names",
+      "Unit testing plus integration testing on a real PostgreSQL database, run by GitHub Actions on every push",
+      "Versioned Docker images with scripted deploy and rollback",
+    ],
+    links: [{ label: "Open the live demo", href: "https://fixscope.pages.dev" }],
+    // test counts from the repo's work log (424 frontend, 124 unit, 259 PostgreSQL integration)
+    metrics: [
+      { label: "automated tests", value: "800+" },
+      { label: "roles, each with its own workspace", value: "6" },
+      { label: "languages", value: "2" },
+    ],
+  },
+  {
+    slug: "folio",
+    name: "Folio",
+    tagline: "One shareable link for a student's best work, live and free.",
+    role: "Creator & Developer",
+    status: "live",
+    statusLabel: "Live",
+    areas: ["production", "backend"],
+    onCv: true,
+    frame: "browser",
+    frameLabel: "folio.gmriyan.me",
     stack: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "MySQL", "React", "JWT", "Maven"],
     problem:
-      "Students need a simple way to showcase their academic projects, skills, achievements and profiles in one place.",
+      "A student's projects, skills and campus work rarely fit on a CV, and a page anyone can generate proves nothing. Students needed one link that shows the work and gives readers a reason to trust it.",
     approach:
-      "A Spring Boot backend with JWT authentication, BCrypt password hashing and endpoint-level authorization, plus React interfaces for managing and presenting portfolio content.",
+      "A Spring Boot backend with JWT authentication, BCrypt password hashing and endpoint-level authorization, plus a React client where students build, theme and publish a portfolio. Trust is part of the product: verified email badges and endorsements from other verified students.",
     highlights: [
-      "Platform for students to showcase academic projects, skills, achievements and profiles",
+      "Portfolios stay private until published, and the owner chooses every detail that is public",
+      "22 switchable looks in eight colours, previewed live on a real portfolio before choosing",
+      "Verified-student badge, granted only after the owner proves they hold the email address",
+      "Skill endorsements from verified accounts only: once per person per skill, never for yourself",
+      "Privacy-friendly view statistics with no cookies and no visitor identification",
       "REST APIs with JWT authentication, BCrypt hashing and endpoint-level authorization",
       "Image upload and retrieval with multipart handling and UUID-based filenames",
-      "React interfaces for profile and portfolio management",
     ],
-    links: [],
-    metrics: [],
+    links: [{ label: "Visit Folio", href: "https://folio.gmriyan.me" }],
+    metrics: [
+      { label: "portfolio looks", value: "22" },
+      { label: "colour themes", value: "8" },
+      { label: "cookies used for stats", value: "0" },
+    ],
+  },
+  {
+    slug: "crm-mcp-server",
+    name: "CRM MCP Server",
+    shortName: "CRM MCP",
+    tagline: "Lets an AI assistant run a small CRM through typed, safe tools.",
+    role: "Open source",
+    status: "open-source",
+    statusLabel: "Open source",
+    areas: ["backend", "ai"],
+    onCv: true,
+    frame: "terminal",
+    frameLabel: "claude mcp add crm --transport http",
+    stack: ["Python", "Model Context Protocol", "Pydantic", "SQLite", "pytest", "Docker", "Render"],
+    problem:
+      "AI assistants are only useful to a business when they can reach its data, and only safe when that reach is narrow, validated and authenticated.",
+    approach:
+      "A compact Model Context Protocol server that exposes contacts, deals, notes and tasks as typed tools. It runs locally over stdio or remotely over Streamable HTTP, and refuses to start over HTTP without a token.",
+    highlights: [
+      "Eight tools, one resource and one prompt covering contacts, deals, notes and follow-ups",
+      "Strict Pydantic validation, parameterized SQL, capped results and clear error messages",
+      "Bearer-token authentication on the HTTP transport, with an open health check",
+      "Tests for the database, the tools and HTTP authentication",
+      "Non-root Docker image with a health check, and a one-click Render blueprint",
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/riyan069/crm-mcp-server" }],
+    metrics: [
+      { label: "typed tools", value: "8" },
+      { label: "transports: stdio and HTTP", value: "2" },
+    ],
+  },
+  {
+    slug: "mini-shop",
+    name: "Mini Shop Microservices",
+    shortName: "Mini Shop",
+    tagline: "Event-driven ordering across four Spring Boot services.",
+    role: "Open source",
+    status: "open-source",
+    statusLabel: "Open source",
+    areas: ["backend", "systems"],
+    onCv: true,
+    frame: "terminal",
+    frameLabel: "docker compose up",
+    stack: ["Java", "Spring Boot", "Spring Cloud Gateway", "RabbitMQ", "PostgreSQL", "Nginx", "Docker"],
+    problem:
+      "Placing an order touches products, payments and notifications. Chain them together synchronously and one slow service takes down the checkout.",
+    approach:
+      "Four small services behind Nginx and an API gateway. The order service checks the product over REST, then publishes an event; payment and notification react through RabbitMQ in their own time.",
+    highlights: [
+      "Product, order, payment and notification services behind Spring Cloud Gateway and Nginx",
+      "Event flow on a RabbitMQ topic exchange: order.created, then payment.completed",
+      "A database per service, so no service reads another's tables",
+      "Clear failures: an unknown product returns 404, an unreachable product service returns 503",
+      "One docker compose file starts everything in health-checked order",
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/riyan069/mini-shop_with_microservices" }],
+    metrics: [
+      { label: "independent services", value: "4" },
+      { label: "command to start it all", value: "1" },
+    ],
+  },
+  {
+    slug: "trend-engine",
+    name: "Trend Engine",
+    tagline: "An autonomous pipeline that researches, makes and publishes Bangla videos.",
+    role: "Open source",
+    status: "live",
+    statusLabel: "Running",
+    areas: ["ai", "production"],
+    frame: "terminal",
+    frameLabel: "engine/main.py — cycle",
+    stack: ["Python", "Gemini API", "GitHub Actions", "FFmpeg", "YouTube Data API", "Cloudflare Workers AI"],
+    problem:
+      "Running a video channel means finding a topic, checking facts, writing, narrating, editing and publishing, every day. I wanted to see how much of that one free cloud pipeline could do.",
+    approach:
+      "A Python engine on GitHub Actions runs in cycles: it ranks trends, writes a script from recent news, narrates and renders the video, publishes it, then learns from how it performed. A web dashboard controls it.",
+    highlights: [
+      "Ranks topics from Google Trends, YouTube trending and real search suggestions",
+      "Writes and narrates original Bangla scripts, with fallbacks when a provider fails",
+      "Renders captions, fact cards and thumbnails with FFmpeg",
+      "Schedules around API quotas and checks each video before upload",
+      "Feeds views, watch time and comments back into the next choice of topic",
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/riyan069/trend-engine" }],
+    metrics: [
+      { label: "monthly infrastructure cost", value: "$0" },
+      { label: "servers to maintain", value: "0" },
+    ],
   },
   {
     slug: "proyojon",
     name: "Proyojon",
-    tagline: "Super shop management system for the desktop.",
-    role: "Desktop application",
+    tagline: "Desktop retail suite: storefront and admin console.",
+    role: "Team lead · backend owner",
     status: "desktop",
     statusLabel: "Desktop",
+    areas: ["systems"],
+    onCv: true,
     frame: "window",
     frameLabel: "Proyojon - Super Shop",
-    stack: ["Java", "Java Swing", "MySQL", "JDBC"],
+    stack: ["Java", "Java Swing", "FlatLaf", "H2", "JDBC", "Maven"],
     problem:
       "A super shop needs separate, reliable workflows for customers and administrators — from signing in to managing products and checking out.",
     approach:
-      "A Java Swing desktop app built on OOP principles, with JDBC and the DAO pattern for data access and Swing CardLayout for screen flow.",
+      "It began as a five-person Software Engineering course project that I led, owning the backend. Version 2 is a ground-up rebuild: layered OOP code where views never touch JDBC, one repository class that owns every query, and an embedded H2 database that sets itself up on first launch.",
     highlights: [
-      "Separate customer and administrator workflows",
-      "Authentication, product management, cart and admin functions",
-      "OOP design with JDBC and the DAO pattern",
-      "Multi-screen navigation with Swing CardLayout",
+      "Atomic checkout: stock is decremented, the order written and the cart emptied in one transaction, or everything rolls back",
+      "Salted PBKDF2-HMAC-SHA256 password hashing, role-based access and fully parameterized SQL",
+      "Analytics dashboard with animated counters and charts, hand-drawn in Java2D with no chart library",
+      "Storefront with live search, category filters, a slide-in cart, coupons and order tracking",
+      "Admin console for products, orders and customers, with validation and CSV export",
+      "A small animation engine and a runtime dark / light theme switch",
     ],
     links: [
       {
@@ -466,7 +656,10 @@ export const projects: Project[] = [
         href: "https://github.com/riyan069/Project--SuperShop-Management",
       },
     ],
-    metrics: [],
+    metrics: [
+      { label: "person team, led by me", value: "5" },
+      { label: "installs needed for the database", value: "0" },
+    ],
   },
   {
     slug: "distributed-computing",
@@ -476,6 +669,7 @@ export const projects: Project[] = [
     role: "Prototype",
     status: "prototype",
     statusLabel: "Prototype",
+    areas: ["systems"],
     frame: "terminal",
     frameLabel: "master@node-1: ~/compute",
     stack: ["Python", "TCP Sockets", "Dask", "Virtualized environments"],
@@ -645,7 +839,7 @@ export const principles: Principle[] = [
     id: "testing",
     title: "Tested, not hoped",
     signature: "mvn verify  →  unit · integration · API · regression",
-    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping — automated with GitHub Actions.",
+    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping. FixScope runs more than 800 of them, including against a real PostgreSQL database, on GitHub Actions.",
     tags: ["JUnit 5", "Mockito", "GitHub Actions"],
   },
   {
@@ -687,7 +881,7 @@ export const contact = {
   body: "Have a role, a project or a question? The fastest way to reach me is email — I read everything.",
   /** Shown instead of `body` when availability.open is true. */
   bodyOpen:
-    "I'm open to software engineering roles, internships and interesting collaborations. The fastest way to reach me is email — I read everything.",
+    "I'm open to full-time roles and internships in backend or full-stack engineering, and I take on freelance work: web platforms, REST APIs and MCP integrations. Email is the fastest way to reach me.",
   formIntro: "Or send a message from here.",
 };
 
@@ -702,8 +896,16 @@ export const sectionCopy = {
   },
   projects: {
     heading: "Selected work, from shipped to explored.",
-    intro: "Each one opens into a short case study: the problem, the approach, my role and what I built.",
-    open: "Read case study",
+    intro:
+      "Live products first, then open source and experiments. Open one for a quick look, or read the full case study.",
+    open: "Quick look",
+    all: "All work",
+    full: "Read the full case study",
+  },
+  api: {
+    heading: "This portfolio really answers.",
+    intro:
+      "I build APIs, so my portfolio has one. These are live requests to this site. Pick one, or type your own path.",
   },
   journey: {
     heading: "Where I've been learning and building.",
@@ -713,7 +915,7 @@ export const sectionCopy = {
     intro: "The habits behind the work — the parts that don't show up in a screenshot.",
   },
   footer: {
-    note: "Designed and built by me. Next.js, TypeScript, GSAP — deployed on Vercel.",
+    note: "Designed and built by me. Next.js, TypeScript and GSAP, running on Cloudflare Workers.",
   },
 } as const;
 
@@ -721,7 +923,7 @@ export const sectionCopy = {
 
 export const resume = {
   summary:
-    "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment. Founder of DIU Notes, a live university resource platform.",
+    "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, automated testing, Linux deployment and MCP integrations for AI assistants. Founder of DIU Notes, a live platform that has reached more than 6,400 students.",
   additional: [
     {
       label: "Problem solving",

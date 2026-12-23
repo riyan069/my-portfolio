@@ -51,7 +51,8 @@ export function Nav() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {sections.slice(1).map((s) => (
-            <li key={s.id}>
+            // on small laptops two links step aside; both stay in the palette and on the page
+            <li key={s.id} className={s.id === "approach" || s.id === "cv" ? "hidden xl:block" : undefined}>
               <a
                 href={`#${s.id}`}
                 onClick={(e) => {
@@ -60,7 +61,7 @@ export function Nav() {
                 }}
                 aria-current={active === s.id ? "location" : undefined}
                 className={cn(
-                  "relative flex h-9 items-center rounded-full px-3 text-[0.8125rem] transition-colors",
+                  "relative flex h-9 items-center rounded-full px-2.5 text-[0.8125rem] whitespace-nowrap transition-colors xl:px-3",
                   active === s.id ? "text-fg" : "text-subtle hover:text-fg",
                 )}
               >
@@ -84,7 +85,7 @@ export function Nav() {
             aria-label="Open command palette"
             aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
           >
-            <span>{isMac ? "⌘" : "Ctrl"} K</span>
+            <span className="whitespace-nowrap">{isMac ? "⌘" : "Ctrl"} K</span>
           </button>
           <CalmToggle />
           <ThemeToggle />

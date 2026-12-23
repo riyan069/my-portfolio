@@ -6,7 +6,7 @@ Personal portfolio of G.M. Shahariyar Riyan, a Java backend and full-stack engin
 
 - **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS v4 · Motion (LazyMotion) · GSAP ScrollTrigger · Lenis · d3-force · raw WebGL2
 - **Fonts:** Instrument Serif (display) · Geist (body) · Geist Mono (technical labels)
-- **Lighthouse (mobile, production build behind an HTTP/2 proxy, like Vercel):** Performance 94–95 · Accessibility 100 · Best Practices 100 · SEO 100
+- **Lighthouse (mobile, measured before the December 2026 update):** Performance 94–95 · Accessibility 100 · Best Practices 100 · SEO 100
 
 Signature pieces:
 
@@ -16,6 +16,8 @@ Signature pieces:
 - a generative "atmosphere" background per section
 
 ---
+
+What changed and why: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ## Quick start
 
@@ -45,7 +47,7 @@ npm run dev                  # http://localhost:3000
 | You want to change…                                | Edit in `site.ts`                            |
 | -------------------------------------------------- | -------------------------------------------- |
 | Name, title, value proposition, email, socials     | `person`                                     |
-| "Open to opportunities" (hero card + contact copy) | `availability.open` (off until you confirm)  |
+| "Open to opportunities" (hero card + contact copy) | `availability.open` (on; set `false` to hide) |
 | Hero portrait card text                            | `profileCard`                                |
 | Hero "request" band copy                           | `heroBand`                                   |
 | SEO title / description / keywords                 | `seo`                                        |
@@ -54,6 +56,8 @@ npm run dev                  # http://localhost:3000
 | DIU Notes "in production" section                  | `proof`                                      |
 | Skill layers                                       | `skillGroups`                                |
 | Projects (order = display order)                   | `projects`                                   |
+| Work filters                                       | `workAreas`, and `areas` on each project     |
+| Headline figures under About                       | `impact` (real numbers only)                 |
 | Experience and education timeline                  | `timeline`                                   |
 | Engineering-approach cards                         | `principles`                                 |
 | Section headings                                   | `sectionCopy`                                |
@@ -96,9 +100,18 @@ Originals stay untouched in `assets/photo/`, so the pipeline can always be re-ru
 
    Every logo uses the **full, uncropped photo**.
 
+### Case studies
+
+Every project has a full page at `/work/<slug>`, and `/work` lists them all. The page combines two sources:
+
+- `projects` in `site.ts`: tagline, problem, approach, highlights, metrics, links
+- [`src/content/case-studies.ts`](src/content/case-studies.ts): the architecture steps and the decisions
+
+To add a project, add an entry to **both**, using the same slug. The page, social card, sitemap entry, command-palette entry and API response follow automatically. Set `onCv: true` to include it in the CV, then check that the CV still fits on two pages.
+
 ### Adding project screenshots
 
-Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/diu-folio/01-dashboard.webp`.
+Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/folio/01-home.webp`.
 
 - **Format:** `png`, `jpg`, `webp` or `avif`, ideally about 1600×1000 (16:10).
 - **Order:** files are sorted by name, and the first one is the cover.
@@ -106,7 +119,7 @@ Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/
 - **Frame:** each project's `frame` in `site.ts` picks the device frame: `browser` (web apps), `window` (Swing-style title bar for Proyojon) or `terminal` (distributed prototype). `frameLabel` is the text in its address or title bar.
 - **No screenshots:** the designed illustration is shown in the same frame.
 
-`diu-notes/01-home.webp` is a real capture of the public diunotes.com homepage. Replace it with curated screens whenever you like.
+The first image is the cover; the case-study page shows all of them. DIU Notes, FixScope and Folio are captures of the public sites, and the Proyojon images come from its repository.
 
 ### Certifications
 
@@ -236,6 +249,22 @@ Without a verified domain, the sandbox sender `onboarding@resend.dev` only deliv
 
 Without a key, the form shows a friendly "email me directly" fallback (HTTP 503).
 
+## Portfolio API and console
+
+The API section on the home page sends real requests to this site's own read-only JSON API:
+
+| Route                          | Returns                                                              |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `/api/v1`                      | List of routes                                                       |
+| `/api/v1/profile`              | Name, title, availability, links                                     |
+| `/api/v1/projects`             | All projects; filter with `?area=production\|backend\|ai\|systems` |
+| `/api/v1/projects/<slug>`      | One project with its metrics and architecture                        |
+| `/api/v1/skills`               | Skills by layer                                                      |
+| `/api/v1/experience`           | Work and education                                                   |
+| `/api/v1/certifications`       | Certificates                                                         |
+
+[`src/lib/public-api.ts`](src/lib/public-api.ts) answers from the same content files as the pages, so the two always match. The example buttons are in [`src/lib/api-examples.ts`](src/lib/api-examples.ts). The console only accepts paths on this site.
+
 ## System status and live badge
 
 The footer's **System status** shows two things:
@@ -252,11 +281,14 @@ It shows no uptime figures.
 The badge only says what the check proved:
 
 - "operational" for a 2xx/3xx response
-- "responding · HTTP n" for a 4xx (e.g. a bot challenge)
+- "edge online · bot check active" when Cloudflare answers with a bot challenge
+- "responding · HTTP n" for any other 4xx
 - "unreachable" or "status unavailable" otherwise
 - "checking…" until the check has run
 
-## Deploying to Vercel
+## Deploying
+
+The live site, https://gmriyan.me, runs on Cloudflare Workers through OpenNext. That deployment is set up outside this repository. The steps below are for Vercel, which also works.
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import the repo. The framework is detected automatically.

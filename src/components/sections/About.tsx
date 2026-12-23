@@ -1,6 +1,7 @@
 import { about } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/interaction/Reveal";
+import { Impact } from "./Impact";
 import { Atmosphere } from "@/components/atmosphere/Atmosphere";
 
 export function About() {
@@ -42,6 +43,7 @@ export function About() {
             </aside>
           </Reveal>
         </div>
+        <Impact />
       </div>
     </section>
   );

@@ -87,13 +87,16 @@ export function PortraitCard() {
                   {t}
                 </li>
               ))}
-              {availability.open && (
-                <li className="flex items-center gap-1.5 text-ok">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
-                  {availability.label}
-                </li>
-              )}
             </ul>
+            {availability.open && (
+              <p className="mt-4 flex items-center gap-2.5 border-t border-line pt-3.5 text-sm text-ok">
+                <span aria-hidden="true" className="relative flex size-2">
+                  <span className="settled-ping absolute inset-0 rounded-full bg-ok/50" />
+                  <span className="relative size-2 rounded-full bg-ok" />
+                </span>
+                {availability.label}
+              </p>
+            )}
           </figcaption>
         </figure>
       </TiltCard>

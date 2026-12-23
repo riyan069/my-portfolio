@@ -77,4 +77,5 @@ export const LAYER_COLORS: Array<{ dark: string; light: string }> = [
   { dark: "159,213,154", light: "45,125,60" }, // Testing — sage
   { dark: "200,166,255", light: "110,70,190" }, // Engineering — lavender
   { dark: "242,211,107", light: "140,110,10" }, // Deployment — gold
+  { dark: "240,150,140", light: "175,55,45" }, // AI & Integrations — coral
 ];

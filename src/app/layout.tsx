@@ -52,14 +52,23 @@ const personJsonLd = {
   alternateName: person.shortName,
   jobTitle: `${person.title} — ${person.subtitle}`,
   url: siteUrl,
-  image: `${siteUrl}/images/riyan.jpg`,
+  image: `${siteUrl}/images/riyan-portrait-1000.webp`,
   email: `mailto:${person.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
   knowsLanguage: person.languages,
   alumniOf: { "@type": "CollegeOrUniversity", name: "Daffodil International University" },
   worksFor: { "@type": "Organization", name: "CSE-Tech" },
-  sameAs: [person.social.linkedin, person.social.github, "https://diunotes.com"],
-  knowsAbout: ["Java", "Spring Boot", "Spring Security", "React", "PostgreSQL", "MySQL", "REST APIs"],
+  sameAs: [person.social.linkedin, person.social.github, "https://diunotes.com", "https://folio.gmriyan.me"],
+  knowsAbout: [
+    "Java",
+    "Spring Boot",
+    "Spring Security",
+    "React",
+    "PostgreSQL",
+    "MySQL",
+    "REST APIs",
+    "Model Context Protocol",
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

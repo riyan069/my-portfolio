@@ -10,14 +10,81 @@ export const projectMedia: MediaMap = {
       blurDataURL:
         "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoQABMAPu1iqU2ppaOiMAgBMB2JZ2jZADtSAAD+8GfFhfVFqKp9IpNiuk1kBfC1YdajE3v52EAAAA==",
     },
+    {
+      src: "/images/projects/diu-notes/02-home-dark.webp",
+      width: 1600,
+      height: 1000,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJYwCdAEPDesKAAD+9tgYxb3vsiCoXBec8k6cOlmcRLC+8S0xdxedj3APHAAA",
+    },
+  ],
+  fixscope: [
+    {
+      src: "/images/projects/fixscope/01-home.webp",
+      width: 1584,
+      height: 990,
+      blurDataURL:
+        "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAQCdASoQAAoAA4BaJQBOgC6gAP7wdGXNO3D/8PhTPN52brVICCKuv2ZxvYYeWoxAAA==",
+    },
+    {
+      src: "/images/projects/fixscope/02-toolkit.webp",
+      width: 1584,
+      height: 990,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJQBOgB6Mhg/1gAD+9knhiku9onX6iAW7TvBihMdHtonJLpuMPQGC5Oce82ESAAA=",
+    },
+  ],
+  folio: [
+    {
+      src: "/images/projects/folio/01-home.webp",
+      width: 1600,
+      height: 1000,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJZwAAvgVsL5OIAD+9J1Wi6zSJOB7BiWBCHNrxU6t+jCrDFB0Odq5sNzslwgA",
+    },
+    {
+      src: "/images/projects/folio/02-looks.webp",
+      width: 1600,
+      height: 1000,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAoAA4BaJZQAAvcNjfB8AP7tAMb4ch7u+IlSCIqbE/p2ydOs4lP+j9B8Tv+2foAOYXxAAAA=",
+    },
+    {
+      src: "/images/projects/folio/03-proof.webp",
+      width: 1600,
+      height: 1000,
+      blurDataURL:
+        "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAoAA4BaJaQAAvavazmAAAD+807CS3f6sP2bH6ngIIp4f+cLlw1SwcAAAA==",
+    },
   ],
   proyojon: [
     {
-      src: "/images/projects/proyojon/01-login.webp",
-      width: 968,
-      height: 719,
+      src: "/images/projects/proyojon/01-dashboard.webp",
+      width: 1320,
+      height: 783,
       blurDataURL:
-        "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAwAA4BaJbACw7YuHsRslf2yYADN8/Wb8d5yz3aTQPav/hXagzL4OiOuTtJSVDaiAcPOv9clBOwhXizBzeF7VYazLAgmOC0gRy8MaANifvRQdscrAHofr2IbgZ0+UXLazdMAAAA=",
+        "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACQAQCdASoQAAkAA4BaJY2HgRgAiwAA/vENJ1XY50qmSCeiQtpi0sdqiijm1BAA",
+    },
+    {
+      src: "/images/projects/proyojon/02-storefront.webp",
+      width: 1320,
+      height: 783,
+      blurDataURL:
+        "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkAA4BaJZgCdAEPCmRkEAD+8ytD/dAP9m10spbbGVdPC9wz8vKv51KpyttxprLwX/1iEL3rl2QL8xlnMAAA",
+    },
+    {
+      src: "/images/projects/proyojon/03-products.webp",
+      width: 1320,
+      height: 783,
+      blurDataURL:
+        "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoQAAkAA4BaJZQCdAFAAAD+8fPxUiIQ7D5c6LfpLfJ8AA==",
+    },
+    {
+      src: "/images/projects/proyojon/04-cart.webp",
+      width: 1320,
+      height: 783,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoQAAkAA4BaJaACdAEPC29WQEAA/veDeQbRnFbAyn5HJOYn2H5y63bqVo+oAAAA",
     },
   ],
 };

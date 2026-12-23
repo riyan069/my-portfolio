@@ -12,7 +12,7 @@ function ViewerSkeleton({ tall, doc }: { tall?: boolean; doc?: ViewerDoc }) {
   return (
     <div
       aria-hidden="true"
-      className={`grid place-items-center rounded-2xl border border-line-strong bg-[#0e0f12] p-6 ${tall ? "h-full" : (doc?.stageClass ?? "h-[min(88svh,1000px)]")}`}
+      className={`grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-2xl border border-line-strong bg-[#0e0f12] p-6 ${tall ? "h-full" : (doc?.stageClass ?? "h-[min(88svh,1000px)]")}`}
     >
       <div
         className={`resume-skeleton max-h-full max-w-full rounded-sm ${w < h ? "h-[85%]" : "w-[min(85%,900px)]"}`}

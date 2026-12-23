@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { person, projects, resume, skillGroups, timeline } from "@/content/site";
+import { person, projects, resume, siteUrl, skillGroups, timeline } from "@/content/site";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -58,8 +58,7 @@ export default function ResumePage() {
               <a href={person.social.linkedin}>{strip(person.social.linkedin)}</a>
             </li>
             <li>
-              <a href={person.social.github}>{strip(person.social.github)}</a> ·{" "}
-              <a href="https://diunotes.com">diunotes.com</a>
+              <a href={person.social.github}>{strip(person.social.github)}</a> · <a href={siteUrl}>{strip(siteUrl)}</a>
             </li>
           </ul>
         </header>
@@ -91,23 +90,25 @@ export default function ResumePage() {
         <section className="mt-4">
           <H>Projects</H>
           <div className="space-y-3">
-            {projects.map((p) => (
-              <div key={p.slug} className="break-inside-avoid">
-                <div className="flex flex-wrap justify-between gap-x-4">
-                  <p>
-                    <strong>{p.name}</strong> — {p.tagline.replace(/\.$/, "")}{" "}
-                    <span className="text-[#4f4b45]">({p.role})</span>
-                  </p>
-                  {p.links[0] && <p className="font-mono text-[8pt] text-[#4f4b45]">{strip(p.links[0].href)}</p>}
+            {projects
+              .filter((p) => p.onCv)
+              .map((p) => (
+                <div key={p.slug} className="break-inside-avoid">
+                  <div className="flex flex-wrap justify-between gap-x-4">
+                    <p>
+                      <strong>{p.name}</strong> — {p.tagline.replace(/\.$/, "")}{" "}
+                      <span className="text-[#4f4b45]">({p.role})</span>
+                    </p>
+                    {p.links[0] && <p className="font-mono text-[8pt] text-[#4f4b45]">{strip(p.links[0].href)}</p>}
+                  </div>
+                  <p className="font-mono text-[7.5pt] text-[#66615a]">{p.stack.join(" · ")}</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#c2410c]">
+                    {p.highlights.slice(0, p.slug === "diu-notes" || p.slug === "fixscope" ? 4 : 2).map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="font-mono text-[7.5pt] text-[#66615a]">{p.stack.join(" · ")}</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#c2410c]">
-                  {p.highlights.slice(0, p.slug === "diu-notes" ? 6 : 3).map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
           </div>
         </section>
 
