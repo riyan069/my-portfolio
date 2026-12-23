@@ -64,50 +64,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
-  fixscope: {
-    flowTitle: "How a repair update travels",
-    flow: [
-      {
-        name: "Workspace",
-        tech: "React · Vite",
-        note: "Front desk, technician, owner and customer each get their own workspace, in Bangla or English.",
-      },
-      {
-        name: "Session",
-        tech: "JWT · CSRF",
-        note: "Short-lived access tokens, rotating refresh families, and a CSRF token on every change.",
-      },
-      {
-        name: "Tenant & role",
-        tech: "RBAC",
-        note: "Which organization, which shop, which permissions. This is checked on the server for every request, never assumed from the screen.",
-      },
-      {
-        name: "Workflow",
-        tech: "Spring Boot",
-        note: "The repair moves through allowed stages only. Customer approval comes before work, and a quality check before handover.",
-      },
-      {
-        name: "Record",
-        tech: "PostgreSQL · Flyway",
-        note: "Parts, payments and an audit trail are stored against the same repair. Every schema change is a versioned migration.",
-      },
-    ],
-    decisions: [
-      {
-        title: "The assistant has no special powers",
-        body: "The chatbot calls MCP tools that run as the signed-in user, so the normal permission checks apply. It can prepare a change, but nothing happens until the person presses Confirm.",
-      },
-      {
-        title: "Test against the real database",
-        body: "Constraints, migrations and tenant isolation behave differently in a stand-in database. The integration suite runs on PostgreSQL, the same engine as production.",
-      },
-      {
-        title: "Permissions are data, not code",
-        body: "Organizations create their own roles from a fixed catalog of permissions. A shop can match its real team without waiting for a release.",
-      },
-    ],
-  },
   folio: {
     flowTitle: "From sign-up to a shared link",
     flow: [
