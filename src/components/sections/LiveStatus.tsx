@@ -48,7 +48,9 @@ export function LiveStatus({ className }: { className?: string }) {
         ? "status unavailable"
         : up
           ? `operational${state.data.ms ? ` · ${state.data.ms} ms` : ""} · checked ${ago(state.data.checkedAt)}`
-          : state.data.reachable
+          : state.data.challenged
+            ? "edge online · bot check active"
+            : state.data.reachable
             ? `responding · HTTP ${state.data.status}`
             : "unreachable right now";
 
