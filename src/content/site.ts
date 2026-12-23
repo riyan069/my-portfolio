@@ -31,7 +31,17 @@ export type SkillGroup = {
   skills: string[];
 };
 
-export type ProjectStatus = "live" | "personal" | "desktop" | "prototype";
+export type ProjectStatus = "live" | "open-source" | "desktop" | "prototype";
+
+/** Filters above the work grid. A project can belong to several. */
+export type WorkArea = "production" | "backend" | "ai" | "systems";
+
+export const workAreas: { id: WorkArea; label: string }[] = [
+  { id: "production", label: "Live products" },
+  { id: "backend", label: "Backend" },
+  { id: "ai", label: "AI & automation" },
+  { id: "systems", label: "Distributed & desktop" },
+];
 
 export type Project = {
   slug: string;
@@ -42,6 +52,9 @@ export type Project = {
   role: string;
   status: ProjectStatus;
   statusLabel: string;
+  areas: WorkArea[];
+  /** Include in the printable CV (the CV stays at two pages). */
+  onCv?: boolean;
   stack: string[];
   problem: string;
   approach: string;
@@ -387,6 +400,8 @@ export const projects: Project[] = [
     role: "Founder & Developer",
     status: "live",
     statusLabel: "Live",
+    areas: ["production", "backend"],
+    onCv: true,
     frame: "browser",
     frameLabel: "diunotes.com",
     stack: [
@@ -422,8 +437,10 @@ export const projects: Project[] = [
     name: "DIU Folio",
     tagline: "Student portfolio management platform.",
     role: "Personal project",
-    status: "personal",
-    statusLabel: "Personal",
+    status: "live",
+    statusLabel: "Live",
+    areas: ["production", "backend"],
+    onCv: true,
     frame: "browser",
     frameLabel: "DIU Folio",
     stack: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "MySQL", "React", "JWT", "Maven"],
@@ -447,6 +464,8 @@ export const projects: Project[] = [
     role: "Desktop application",
     status: "desktop",
     statusLabel: "Desktop",
+    areas: ["systems"],
+    onCv: true,
     frame: "window",
     frameLabel: "Proyojon - Super Shop",
     stack: ["Java", "Java Swing", "MySQL", "JDBC"],
@@ -476,6 +495,7 @@ export const projects: Project[] = [
     role: "Prototype",
     status: "prototype",
     statusLabel: "Prototype",
+    areas: ["systems"],
     frame: "terminal",
     frameLabel: "master@node-1: ~/compute",
     stack: ["Python", "TCP Sockets", "Dask", "Virtualized environments"],
