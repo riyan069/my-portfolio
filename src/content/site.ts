@@ -898,7 +898,7 @@ export const sectionCopy = {
     intro: "The habits behind the work — the parts that don't show up in a screenshot.",
   },
   footer: {
-    note: "Designed and built by me. Next.js, TypeScript, GSAP — deployed on Vercel.",
+    note: "Designed and built by me. Next.js, TypeScript and GSAP, running on Cloudflare Workers.",
   },
 } as const;
 
