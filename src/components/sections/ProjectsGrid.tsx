@@ -8,16 +8,36 @@ import { ProjectCard, type CardVariant } from "./ProjectCard";
 import { useMedia } from "@/lib/use-media";
 import { cn } from "@/lib/cn";
 
-function variantFor(i: number, n: number): CardVariant {
-  if (i === 0) return "hero";
-  // after the hero (+2 side cards), a trailing odd card becomes a full-width row
-  if (i === n - 1 && (n - 1) % 2 === 1) return "wide";
-  return "compact";
+type Slot = { variant: CardVariant; className: string };
+
+const COMPACT: Slot = { variant: "compact", className: "lg:col-span-2" };
+const HALF: Slot = { variant: "compact", className: "lg:col-span-3" };
+const WIDE: Slot = { variant: "wide", className: "md:col-span-2 lg:col-span-6" };
+const HERO: Slot = { variant: "hero", className: "md:col-span-2 lg:col-span-4 lg:row-span-2" };
+
+/**
+ * Six-column bento without holes: a hero with two side cards, then rows of
+ * three. One leftover card fills the row, two share it. On two-column tablets
+ * the hero spans both, so an odd remainder there also ends in a wide card.
+ */
+function slotFor(i: number, n: number): Slot {
+  if (n === 1) return WIDE;
+  if (n === 2) return HALF;
+  if (i === 0) return HERO;
+  if (i < 3) return COMPACT;
+  const left = (n - 3) % 3;
+  const tail = i >= n - left;
+  if (tail && left === 1) return WIDE;
+  if (tail && left === 2) {
+    return i === n - 1 && (n - 1) % 2 === 1 ? { ...HALF, className: "md:col-span-2 lg:col-span-3" } : HALF;
+  }
+  return COMPACT;
 }
+
 /**
  * Phones: swipeable carousel with native momentum + snap, an index readout, and
  * the centred card's illustration playing (touch has no hover).
- * md+: balanced bento — DIU Notes is the hero, a trailing odd card spans the row.
+ * md+: balanced bento (see slotFor); the first project in view is the hero.
  */
 export function ProjectsGrid() {
   const { openProject } = useUI();
@@ -58,18 +78,13 @@ export function ProjectsGrid() {
         )}
       >
         {projects.map((p, i) => {
-          const variant = variantFor(i, projects.length);
+          const { variant, className } = slotFor(i, projects.length);
           return (
             <Reveal
               as="li"
               key={p.slug}
               delay={(i % 3) * 0.06}
-              className={cn(
-                "w-[86%] shrink-0 snap-start md:w-auto",
-                variant === "hero" && "md:col-span-2 lg:col-span-4 lg:row-span-2",
-                variant === "compact" && "lg:col-span-2",
-                variant === "wide" && "md:col-span-2 lg:col-span-6",
-              )}
+              className={cn("w-[86%] shrink-0 snap-start md:w-auto", className)}
             >
               <ProjectCard
                 project={p}
