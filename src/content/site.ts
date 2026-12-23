@@ -321,6 +321,8 @@ export const skillGroups: SkillGroup[] = [
       "JDBC",
       "Maven",
       "Lombok",
+      "Spring Cloud Gateway",
+      "RabbitMQ",
       "Laravel",
     ],
   },
@@ -386,7 +388,13 @@ export const skillGroups: SkillGroup[] = [
     id: "deploy",
     name: "Deployment",
     summary: "Shipping it, and keeping it up.",
-    skills: ["Ubuntu VPS", "systemd", "Cloudflare", "DNS", "HTTPS"],
+    skills: ["Ubuntu VPS", "systemd", "Docker", "Nginx", "Cloudflare", "DNS", "HTTPS"],
+  },
+  {
+    id: "ai",
+    name: "AI & Integrations",
+    summary: "Giving models tools, and limits.",
+    skills: ["Model Context Protocol", "Gemini API", "Pydantic", "PyTorch"],
   },
 ];
 
