@@ -83,7 +83,7 @@ export function ProjectsGrid() {
       <div
         role="group"
         aria-label="Filter projects"
-        className="-mx-[var(--gutter)] mb-8 flex gap-1 overflow-x-auto px-[var(--gutter)] py-1 [scrollbar-width:none] md:mx-0 md:mb-10 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-[var(--gutter)] mb-8 flex [scrollbar-width:none] gap-1 overflow-x-auto px-[var(--gutter)] py-1 md:mx-0 md:mb-10 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {[{ id: null, label: sectionCopy.projects.all }, ...workAreas].map((f) => {
           const on = f.id === area;

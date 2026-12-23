@@ -103,7 +103,9 @@ export function ArchitectureFlow({ steps, title }: { steps: FlowStep[]; title: s
               <span
                 className={cn(
                   "relative grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[0.68rem] transition-colors duration-500",
-                  on || passed ? "border-accent text-accent" : "border-line-strong text-subtle group-hover/step:text-fg",
+                  on || passed
+                    ? "border-accent text-accent"
+                    : "border-line-strong text-subtle group-hover/step:text-fg",
                 )}
               >
                 {on && (

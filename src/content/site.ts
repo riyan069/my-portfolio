@@ -896,14 +896,16 @@ export const sectionCopy = {
   },
   projects: {
     heading: "Selected work, from shipped to explored.",
-    intro: "Live products first, then open source and experiments. Open one for a quick look, or read the full case study.",
+    intro:
+      "Live products first, then open source and experiments. Open one for a quick look, or read the full case study.",
     open: "Quick look",
     all: "All work",
     full: "Read the full case study",
   },
   api: {
     heading: "This portfolio really answers.",
-    intro: "I build APIs, so my portfolio has one. These are live requests to this site. Pick one, or type your own path.",
+    intro:
+      "I build APIs, so my portfolio has one. These are live requests to this site. Pick one, or type your own path.",
   },
   journey: {
     heading: "Where I've been learning and building.",

@@ -51,8 +51,8 @@ export function LiveStatus({ className }: { className?: string }) {
           : state.data.challenged
             ? "edge online · bot check active"
             : state.data.reachable
-            ? `responding · HTTP ${state.data.status}`
-            : "unreachable right now";
+              ? `responding · HTTP ${state.data.status}`
+              : "unreachable right now";
 
   return (
     <div
