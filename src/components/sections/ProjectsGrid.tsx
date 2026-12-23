@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { projects } from "@/content/site";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { m } from "motion/react";
+import { projects, sectionCopy, workAreas, type WorkArea } from "@/content/site";
 import { useUI } from "@/components/providers/UIState";
 import { Reveal } from "@/components/interaction/Reveal";
 import { ProjectCard, type CardVariant } from "./ProjectCard";
 import { useMedia } from "@/lib/use-media";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 
 type Slot = { variant: CardVariant; className: string };
 
@@ -44,6 +46,15 @@ export function ProjectsGrid() {
   const trackRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
   const phone = useMedia("(max-width: 767px)");
+  const [area, setArea] = useState<WorkArea | null>(null);
+  const shown = useMemo(() => (area ? projects.filter((p) => p.areas.includes(area)) : projects), [area]);
+
+  const pick = (next: WorkArea | null) => {
+    haptic(6);
+    setArea(next);
+    setCurrent(0);
+    trackRef.current?.scrollTo({ left: 0 });
+  };
 
   useEffect(() => {
     const track = trackRef.current;
@@ -59,7 +70,7 @@ export function ProjectsGrid() {
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [shown]);
 
   const scrollToCard = (i: number) => {
     const el = trackRef.current?.children[i] as HTMLElement | undefined;
@@ -69,6 +80,39 @@ export function ProjectsGrid() {
   // one list, two layouts: swipe carousel on phones → bento grid from md (no duplicated DOM)
   return (
     <>
+      <div
+        role="group"
+        aria-label="Filter projects"
+        className="-mx-[var(--gutter)] mb-8 flex gap-1 overflow-x-auto px-[var(--gutter)] py-1 [scrollbar-width:none] md:mx-0 md:mb-10 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {[{ id: null, label: sectionCopy.projects.all }, ...workAreas].map((f) => {
+          const on = f.id === area;
+          const count = f.id ? projects.filter((p) => p.areas.includes(f.id)).length : projects.length;
+          return (
+            <button
+              key={f.label}
+              type="button"
+              aria-pressed={on}
+              onClick={() => pick(f.id)}
+              data-cursor="link"
+              className={cn(
+                "relative flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[0.9rem] transition-colors",
+                on ? "text-accent-fg" : "text-muted hover:text-fg",
+              )}
+            >
+              {on && (
+                <m.span
+                  layoutId="work-filter"
+                  className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="relative">{f.label}</span>
+              <span className={cn("relative font-mono text-[0.7rem]", on ? "opacity-80" : "text-subtle")}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
       <ul
         ref={trackRef}
         aria-label="Projects"
@@ -77,18 +121,18 @@ export function ProjectsGrid() {
           "md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6",
         )}
       >
-        {projects.map((p, i) => {
-          const { variant, className } = slotFor(i, projects.length);
+        {shown.map((p, i) => {
+          const { variant, className } = slotFor(i, shown.length);
           return (
             <Reveal
               as="li"
-              key={p.slug}
+              key={`${area ?? "all"}-${p.slug}`}
               delay={(i % 3) * 0.06}
               className={cn("w-[86%] shrink-0 snap-start md:w-auto", className)}
             >
               <ProjectCard
                 project={p}
-                index={i}
+                index={projects.indexOf(p)}
                 onOpen={openProject}
                 variant={variant}
                 playing={phone && i === current}
@@ -100,10 +144,10 @@ export function ProjectsGrid() {
       <div className="mt-4 flex items-center justify-between md:hidden">
         <p className="font-mono text-xs text-subtle" aria-live="polite">
           <span className="text-fg">{String(current + 1).padStart(2, "0")}</span> /{" "}
-          {String(projects.length).padStart(2, "0")} · swipe
+          {String(shown.length).padStart(2, "0")} · swipe
         </p>
         <div className="flex gap-1">
-          {projects.map((p, i) => (
+          {shown.map((p, i) => (
             <button
               key={p.slug}
               type="button"
