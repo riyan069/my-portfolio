@@ -255,6 +255,14 @@ export const about = {
   ] satisfies QuickFact[],
 };
 
+/** Headline figures. Real numbers only; each has a source. */
+export const impact: { value: string; label: string }[] = [
+  { value: "6,400+", label: "students reached by DIU Notes" }, // counter on diunotes.com, 2026-12-23
+  { value: "4", label: "products running in public today" }, // DIU Notes, FixScope, Folio, Trend Engine
+  { value: "800+", label: "automated tests in FixScope" }, // work log: 424 + 124 + 259
+  { value: "220+", label: "Codeforces solutions in my public repo" }, // riyan069/CF-Problems
+];
+
 /* ── Proof: DIU Notes in production ────────────────────────────────────── */
 
 export const proof = {
