@@ -171,11 +171,11 @@ export const seo = {
 };
 
 /**
- * Availability. PLACEHOLDER — set `open: true` only once you confirm you are
- * actively open to opportunities; it then shows on the hero card and contact.
+ * Availability, matching the public GitHub profile. It shows on the hero card
+ * and in Contact. Set `open: false` when you stop looking.
  */
 export const availability = {
-  open: false,
+  open: true,
   label: "Open to opportunities",
 };
 
@@ -867,7 +867,7 @@ export const contact = {
   body: "Have a role, a project or a question? The fastest way to reach me is email — I read everything.",
   /** Shown instead of `body` when availability.open is true. */
   bodyOpen:
-    "I'm open to software engineering roles, internships and interesting collaborations. The fastest way to reach me is email — I read everything.",
+    "I'm open to full-time roles and internships in backend or full-stack engineering, and I take on freelance work: web platforms, REST APIs and MCP integrations. Email is the fastest way to reach me.",
   formIntro: "Or send a message from here.",
 };
 
