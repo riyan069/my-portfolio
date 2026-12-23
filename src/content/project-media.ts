@@ -18,22 +18,6 @@ export const projectMedia: MediaMap = {
         "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJYwCdAEPDesKAAD+9tgYxb3vsiCoXBec8k6cOlmcRLC+8S0xdxedj3APHAAA",
     },
   ],
-  fixscope: [
-    {
-      src: "/images/projects/fixscope/01-home.webp",
-      width: 1584,
-      height: 990,
-      blurDataURL:
-        "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAQCdASoQAAoAA4BaJQBOgC6gAP7wdGXNO3D/8PhTPN52brVICCKuv2ZxvYYeWoxAAA==",
-    },
-    {
-      src: "/images/projects/fixscope/02-toolkit.webp",
-      width: 1584,
-      height: 990,
-      blurDataURL:
-        "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJQBOgB6Mhg/1gAD+9knhiku9onX6iAW7TvBihMdHtonJLpuMPQGC5Oce82ESAAA=",
-    },
-  ],
   folio: [
     {
       src: "/images/projects/folio/01-home.webp",

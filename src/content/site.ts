@@ -156,7 +156,7 @@ export const siteUrl = (
 export const seo = {
   title: `${person.name} — Software Engineer, Java Backend & Full-Stack`,
   description:
-    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MCP integrations. Founder of DIU Notes and creator of FixScope and Folio.",
+    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MCP integrations. Founder of DIU Notes and creator of Folio.",
   keywords: [
     "G.M. Shahariyar Riyan",
     "Software Engineer",
@@ -167,7 +167,6 @@ export const seo = {
     "Dhaka",
     "Daffodil International University",
     "DIU Notes",
-    "FixScope",
     "Folio",
     "Model Context Protocol",
     "MCP server",
@@ -243,7 +242,7 @@ export const about = {
   paragraphs: [
     "I'm a Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development.",
     "I founded DIU Notes, which has reached more than 6,400 students. I designed it, I ship its releases, and I keep its server running.",
-    "Since then I've built FixScope, a multi-tenant platform for repair businesses, and Folio, a portfolio builder for students. Lately I've been working on MCP servers: giving AI assistants real tools, with real permission checks.",
+    "Since then I've built Folio, a portfolio builder for students that is also live. Lately I've been working on MCP servers: giving AI assistants real tools, with authentication and strict validation.",
   ],
   facts: [
     { key: "location", value: "Dhaka, Bangladesh" },
@@ -259,8 +258,8 @@ export const about = {
 /** Headline figures. Real numbers only; each has a source. */
 export const impact: { value: string; label: string }[] = [
   { value: "6,400+", label: "students reached by DIU Notes" }, // counter on diunotes.com, 2026-12-23
-  { value: "4", label: "products running in public today" }, // DIU Notes, FixScope, Folio, Trend Engine
-  { value: "800+", label: "automated tests in FixScope" }, // work log: 424 + 124 + 259
+  { value: "3", label: "products running in public today" }, // DIU Notes, Folio, Trend Engine
+  { value: "4", label: "featured projects with open source code" }, // CRM MCP, Mini Shop, Trend Engine, Proyojon
   { value: "220+", label: "Codeforces solutions in my public repo" }, // riyan069/CF-Problems
 ];
 
@@ -457,53 +456,6 @@ export const projects: Project[] = [
       { label: "students reached", value: "6,400+" },
       { label: "notes available", value: "119" },
       { label: "paid promotion", value: "0" },
-    ],
-  },
-  {
-    slug: "fixscope",
-    name: "FixScope",
-    tagline: "Multi-tenant workspace for device-repair businesses.",
-    role: "Creator & Developer",
-    status: "live",
-    statusLabel: "Live demo",
-    areas: ["production", "backend", "ai"],
-    onCv: true,
-    frame: "browser",
-    frameLabel: "fixscope.pages.dev",
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Spring Security",
-      "Spring Data JPA",
-      "PostgreSQL",
-      "Flyway Migrations",
-      "React",
-      "Vite",
-      "Model Context Protocol",
-      "Gemini API",
-      "Docker",
-      "GitHub Actions",
-      "Cloudflare",
-    ],
-    problem:
-      "A repair shop juggles customers, devices, technicians, parts and payments, often on paper. Records get lost between the counter and the workbench, and the customer never knows what is happening.",
-    approach:
-      "One repair record that travels from intake to handover, inside a multi-tenant system design: organizations own shops, shops own staff, and every query is scoped to its tenant. Spring Boot and PostgreSQL enforce the rules; React gives each role its own workspace.",
-    highlights: [
-      "Full repair workflow: intake, diagnosis, customer approval, parts and stock, quality check, invoice, payment and handover",
-      "Custom roles with granular permissions and multi-tenant isolation, checked on the server for every request",
-      "JWT access tokens with rotating refresh families, CSRF protection and privileged audit logging",
-      "An in-app assistant built on MCP tools: it sees only what the signed-in user may do, and every change needs a confirm click",
-      "Fully bilingual interface in Bangla and English, down to digits and device names",
-      "Unit testing plus integration testing on a real PostgreSQL database, run by GitHub Actions on every push",
-      "Versioned Docker images with scripted deploy and rollback",
-    ],
-    links: [{ label: "Open the live demo", href: "https://fixscope.pages.dev" }],
-    // test counts from the repo's work log (424 frontend, 124 unit, 259 PostgreSQL integration)
-    metrics: [
-      { label: "automated tests", value: "800+" },
-      { label: "roles, each with its own workspace", value: "6" },
-      { label: "languages", value: "2" },
     ],
   },
   {
@@ -839,7 +791,7 @@ export const principles: Principle[] = [
     id: "testing",
     title: "Tested, not hoped",
     signature: "mvn verify  →  unit · integration · API · regression",
-    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping. FixScope runs more than 800 of them, including against a real PostgreSQL database, on GitHub Actions.",
+    body: "I write tests at the level the risk lives: JUnit 5 and Mockito for units, integration and API tests for contracts, frontend and regression checks before shipping, automated with GitHub Actions.",
     tags: ["JUnit 5", "Mockito", "GitHub Actions"],
   },
   {

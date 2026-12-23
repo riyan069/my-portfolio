@@ -1,14 +1,19 @@
 # Change log
 
+## 2026-12-23: project list update
+
+- Removed one project from the site, the API, the command palette and the CV, at the owner's request. Seven projects remain.
+- Headline figures are now: 6,400+ students, 3 public products, 4 featured open source projects, 220+ Codeforces solutions.
+
 ## 2026-12-23: portfolio v2
 
 ### New
 
-- **Case-study pages** at `/work/<slug>` for all eight projects: screenshots with zoom, count-up metrics, an interactive architecture walk-through, and the decisions behind the work. `/work` lists them all. Each page has its own social card and structured data.
+- **Case-study pages** at `/work/<slug>` for all seven projects: screenshots with zoom, count-up metrics, an interactive architecture walk-through, and the decisions behind the work. `/work` lists them all. Each page has its own social card and structured data.
 - **Portfolio API and console**: `/api/v1` serves the site's content as JSON, and visitors can call it from the home page.
 - **Work filters**: live products, backend, AI and automation, distributed and desktop.
 - **Headline figures** under About.
-- **Projects added**: FixScope, CRM MCP Server, Mini Shop Microservices, Trend Engine.
+- **Projects added**: CRM MCP Server, Mini Shop Microservices, Trend Engine.
 
 ### Updated facts, and where they came from
 
@@ -17,7 +22,6 @@
 | DIU Notes: 6,400+ students, 119 notes | Counters on diunotes.com on 2026-12-23 (6,491 and 119). The GitHub profile says 7,000+; the site uses the lower, public figure. |
 | DIU Folio is now Folio, live at folio.gmriyan.me | The live site and the GitHub profile |
 | Proyojon uses H2 and FlatLaf, was rebuilt as v2, and had a team of five | Its repository README and the GitHub profile |
-| FixScope: 800+ automated tests | Its work log: 424 frontend, 124 backend unit, 259 PostgreSQL integration |
 | 220+ Codeforces solutions | 227 C++ files in the CF-Problems repository |
 | Open to full-time, internship and freelance work | The GitHub profile |
 | Hosting: Cloudflare Workers, not Vercel | Response headers of gmriyan.me |

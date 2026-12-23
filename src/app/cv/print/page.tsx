@@ -103,7 +103,7 @@ export default function ResumePage() {
                   </div>
                   <p className="font-mono text-[7.5pt] text-[#66615a]">{p.stack.join(" · ")}</p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#c2410c]">
-                    {p.highlights.slice(0, p.slug === "diu-notes" || p.slug === "fixscope" ? 4 : 2).map((h) => (
+                    {p.highlights.slice(0, p.slug === "diu-notes" ? 6 : 3).map((h) => (
                       <li key={h}>{h}</li>
                     ))}
                   </ul>

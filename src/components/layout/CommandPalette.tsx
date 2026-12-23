@@ -118,14 +118,6 @@ export default function CommandPalette() {
         run: () => window.open(proof.url, "_blank", "noopener"),
       },
       {
-        id: "fixscope",
-        group: "Links",
-        method: "OPEN",
-        label: "FixScope (live demo)",
-        path: "fixscope.pages.dev",
-        run: () => window.open("https://fixscope.pages.dev", "_blank", "noopener"),
-      },
-      {
         id: "folio",
         group: "Links",
         method: "OPEN",
