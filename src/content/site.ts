@@ -135,7 +135,7 @@ export const person = {
   /** Your CV lives at /public/cv.pdf. */
   resume: "/cv.pdf",
   valueProp:
-    "I design, build and operate full-stack products — from the security filter chain to the server they run on.",
+    "I design, build and run full-stack products, from the security filter chain to the server underneath, and connect them safely to AI.",
   social: {
     linkedin: "https://www.linkedin.com/in/shahariyar-riyan-3891bb452",
     github: "https://github.com/riyan069",
@@ -186,7 +186,7 @@ export const profileCard = {
   type: "profile",
   /** Factual, non-redundant caption (the current role lives in About + Journey). */
   caption: "Dhaka, BD · DIU CSE '28",
-  tags: ["Java", "Spring Boot", "React", "MySQL"],
+  tags: ["Java", "Spring Boot", "React", "PostgreSQL", "MCP"],
   alt: "Portrait of G.M. Shahariyar Riyan",
 };
 
