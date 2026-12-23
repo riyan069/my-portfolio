@@ -45,7 +45,7 @@ npm run dev                  # http://localhost:3000
 | You want to change…                                | Edit in `site.ts`                            |
 | -------------------------------------------------- | -------------------------------------------- |
 | Name, title, value proposition, email, socials     | `person`                                     |
-| "Open to opportunities" (hero card + contact copy) | `availability.open` (off until you confirm)  |
+| "Open to opportunities" (hero card + contact copy) | `availability.open` (on; set `false` to hide) |
 | Hero portrait card text                            | `profileCard`                                |
 | Hero "request" band copy                           | `heroBand`                                   |
 | SEO title / description / keywords                 | `seo`                                        |
@@ -54,6 +54,8 @@ npm run dev                  # http://localhost:3000
 | DIU Notes "in production" section                  | `proof`                                      |
 | Skill layers                                       | `skillGroups`                                |
 | Projects (order = display order)                   | `projects`                                   |
+| Work filters                                       | `workAreas`, and `areas` on each project     |
+| Headline figures under About                       | `impact` (real numbers only)                 |
 | Experience and education timeline                  | `timeline`                                   |
 | Engineering-approach cards                         | `principles`                                 |
 | Section headings                                   | `sectionCopy`                                |
@@ -96,9 +98,18 @@ Originals stay untouched in `assets/photo/`, so the pipeline can always be re-ru
 
    Every logo uses the **full, uncropped photo**.
 
+### Case studies
+
+Every project has a full page at `/work/<slug>`, and `/work` lists them all. The page combines two sources:
+
+- `projects` in `site.ts`: tagline, problem, approach, highlights, metrics, links
+- [`src/content/case-studies.ts`](src/content/case-studies.ts): the architecture steps and the decisions
+
+To add a project, add an entry to **both**, using the same slug. The page, social card, sitemap entry, command-palette entry and API response follow automatically. Set `onCv: true` to include it in the CV, then check that the CV still fits on two pages.
+
 ### Adding project screenshots
 
-Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/diu-folio/01-dashboard.webp`.
+Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/folio/01-home.webp`.
 
 - **Format:** `png`, `jpg`, `webp` or `avif`, ideally about 1600×1000 (16:10).
 - **Order:** files are sorted by name, and the first one is the cover.
@@ -106,7 +117,7 @@ Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/
 - **Frame:** each project's `frame` in `site.ts` picks the device frame: `browser` (web apps), `window` (Swing-style title bar for Proyojon) or `terminal` (distributed prototype). `frameLabel` is the text in its address or title bar.
 - **No screenshots:** the designed illustration is shown in the same frame.
 
-`diu-notes/01-home.webp` is a real capture of the public diunotes.com homepage. Replace it with curated screens whenever you like.
+The first image is the cover; the case-study page shows all of them. DIU Notes, FixScope and Folio are captures of the public sites, and the Proyojon images come from its repository.
 
 ### Certifications
 
