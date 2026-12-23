@@ -495,7 +495,10 @@ export default function ResumeViewer({
           </div>
 
           {!ready && !error && (
-            <div className="absolute inset-0 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-6" aria-hidden="true">
+            <div
+              className="absolute inset-0 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-6"
+              aria-hidden="true"
+            >
               <div
                 className={cn(
                   "resume-skeleton max-h-full max-w-full rounded-sm",
@@ -506,7 +509,10 @@ export default function ResumeViewer({
             </div>
           )}
           {error && (
-            <div role="alert" className="absolute inset-0 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-6 text-center">
+            <div
+              role="alert"
+              className="absolute inset-0 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-6 text-center"
+            >
               <div>
                 <p className="font-display text-2xl">The viewer couldn&apos;t load.</p>
                 <p className="mt-2 text-sm text-white/60">You can still read or save the PDF directly.</p>
