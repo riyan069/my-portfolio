@@ -247,6 +247,22 @@ Without a verified domain, the sandbox sender `onboarding@resend.dev` only deliv
 
 Without a key, the form shows a friendly "email me directly" fallback (HTTP 503).
 
+## Portfolio API and console
+
+The API section on the home page sends real requests to this site's own read-only JSON API:
+
+| Route                          | Returns                                                              |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `/api/v1`                      | List of routes                                                       |
+| `/api/v1/profile`              | Name, title, availability, links                                     |
+| `/api/v1/projects`             | All projects; filter with `?area=production\|backend\|ai\|systems` |
+| `/api/v1/projects/<slug>`      | One project with its metrics and architecture                        |
+| `/api/v1/skills`               | Skills by layer                                                      |
+| `/api/v1/experience`           | Work and education                                                   |
+| `/api/v1/certifications`       | Certificates                                                         |
+
+[`src/lib/public-api.ts`](src/lib/public-api.ts) answers from the same content files as the pages, so the two always match. The example buttons are in [`src/lib/api-examples.ts`](src/lib/api-examples.ts). The console only accepts paths on this site.
+
 ## System status and live badge
 
 The footer's **System status** shows two things:
@@ -263,7 +279,8 @@ It shows no uptime figures.
 The badge only says what the check proved:
 
 - "operational" for a 2xx/3xx response
-- "responding · HTTP n" for a 4xx (e.g. a bot challenge)
+- "edge online · bot check active" when Cloudflare answers with a bot challenge
+- "responding · HTTP n" for any other 4xx
 - "unreachable" or "status unavailable" otherwise
 - "checking…" until the check has run
 
