@@ -472,24 +472,26 @@ export const projects: Project[] = [
   {
     slug: "proyojon",
     name: "Proyojon",
-    tagline: "Super shop management system for the desktop.",
-    role: "Desktop application",
+    tagline: "Desktop retail suite: storefront and admin console.",
+    role: "Team lead · backend owner",
     status: "desktop",
     statusLabel: "Desktop",
     areas: ["systems"],
     onCv: true,
     frame: "window",
     frameLabel: "Proyojon - Super Shop",
-    stack: ["Java", "Java Swing", "MySQL", "JDBC"],
+    stack: ["Java", "Java Swing", "FlatLaf", "H2", "JDBC", "Maven"],
     problem:
       "A super shop needs separate, reliable workflows for customers and administrators — from signing in to managing products and checking out.",
     approach:
-      "A Java Swing desktop app built on OOP principles, with JDBC and the DAO pattern for data access and Swing CardLayout for screen flow.",
+      "It began as a five-person Software Engineering course project that I led, owning the backend. Version 2 is a ground-up rebuild: layered OOP code where views never touch JDBC, one repository class that owns every query, and an embedded H2 database that sets itself up on first launch.",
     highlights: [
-      "Separate customer and administrator workflows",
-      "Authentication, product management, cart and admin functions",
-      "OOP design with JDBC and the DAO pattern",
-      "Multi-screen navigation with Swing CardLayout",
+      "Atomic checkout: stock is decremented, the order written and the cart emptied in one transaction, or everything rolls back",
+      "Salted PBKDF2-HMAC-SHA256 password hashing, role-based access and fully parameterized SQL",
+      "Analytics dashboard with animated counters and charts, hand-drawn in Java2D with no chart library",
+      "Storefront with live search, category filters, a slide-in cart, coupons and order tracking",
+      "Admin console for products, orders and customers, with validation and CSV export",
+      "A small animation engine and a runtime dark / light theme switch",
     ],
     links: [
       {
@@ -497,7 +499,10 @@ export const projects: Project[] = [
         href: "https://github.com/riyan069/Project--SuperShop-Management",
       },
     ],
-    metrics: [],
+    metrics: [
+      { label: "person team, led by me", value: "5" },
+      { label: "installs needed for the database", value: "0" },
+    ],
   },
   {
     slug: "distributed-computing",
