@@ -36,12 +36,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         name: "Security",
         tech: "Spring Security · JWT",
-        note: "The token is checked and the role decides what is allowed: reader, contributor or moderator.",
+        note: "The token is checked, and the role decides which user, content and admin operations are allowed.",
       },
       {
         name: "Service",
         tech: "Spring Boot",
-        note: "Search, moderation and PDF rules live here. New uploads are compressed and watermarked with the contributor's name.",
+        note: "Search, moderation and PDF rules live here. New uploads are compressed and watermarked, so the contributor keeps the credit.",
       },
       {
         name: "Database",
@@ -324,7 +324,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "distributed-computing": {
-    flowTitle: "Splitting one big sum",
+    flowTitle: "Splitting one big computation",
     flow: [
       {
         name: "Master",
@@ -350,11 +350,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     decisions: [
       {
         title: "Sockets before frameworks",
-        body: "I wrote the messaging by hand first to understand what a framework hides, then explored Dask for comparison.",
+        body: "Plain TCP messaging shows what a framework hides. I explored Dask as well, to compare.",
       },
       {
         title: "A workload that splits cleanly",
-        body: "Summing over a range needs no shared state, which keeps the focus on distribution instead of synchronization.",
+        body: "A numeric range can be cut into independent parts, which keeps the focus on distribution instead of synchronization.",
       },
     ],
   },
