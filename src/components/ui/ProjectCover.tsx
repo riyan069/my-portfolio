@@ -22,6 +22,7 @@ export function ProjectCover({ slug, name, className }: Props) {
         {slug === "diu-notes" && <NotesArt />}
         {slug === "folio" && <FolioArt />}
         {slug === "crm-mcp-server" && <ToolsArt />}
+        {slug === "mini-shop" && <ServicesArt />}
         {slug === "proyojon" && <ShopArt />}
         {slug === "distributed-computing" && <DistributedArt />}
       </svg>
@@ -283,6 +284,37 @@ function ToolsArt() {
         );
       })}
       <circle r="5" cx="190" cy="200" className="cv-acc cv-packet-a" />
+    </g>
+  );
+}
+
+/** Four services around a message broker. */
+function ServicesArt() {
+  const box = (x: number, y: number, label: string, on = false) => (
+    <g key={label}>
+      <rect x={x} y={y} width="140" height="64" rx="12" className={on ? "cv-fill cv-acc-s" : "cv-fill cv-line"} />
+      <text x={x + 18} y={y + 28} className={on ? "cv-acc" : "cv-text-fill"}>
+        {label}
+      </text>
+      <rect x={x + 18} y={y + 41} width="62" height="6" rx="3" className="cv-muted" opacity="0.5" />
+    </g>
+  );
+  return (
+    <g fontFamily="var(--font-mono)" fontSize="13">
+      <path d="M210 112 H430 M210 288 H430 M320 112 V288" fill="none" className="cv-line" strokeDasharray="4 5" />
+      {box(70, 80, "product")}
+      {box(430, 80, "payment")}
+      {box(70, 256, "order", true)}
+      {box(430, 256, "notify")}
+      <rect x="244" y="166" width="152" height="68" rx="34" className="cv-fill cv-acc-s" />
+      <text x="320" y="196" textAnchor="middle" className="cv-acc">
+        events
+      </text>
+      <text x="320" y="214" textAnchor="middle" className="cv-muted-fill" fontSize="10">
+        order.created
+      </text>
+      <circle r="5" cx="220" cy="288" className="cv-acc cv-packet-a" />
+      <circle r="5" cx="420" cy="112" className="cv-packet-b" fill="none" stroke="var(--accent)" strokeWidth="2" />
     </g>
   );
 }
