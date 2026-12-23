@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { person, projects, resume, skillGroups, timeline } from "@/content/site";
+import { person, projects, resume, siteUrl, skillGroups, timeline } from "@/content/site";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export default function ResumePage() {
             </li>
             <li>
               <a href={person.social.github}>{strip(person.social.github)}</a> ·{" "}
-              <a href="https://diunotes.com">diunotes.com</a>
+              <a href={siteUrl}>{strip(siteUrl)}</a>
             </li>
           </ul>
         </header>
@@ -91,7 +91,7 @@ export default function ResumePage() {
         <section className="mt-4">
           <H>Projects</H>
           <div className="space-y-3">
-            {projects.map((p) => (
+            {projects.filter((p) => p.onCv).map((p) => (
               <div key={p.slug} className="break-inside-avoid">
                 <div className="flex flex-wrap justify-between gap-x-4">
                   <p>
@@ -102,7 +102,7 @@ export default function ResumePage() {
                 </div>
                 <p className="font-mono text-[7.5pt] text-[#66615a]">{p.stack.join(" · ")}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-[#c2410c]">
-                  {p.highlights.slice(0, p.slug === "diu-notes" ? 6 : 3).map((h) => (
+                  {p.highlights.slice(0, p.slug === "diu-notes" || p.slug === "fixscope" ? 4 : 2).map((h) => (
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
