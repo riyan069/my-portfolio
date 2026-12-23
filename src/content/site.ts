@@ -156,7 +156,7 @@ export const siteUrl = (
 export const seo = {
   title: `${person.name} — Software Engineer, Java Backend & Full-Stack`,
   description:
-    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MCP integrations. Founder of DIU Notes and creator of FixScope and Folio.",
+    "Software Engineer Intern and CSE student at Daffodil International University. Java, Spring Boot, React, PostgreSQL and MCP integrations. Founder of DIU Notes and creator of Folio.",
   keywords: [
     "G.M. Shahariyar Riyan",
     "Software Engineer",
@@ -167,7 +167,6 @@ export const seo = {
     "Dhaka",
     "Daffodil International University",
     "DIU Notes",
-    "FixScope",
     "Folio",
     "Model Context Protocol",
     "MCP server",
