@@ -288,7 +288,7 @@ The badge only says what the check proved:
 
 ## Deploying
 
-The live site, https://gmriyan.me, runs on Cloudflare Workers through OpenNext. That deployment is set up outside this repository. The steps below are for Vercel, which also works.
+The live site, https://gmriyan.me, runs on Cloudflare Workers through OpenNext. Cloudflare Workers Builds deploys every push to `main` automatically, in about 4 minutes, so merge only what is ready to be public. The steps below are for Vercel, which also works.
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import the repo. The framework is detected automatically.
