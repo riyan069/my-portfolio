@@ -119,7 +119,7 @@ Drop images into `public/images/projects/<slug>/`, e.g. `public/images/projects/
 - **Frame:** each project's `frame` in `site.ts` picks the device frame: `browser` (web apps), `window` (Swing-style title bar for Proyojon) or `terminal` (distributed prototype). `frameLabel` is the text in its address or title bar.
 - **No screenshots:** the designed illustration is shown in the same frame.
 
-The first image is the cover; the case-study page shows all of them. DIU Notes, FixScope and Folio are captures of the public sites, and the Proyojon images come from its repository.
+The first image is the cover; the case-study page shows all of them. DIU Notes and Folio are captures of the public sites, and the Proyojon images come from its repository.
 
 ### Certifications
 
