@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { apiExamples } from "@/lib/public-api";
+import { apiExamples } from "@/lib/api-examples";
 import { siteUrl } from "@/content/site";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
