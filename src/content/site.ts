@@ -908,7 +908,7 @@ export const sectionCopy = {
 
 export const resume = {
   summary:
-    "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, database design, automated testing and Linux deployment. Founder of DIU Notes, a live university resource platform.",
+    "Software Engineer Intern and CSE student at Daffodil International University, focused on Java backend engineering and full-stack development. Builds database-driven applications with Java, Spring Boot, React, PostgreSQL and MySQL, with hands-on experience in REST APIs, authentication and authorization, multi-tenant architecture, automated testing, Linux deployment and MCP integrations for AI assistants. Founder of DIU Notes, a live platform that has reached more than 6,400 students.",
   additional: [
     {
       label: "Problem solving",
