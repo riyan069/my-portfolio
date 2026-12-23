@@ -18,7 +18,6 @@ export const projectMedia: MediaMap = {
         "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJYwCdAEPDesKAAD+9tgYxb3vsiCoXBec8k6cOlmcRLC+8S0xdxedj3APHAAA",
     },
   ],
-  fixscope: [],
   folio: [
     {
       src: "/images/projects/folio/01-home.webp",
