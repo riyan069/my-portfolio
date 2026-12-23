@@ -159,7 +159,7 @@ export function ProjectsGrid() {
               <span
                 className={cn(
                   "h-1 rounded-full transition-all duration-300",
-                  i === current ? "w-6 bg-accent" : "w-2 bg-line-strong",
+                  i === current ? "w-5 bg-accent" : "w-2 bg-line-strong",
                 )}
               />
             </button>
