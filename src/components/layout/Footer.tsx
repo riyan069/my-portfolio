@@ -41,6 +41,17 @@ export function Footer() {
           >
             {proof.host} ↗
           </a>
+          <a
+            className="inline-flex min-h-10 items-center text-muted hover:text-fg"
+            href="https://folio.gmriyan.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            folio.gmriyan.me ↗
+          </a>
+          <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/work">
+            All work
+          </a>
           <a className="inline-flex min-h-10 items-center text-muted hover:text-fg" href="/cv">
             CV
           </a>
