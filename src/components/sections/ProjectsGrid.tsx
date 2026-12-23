@@ -142,11 +142,11 @@ export function ProjectsGrid() {
         })}
       </ul>
       <div className="mt-4 flex items-center justify-between md:hidden">
-        <p className="font-mono text-xs text-subtle" aria-live="polite">
+        <p className="shrink-0 font-mono text-xs whitespace-nowrap text-subtle" aria-live="polite">
           <span className="text-fg">{String(current + 1).padStart(2, "0")}</span> /{" "}
           {String(shown.length).padStart(2, "0")} · swipe
         </p>
-        <div className="flex gap-1">
+        <div className="flex">
           {shown.map((p, i) => (
             <button
               key={p.slug}
@@ -154,7 +154,7 @@ export function ProjectsGrid() {
               onClick={() => scrollToCard(i)}
               aria-label={`Show ${p.name}`}
               aria-current={i === current}
-              className="grid size-11 place-items-center"
+              className="grid h-11 w-6 place-items-center"
             >
               <span
                 className={cn(
