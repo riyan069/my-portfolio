@@ -21,17 +21,17 @@ export const projectMedia: MediaMap = {
   fixscope: [
     {
       src: "/images/projects/fixscope/01-home.webp",
-      width: 1600,
-      height: 1000,
+      width: 1584,
+      height: 990,
       blurDataURL:
-        "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoAA4BaJYgCdADw5EPr7AAA/vM1s+1lKi9rypx+eLGFv62J1+KWorU0mJrgAAA=",
+        "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAQCdASoQAAoAA4BaJQBOgC6gAP7wdGXNO3D/8PhTPN52brVICCKuv2ZxvYYeWoxAAA==",
     },
     {
       src: "/images/projects/fixscope/02-toolkit.webp",
-      width: 1600,
-      height: 1000,
+      width: 1584,
+      height: 990,
       blurDataURL:
-        "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAoAA4BaJYwCdAD0ZDCA7AAA/vZJ4NOq8BBv1EAo6hAgv77dFKXyFXbhXRbSFOrURxFQAAA=",
+        "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJQBOgB6Mhg/1gAD+9knhiku9onX6iAW7TvBihMdHtonJLpuMPQGC5Oce82ESAAA=",
     },
   ],
   folio: [
